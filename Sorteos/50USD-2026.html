@@ -1,0 +1,1710 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sorteo de Navidad | Anti-Hambreado Script Team</title>
+<meta name="description" content="Estado del sorteo navideño 2026 de Anti-Hambreado Script Team, posibles premios (~$50 USD), formas de entrega, reglas oficiales y marco legal conforme a la ley de Brasil.">
+<meta name="theme-color" content="#11070a">
+<meta property="og:title" content="Sorteo de Navidad | Anti-Hambreado Script Team">
+<meta property="og:description" content="Sorteo comunitario de Navidad 2026 (~$50 USD). 100% gratis, sin acortadores y con reglas transparentes.">
+<meta property="og:image" content="https://i.postimg.cc/wTpYKGqV/Anti-Hambreado.jpg">
+<link rel="icon" href="https://i.postimg.cc/wTpYKGqV/Anti-Hambreado.jpg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --bg:#11070a;
+  --fg:#faf5ec;
+  --accent:#d92337;
+  --accent-text:#ff7a87;
+  --accent-rgb:217,35,55;
+  --gold:#dfba6f;
+  --champagne:#e8d3ad;
+  --pine:#56c284;
+  --mute:#d6c8bc;
+  --dim:#aa988c;
+  --line:rgba(232,211,173,.22);
+  --line-2:rgba(232,211,173,.11);
+  --f:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --m:'Geist Mono',ui-monospace,monospace;
+  --pad:clamp(16px,4.5vw,72px);
+  --sec:clamp(68px,11vw,144px);
+  --maxw:1280px;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --out:cubic-bezier(.16,1,.3,1);
+  --r:22px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;background:var(--bg);scrollbar-width:thin;scrollbar-color:#421c27 #11070a}
+html::-webkit-scrollbar{width:8px}
+html::-webkit-scrollbar-track{background:#11070a}
+html::-webkit-scrollbar-thumb{background:#421c27;border-radius:99px}
+body{margin:0;color:var(--fg);background:linear-gradient(180deg,#1c0b10 0%,#11070a 48%,#0b0406 100%);font-family:var(--f);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;max-width:100%;caret-color:var(--gold)}
+body.is-locked{overflow:hidden}
+h1,h2,h3,h4,h5,p,figure,dl,dd{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+a{color:inherit;text-decoration:none;text-underline-offset:4px;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.skip{position:fixed;top:10px;left:10px;z-index:9999;padding:12px 16px;background:var(--fg);color:#11070a;font:600 12px/1 var(--m);letter-spacing:.08em;text-transform:uppercase;border-radius:10px;transform:translateY(-200%)}
+.skip:focus{transform:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:max(var(--pad),env(safe-area-inset-left)) max(var(--pad),env(safe-area-inset-right))}
+.sec{position:relative;padding-block:var(--sec);scroll-margin-top:88px}
+.h2{font-weight:700;line-height:.98;letter-spacing:-.04em;font-size:clamp(34px,7vw,86px);text-wrap:balance}
+.h3{font-weight:600;line-height:1.14;letter-spacing:-.025em;font-size:clamp(21px,3vw,28px);text-wrap:balance}
+.lead{font-size:clamp(16px,2vw,19.5px);line-height:1.6;color:var(--mute);font-weight:400;text-wrap:pretty;max-width:65ch}
+.lead strong{color:var(--fg);font-weight:500}
+.small{font-size:14.5px;line-height:1.6;color:var(--mute);text-wrap:pretty}
+.red{color:var(--accent-text)}
+.gold{color:var(--gold)}
+.wm{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .02em .12em;margin:-.08em -.02em -.12em}
+.wm>span{display:inline-block;will-change:transform}
+
+.glass{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--gr,var(--r));background:rgba(30,12,17,.68);box-shadow:inset 0 1px 0 rgba(232,211,173,.28),inset 0 -1px 0 rgba(232,211,173,.08),inset 1px 0 0 rgba(232,211,173,.09),inset -1px 0 0 rgba(232,211,173,.06),0 24px 60px rgba(0,0,0,.58)}
+.glass::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;backdrop-filter:blur(14px) saturate(1.7) brightness(1.06);-webkit-backdrop-filter:blur(14px) saturate(1.7) brightness(1.06);pointer-events:none}
+.lg-ok .glass::before{backdrop-filter:url(#lg) blur(10px) saturate(1.8) brightness(1.08)}
+.glass::after{content:'';position:absolute;z-index:-1;left:var(--mx,30%);top:var(--my,-10%);width:70%;aspect-ratio:1;border-radius:50%;background:rgba(232,211,173,.06);filter:blur(34px);transform:translate(-50%,-50%);pointer-events:none;transition:left .6s var(--out),top .6s var(--out)}
+.glass--soft{background:rgba(23,9,13,.5)}
+
+.prog{position:fixed;top:0;left:0;width:100%;height:2px;z-index:90;pointer-events:none}
+.prog i{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+
+.season-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bgfx svg{position:absolute;will-change:transform}
+.bgfx .s1{width:clamp(38px,6.2vw,88px);left:5%;top:18%;fill:var(--accent);opacity:.42}
+.bgfx .s2{width:clamp(26px,3.6vw,52px);right:9%;top:13%;fill:var(--gold);opacity:.42}
+.bgfx .s3{width:clamp(34px,5vw,76px);right:11%;bottom:18%;fill:var(--pine);opacity:.32}
+.bgfx .s4{width:clamp(22px,2.8vw,42px);left:6%;bottom:10%;fill:var(--champagne);opacity:.22}
+
+.season-deco{position:absolute;pointer-events:none;user-select:none;z-index:3;filter:drop-shadow(0 12px 22px rgba(0,0,0,.72))}
+.deco-host{position:relative}
+.deco-garland-nav{top:calc(100% - 34px);left:50%;transform:translateX(-50%);width:280px;height:auto;opacity:.9;z-index:2}
+.deco-corner-tr{top:-18px;right:-16px;width:96px;height:auto;transform:scaleX(-1)}
+.deco-garland-foot{top:-28px;left:50%;transform:translateX(-50%);width:min(460px,76%);height:auto;opacity:.9}
+.deco-ornament-foot{top:4px;right:clamp(14px,3vw,36px);width:54px;height:auto;transform-origin:50% 0}
+.deco-gifts-foot{bottom:20px;right:clamp(10px,3vw,32px);width:94px;height:auto;opacity:.92}
+@keyframes seasonSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@media (prefers-reduced-motion:no-preference){.deco-ornament-foot{animation:seasonSway 4.8s ease-in-out infinite}}
+@media (max-width:1023px){
+  .deco-garland-nav{width:200px;top:calc(100% - 25px)}
+  .deco-corner-tr{width:76px;top:-14px;right:-12px}
+  .deco-ornament-foot{width:46px}
+  .deco-gifts-foot{width:76px;bottom:16px}
+}
+@media (max-width:767px){
+  .deco-garland-nav{display:none}
+  .deco-corner-tr{width:62px;top:-12px;right:-6px}
+  .deco-garland-foot{width:min(260px,74%);top:-20px}
+  .deco-ornament-foot{width:38px;right:10px}
+  .deco-gifts-foot{display:none}
+}
+@media (forced-colors:active){
+  .season-canvas,.season-deco{display:none!important}
+}
+
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:99px;font-weight:600;font-size:15px;letter-spacing:-.01em;white-space:nowrap;--gr:99px;transition:color .35s,background-color .35s,transform .25s var(--out)}
+.btn i{font-size:15px}
+.btn--w{background:var(--fg);color:#14070b;box-shadow:inset 0 -2px 0 rgba(0,0,0,.14),0 14px 40px rgba(0,0,0,.5)}
+.btn--w::before{content:'';position:absolute;inset:0;border-radius:inherit;background:#2b1018;border:1px solid var(--gold);transform:scale(.4);opacity:0;transition:transform .55s var(--spring),opacity .35s}
+.btn--w span{position:relative;display:inline-flex;align-items:center;gap:10px}
+@media (hover:hover) and (pointer:fine){.btn--w:hover{color:#fff}.btn--w:hover::before{transform:scale(1);opacity:1}.btn.glass:hover{background:rgba(232,211,173,.14)}}
+@media (hover:none){.btn:active,.filter-btn:active,.legal-tab:active,.mob-bar a:active{transform:scale(.96)}}
+.btn--sm{min-height:44px;padding:0 18px;font-size:14px}
+
+.nav-shell{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;z-index:60;width:calc(100% - max(24px,env(safe-area-inset-left) + env(safe-area-inset-right)));max-width:1080px;transform:translateX(-50%);transition:transform .7s var(--spring)}
+.nav-shell.up{transform:translate(-50%,-165%)}
+.nav{position:relative;width:100%;height:62px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 8px 0 10px;--gr:20px}
+.nav__logo{display:flex;align-items:center;gap:10px;min-width:0;min-height:44px;padding-right:4px}
+.nav__logo img{width:38px;height:38px;border-radius:12px;object-fit:cover;transition:transform .6s var(--spring)}
+.nav__logo:hover img{transform:rotate(-8deg) scale(1.08)}
+.nav__logo b{font-weight:700;font-size:15px;letter-spacing:-.02em;white-space:nowrap}
+.nav__links{position:relative;display:none;align-items:center}
+.nav__links a{position:relative;z-index:1;min-height:44px;display:inline-flex;align-items:center;padding:0 12px;font-size:13.5px;font-weight:500;color:var(--mute);transition:color .4s}
+.nav__links a:hover,.nav__links a.on{color:#fff}
+.nav__blob{position:absolute;left:0;top:50%;height:38px;width:0;margin-top:-19px;border-radius:99px;background:rgba(232,211,173,.14);box-shadow:inset 0 1px 0 rgba(232,211,173,.28),inset 0 -1px 0 rgba(232,211,173,.08);opacity:0;pointer-events:none}
+.nav__end{display:flex;align-items:center;gap:8px}
+.burger{width:44px;height:44px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;--gr:14px}
+.burger i{display:block;width:17px;height:1.5px;background:#fff;border-radius:2px;transition:transform .55s var(--spring),width .55s var(--spring)}
+.burger i:nth-child(2){width:11px}
+.burger.on i:nth-child(1){transform:translateY(3.3px) rotate(45deg)}
+.burger.on i:nth-child(2){width:17px;transform:translateY(-3.3px) rotate(-45deg)}
+@media (max-width:767px){.nav .btn--d b{display:none}.nav .btn--d{width:44px;padding:0}}
+@media (min-width:768px){.nav__links{display:flex}.burger{display:none}}
+@media (min-width:980px){.nav__links a{padding:0 16px}}
+
+.mob-bar{position:fixed;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));z-index:58;display:grid;grid-template-columns:repeat(4,1fr);padding:4px;--gr:22px}
+.mob-bar a{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:18px;font:500 12px/1.3 var(--f);color:var(--mute);transition:color .25s,background-color .25s}
+.mob-bar a i{font-size:15px}
+.mob-bar a.on{color:#fff;background:rgba(232,211,173,.14);box-shadow:inset 0 1px 0 rgba(232,211,173,.28)}
+.mob-bar a.on i{color:var(--gold)}
+@media (min-width:768px){.mob-bar{display:none}}
+
+.menu{position:fixed;inset:0;z-index:59;display:flex;flex-direction:column;justify-content:space-between;padding:calc(96px + env(safe-area-inset-top)) var(--pad) calc(var(--pad) + env(safe-area-inset-bottom));visibility:hidden;--gr:0;border-radius:0;background:rgba(17,7,10,.94)}
+.menu__nav a{display:flex;align-items:baseline;gap:14px;min-height:56px;padding:14px 0;border-bottom:1px solid var(--line-2)}
+.menu__nav em{font:500 12px/1 var(--m);letter-spacing:.1em;color:var(--gold);font-style:normal;width:24px}
+.menu__nav b{font-weight:700;font-size:clamp(28px,8vw,44px);letter-spacing:-.04em;line-height:1}
+.menu__foot{display:flex;flex-direction:column;gap:14px}
+.menu__foot p{font:500 12px/1.6 var(--m);letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(12px,2.2vh,22px);padding:calc(88px + env(safe-area-inset-top)) max(var(--pad),env(safe-area-inset-left)) clamp(28px,5vh,54px) max(var(--pad),env(safe-area-inset-right));overflow:hidden}
+@media (max-width:767px){.hero{padding-bottom:calc(86px + env(safe-area-inset-bottom))}}
+.hero__bg{position:absolute;left:0;right:0;top:44%;margin-top:-.4em;text-align:center;font-weight:800;font-size:min(44vw,600px);line-height:.8;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(232,211,173,.1);pointer-events:none;user-select:none;white-space:nowrap}
+.stage{position:relative;width:min(24vh,46vw,240px);aspect-ratio:1;flex:0 0 auto;margin-block:-.5vh}
+@media (min-width:768px){.stage{width:min(26vh,36vw,260px)}}
+@media (min-width:1024px){.stage{width:min(28vh,30vw,290px)}}
+@media (max-height:540px) and (orientation:landscape){
+  .hero{min-height:auto;padding-top:90px;padding-bottom:32px;gap:10px}
+  .stage{width:130px}
+}
+.hero__t{font-weight:800;letter-spacing:-.04em;line-height:.92;font-size:clamp(40px,min(8.4vw,11.5vh),96px);text-wrap:balance}
+.hero__t .o{color:transparent;-webkit-text-stroke:1.5px rgba(250,245,236,.88)}
+.hero__p{max-width:52ch;margin-inline:auto}
+.hero__cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%;max-width:520px}
+@media (max-width:639px){.hero__cta .btn{width:100%}}
+.hero__stats{display:grid;grid-template-columns:repeat(3,1fr);width:min(100%,640px);--gr:20px;margin-top:6px}
+.hero__stats div{padding:16px 10px}
+.hero__stats div+div{box-shadow:inset 1px 0 0 var(--line-2)}
+.hero__stats b{display:block;font-weight:700;font-size:clamp(18px,3.6vw,28px);line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.hero__stats span{display:block;margin-top:6px;font:500 12px/1.3 var(--m);letter-spacing:.02em;color:var(--mute)}
+@media (max-width:359px){
+  .hero__stats{grid-template-columns:1fr}
+  .hero__stats div+div{box-shadow:inset 0 1px 0 var(--line-2)}
+}
+.hero__down{position:absolute;bottom:22px;left:var(--pad);display:none;align-items:center;gap:10px;font:500 12px/1 var(--m);letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.hero__down i{display:block;width:1px;height:38px;background:var(--line);position:relative;overflow:hidden}
+.hero__down i::after{content:'';position:absolute;left:0;top:-40%;width:100%;height:40%;background:var(--gold);animation:drip 2.2s var(--out) infinite}
+@keyframes drip{to{top:110%}}
+@media (min-width:1024px){.hero__down{display:flex}}
+
+.sec__head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:clamp(26px,4.5vw,44px)}
+.sec__sub{max-width:46ch}
+
+.status-card{padding:clamp(20px,4vw,36px);--gr:24px}
+.status-card__top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:18px;padding-bottom:22px;border-bottom:1px solid var(--line-2)}
+@media (max-width:639px){.status-card__top .btn{width:100%}}
+.status-card__desc{max-width:60ch;margin-top:10px}
+.status-state{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font:500 13px/1.35 var(--m);color:var(--gold)}
+.status-state::before{content:'';width:10px;height:2px;background:var(--gold)}
+
+.status-meta{display:grid;grid-template-columns:1fr;gap:14px;margin-top:22px;font-variant-numeric:tabular-nums}
+@media (min-width:380px){.status-meta{grid-template-columns:repeat(2,1fr);gap:18px 20px}}
+@media (min-width:900px){.status-meta{grid-template-columns:repeat(4,1fr);gap:0}}
+.status-meta__item{padding:0}
+@media (min-width:380px) and (max-width:899px){
+  .status-meta__item:nth-child(n+3){padding-top:14px;border-top:1px solid var(--line-2)}
+}
+@media (min-width:900px){
+  .status-meta__item{padding-right:20px}
+  .status-meta__item+.status-meta__item{padding-left:20px;border-left:1px solid var(--line-2)}
+}
+.status-meta__item span{display:block;font:500 12px/1.3 var(--m);letter-spacing:.02em;color:var(--dim)}
+.status-meta__item b{display:block;margin-top:6px;font-size:15.5px;font-weight:600;color:var(--fg);line-height:1.35}
+.status-winners{margin-top:20px;padding-top:18px;border-top:1px solid rgba(61,220,132,.35);font-size:14.5px;color:var(--fg)}
+.status-winners strong{color:var(--pine)}
+
+.timeline{display:grid;margin-top:18px;--gr:20px}
+@media (min-width:640px){.timeline{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1080px){.timeline{grid-template-columns:repeat(4,1fr)}}
+.phase{padding:20px;display:flex;flex-direction:column;gap:8px;border-top:2px solid var(--line-2);border-right:1px solid var(--line-2)}
+@media (max-width:639px){.phase{border-right:0}.phase+.phase{border-top:1px solid var(--line-2)}}
+@media (min-width:640px) and (max-width:1079px){.phase:nth-child(2n){border-right:0}.phase:nth-child(n+3){border-top:1px solid var(--line-2)}}
+@media (min-width:1080px){.phase:last-child{border-right:0}}
+.phase__top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.phase__num{font:500 12px/1 var(--m);letter-spacing:.08em;color:var(--dim);font-variant-numeric:tabular-nums}
+.phase__state{font:500 12px/1 var(--m);color:var(--dim)}
+.phase__title{font-weight:700;font-size:21px;letter-spacing:-.025em;line-height:1.2}
+.phase__date{font:500 13px/1.35 var(--m);color:var(--mute);font-variant-numeric:tabular-nums}
+.phase__desc{font-size:14px;line-height:1.55;color:var(--mute)}
+.phase.is-active{background:rgba(var(--accent-rgb),.14);border-top:2px solid var(--accent)}
+.phase.is-active .phase__num,.phase.is-active .phase__state{color:var(--gold)}
+.phase.is-active .phase__date{color:#fff}
+.phase.is-done{border-top:2px solid var(--pine)}
+.phase.is-done .phase__state,.phase.is-done .phase__date{color:var(--pine)}
+
+.filters{display:flex;flex-wrap:wrap;gap:6px 22px;border-bottom:1px solid var(--line-2);margin-bottom:26px}
+@media (max-width:639px){
+  .filters{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:18px;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad)}
+  .filters::-webkit-scrollbar{display:none}
+}
+.filter-btn{position:relative;flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;padding:10px 2px 12px;font:500 14px/1 var(--f);color:var(--mute);white-space:nowrap;scroll-snap-align:start;transition:color .25s}
+.filter-btn::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--out)}
+.filter-btn:hover{color:#fff}
+.filter-btn.on{color:#fff;font-weight:600}
+.filter-btn.on::after{transform:scaleX(1)}
+
+.prizes-grid{display:grid;border-top:1px solid var(--line);border-bottom:1px solid var(--line-2)}
+@media (min-width:768px){.prizes-grid{grid-template-columns:repeat(2,1fr)}}
+.prize-item{padding:22px 0;display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line-2);transition:background-color .25s}
+.prize-item:first-child{border-top:0}
+@media (min-width:768px){
+  .prize-item{padding:26px}
+  .prize-item:nth-child(-n+2){border-top:0}
+  .prize-item:nth-child(odd){border-right:1px solid var(--line-2);padding-left:0}
+  .prize-item:nth-child(even){padding-right:0}
+}
+.prize-item.is-chosen{background:rgba(230,194,122,.07);box-shadow:inset 3px 0 0 var(--gold)}
+.prize-item__head{display:flex;align-items:center;gap:14px}
+.prize-item__ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:17px;flex:0 0 auto;background:rgba(232,211,173,.07);border:1px solid var(--line);color:var(--gold)}
+.prize-item__ic img{width:24px;height:24px;object-fit:contain;display:block}
+.prize-item__ic img.is-inv{filter:brightness(0) invert(1)}
+.prize-item__title{font-weight:700;font-size:20px;letter-spacing:-.02em;line-height:1.22;text-wrap:balance}
+.prize-meta{display:flex;flex-wrap:wrap;gap:10px 24px;padding-block:10px;border-block:1px solid var(--line-2);font-variant-numeric:tabular-nums}
+.prize-meta div{display:flex;align-items:baseline;gap:8px}
+.prize-meta dt{font:500 12px/1.2 var(--m);color:var(--dim)}
+.prize-meta dd{font:600 13.5px/1.2 var(--f);color:#fff}
+.prize-meta dd.is-win{color:var(--pine)}
+.prize-item__body{font-size:14.5px;line-height:1.6;color:var(--mute);max-width:62ch}
+.prize-item__body strong{color:var(--fg);font-weight:600}
+
+.rules-list{display:grid;border-top:1px solid var(--line)}
+@media (min-width:768px){.rules-list{grid-template-columns:repeat(2,1fr)}}
+.rule-item{padding:22px 0;display:flex;gap:16px;align-items:flex-start;border-bottom:1px solid var(--line-2)}
+@media (min-width:768px){
+  .rule-item{padding:26px}
+  .rule-item:nth-child(odd){border-right:1px solid var(--line-2);padding-left:0}
+  .rule-item:nth-child(even){padding-right:0}
+}
+.rule-item__n{font:600 13px/1.5 var(--m);color:var(--gold);flex:0 0 auto;min-width:24px;font-variant-numeric:tabular-nums}
+.rule-item h3{font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.rule-item p{margin-top:6px;font-size:14.5px;line-height:1.6;color:var(--mute);max-width:58ch}
+.rule-item p strong{color:var(--fg);font-weight:600}
+
+.legal-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line-2);margin-bottom:26px}
+.legal-tabs{display:flex;flex-wrap:wrap;gap:6px 26px}
+@media (max-width:639px){
+  .legal-bar{gap:10px}
+  .legal-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px}
+  .legal-tab{justify-content:center;text-align:center;min-height:48px;padding:10px 8px}
+}
+.legal-tab{position:relative;min-height:44px;padding:12px 2px 15px;font-size:14.5px;font-weight:500;color:var(--mute);display:inline-flex;align-items:center;gap:8px;transition:color .25s}
+.legal-tab::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--out)}
+.legal-tab.on{color:#fff;font-weight:600}
+.legal-tab.on::after{transform:scaleX(1)}
+.legal-tab:not(.on):hover{color:#fff}
+.legal-juris{font:500 12.5px/1.3 var(--m);color:var(--dim);padding-bottom:12px}
+
+.legal-panel{padding:clamp(20px,4vw,36px);--gr:24px}
+.legal-panel__head{padding-bottom:20px;margin-bottom:4px;border-bottom:1px solid var(--line-2);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px}
+.legal-panel__head p{max-width:65ch;margin-top:8px}
+.legal-panel__meta{font:500 12px/1.4 var(--m);letter-spacing:.02em;color:var(--dim)}
+.legal-list{display:grid}
+@media (min-width:900px){.legal-list{grid-template-columns:repeat(2,1fr)}}
+.legal-clause{padding:20px 0;border-bottom:1px solid var(--line-2);display:flex;flex-direction:column;gap:8px}
+@media (min-width:900px){
+  .legal-clause{padding:22px 24px}
+  .legal-clause:nth-child(odd){border-right:1px solid var(--line-2);padding-left:0}
+  .legal-clause:nth-child(even){padding-right:0}
+  .legal-clause:nth-last-child(-n+2){border-bottom:0}
+}
+@media (max-width:899px){.legal-clause:last-child{border-bottom:0}}
+.legal-clause__top{display:flex;align-items:baseline;gap:10px}
+.legal-clause__top b{font:600 12.5px/1 var(--m);color:var(--gold);flex:0 0 auto;font-variant-numeric:tabular-nums}
+.legal-clause__top h4{font-size:16px;font-weight:700;letter-spacing:-.015em;line-height:1.25}
+.legal-clause p{font-size:14px;line-height:1.62;color:var(--mute);max-width:62ch}
+.legal-clause p strong{color:var(--fg);font-weight:600}
+
+.tape{position:relative;overflow:hidden;padding-block:clamp(14px,2.4vw,24px);border-block:1px solid var(--line-2)}
+.tape__in{display:flex;width:max-content;will-change:transform}
+.tape__in span{display:flex;align-items:center;gap:clamp(18px,3vw,34px);padding-right:clamp(18px,3vw,34px);font-weight:800;font-size:clamp(26px,6vw,74px);letter-spacing:-.04em;line-height:1.3;text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(232,211,173,.46)}
+.tape__in i{font-style:normal;color:var(--gold);-webkit-text-stroke:0;font-size:.6em}
+
+.cta{text-align:center;overflow:hidden}
+.cta__t{font-weight:800;letter-spacing:-.04em;line-height:.94;font-size:clamp(38px,8.5vw,96px);text-wrap:balance}
+.cta__links{display:flex;flex-direction:column;gap:10px;margin-top:clamp(26px,5vw,40px);align-items:center}
+.cta__links .btn{width:min(100%,320px)}
+@media (min-width:760px){.cta__links{flex-direction:row;justify-content:center}.cta__links .btn{width:auto}}
+
+.foot{position:relative;border-top:1px solid var(--line-2);overflow:hidden}
+@media (max-width:767px){.foot{padding-bottom:calc(78px + env(safe-area-inset-bottom))}}
+.foot__grid{display:grid;gap:28px;padding:clamp(44px,8vw,74px) max(var(--pad),env(safe-area-inset-left)) clamp(24px,4vw,36px) max(var(--pad),env(safe-area-inset-right));max-width:var(--maxw);margin-inline:auto}
+.foot__b{display:flex;align-items:center;gap:12px}
+.foot__b img{width:46px;height:46px;border-radius:14px;object-fit:cover}
+.foot__b b{font-weight:700;font-size:16px;display:block;line-height:1.2;letter-spacing:-.02em}
+.foot__b span span{font:500 12px/1.2 var(--m);letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+.foot__cols{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media (min-width:640px){.foot__cols{grid-template-columns:repeat(3,1fr)}}
+.foot__cols .foot__col-h{font:500 12px/1.2 var(--m);letter-spacing:.1em;color:var(--dim);text-transform:uppercase;margin-bottom:10px}
+.foot__cols a{display:flex;align-items:center;width:fit-content;min-height:44px;padding:6px 0;font-size:14.5px;color:var(--mute);transition:color .3s,transform .5s var(--spring)}
+.foot__cols a:hover{color:#fff;transform:translateX(5px)}
+.foot__bot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:0 max(var(--pad),env(safe-area-inset-left)) 18px max(var(--pad),env(safe-area-inset-right));max-width:var(--maxw);margin-inline:auto;font:500 12px/1.6 var(--m);letter-spacing:.02em;color:var(--dim)}
+.foot__bot span[id]{cursor:pointer}
+.foot__mega{position:relative;line-height:.74;text-align:center;margin-bottom:-.15em;user-select:none;pointer-events:none}
+.foot__grid,.foot__bot{position:relative;z-index:1}
+.foot__mega span{display:block;font-weight:800;font-size:min(40vw,580px);letter-spacing:-.04em;white-space:nowrap}
+.foot__mega .o{color:transparent;-webkit-text-stroke:1px rgba(232,211,173,.24)}
+.foot__mega .f{position:absolute;inset:0;color:var(--accent);clip-path:inset(0 100% 0 0)}
+@media (min-width:900px){.foot__grid{grid-template-columns:1fr 1.2fr}}
+
+.buddy{position:fixed;left:0;top:0;z-index:50;pointer-events:none;transform-origin:0 0;will-change:transform}
+.buddy__bot{position:relative;width:100%;height:100%;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.buddy__bot .qc{overflow:visible;filter:drop-shadow(0 14px 26px rgba(0,0,0,.6))}
+.crown-float{width:100%;height:100%}
+.buddy.away .buddy__in{transform:translateY(220%) scale(.6)}
+.buddy__in{position:absolute;inset:0;transition:transform .7s var(--spring)}
+.say{position:fixed;z-index:51;right:calc(var(--pad) + 4px);bottom:calc(122px + env(safe-area-inset-bottom));max-width:min(76vw,290px);padding:12px 16px;--gr:18px;font-size:14px;font-weight:500;line-height:1.4;pointer-events:none;opacity:0;transform-origin:100% 100%}
+.say::selection{background:none}
+
+.toast{position:fixed;left:50%;bottom:24px;z-index:80;padding:13px 20px;--gr:99px;font:600 12px/1 var(--m);letter-spacing:.08em;text-transform:uppercase;pointer-events:none;opacity:0;transform:translateX(-50%)}
+@media (max-width:767px){.toast{bottom:calc(88px + env(safe-area-inset-bottom))}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.08s!important}
+  .season-canvas{display:none}
+}
+.qc{width:100%;height:100%;display:block}
+</style>
+<script>
+function CrownKit(host, opt) {
+  opt = opt || {};
+  var DEF = {
+    version: 1,
+    id: 'queens-crown',
+    name: "Queen's Crown",
+    body: {
+      path: 'M14 86C10 86 10 82 10 78L10 64C10 59 12.5 56 16 53.5C17.5 52 19 47.5 20 44C21 46 24 50 28 56C31 51 33 42 35 36C37 43 39 48 42 52C45 46 48 34 50 28C52 34 55 46 58 52C60 48 62 43 65 36C67 42 69 51 72 56C74 50 77 46 80 44C83 47 88 54 90 62L90 78C90 82 88 86 84 86C70 89 30 89 14 86ZM20 35.5L21.47 38.98L25.23 39.3L22.38 41.77L23.23 45.45L20 43.5L16.77 45.45L17.62 41.77L14.77 39.3L18.53 38.98ZM35 27L36.59 30.82L40.71 31.15L37.57 33.83L38.53 37.85L35 35.7L31.47 37.85L32.43 33.83L29.29 31.15L33.41 30.82ZM50 17L51.85 21.45L56.66 21.84L53 24.97L54.11 29.66L50 27.15L45.89 29.66L47.01 24.97L43.34 21.84L48.15 21.45ZM65 27L66.59 30.82L70.71 31.15L67.57 33.83L68.53 37.85L65 35.7L61.47 37.85L62.43 33.83L59.29 31.15L63.41 30.82ZM80 35.5L81.47 38.98L85.23 39.3L82.38 41.77L83.23 45.45L80 43.5L76.77 45.45L77.62 41.77L74.77 39.3L78.53 38.98Z'
+    },
+    eyes: { x: 50, y: 68, spacing: 16, scale: 1.1 }
+  };
+  var STATES = ['idle', 'thinking', 'working', 'waiting', 'blocked', 'done'];
+  var DUR = { idle: 3600, thinking: 3800, working: 4200, waiting: 3600, blocked: 3400, done: 4000 };
+  var k = { st: 'idle', md: 'happy', step: 0, lap: 0, avatar: null, timer: 0 };
+
+  function push(extra) {
+    if (!k.avatar) return;
+    var payload = { state: k.st, mood: k.md };
+    if (extra) {
+      for (var key in extra) {
+        if (Object.prototype.hasOwnProperty.call(extra, key)) payload[key] = extra[key];
+      }
+    }
+    k.avatar.update(payload);
+  }
+
+  function applyStep(idx) {
+    k.step = ((idx % STATES.length) + STATES.length) % STATES.length;
+    k.st = STATES[k.step];
+    k.md = (k.step + k.lap) % 2 === 0 ? 'happy' : 'neutral';
+    push();
+    if (opt.onStep) opt.onStep(k.st, k.md);
+  }
+
+  function scheduleNext() {
+    clearTimeout(k.timer);
+    if (opt.reduced) return;
+    var wait = DUR[k.st] || 1600;
+    k.timer = setTimeout(function () {
+      if (document.hidden) {
+        scheduleNext();
+        return;
+      }
+      var nextIdx = k.step + 1;
+      if (nextIdx >= STATES.length) {
+        nextIdx = 0;
+        k.lap += 1;
+      }
+      applyStep(nextIdx);
+      scheduleNext();
+    }, wait);
+  }
+
+  k.next = function () {
+    var nextIdx = k.step + 1;
+    if (nextIdx >= STATES.length) {
+      nextIdx = 0;
+      k.lap += 1;
+    }
+    applyStep(nextIdx);
+    scheduleNext();
+    return k;
+  };
+
+  k.state = function (s, m) {
+    var idx = STATES.indexOf(s);
+    if (idx !== -1) k.step = idx;
+    k.st = s;
+    if (m) k.md = m;
+    push();
+    scheduleNext();
+    return k;
+  };
+
+  k.glance = function () {
+    push({ lookAt: { x: Math.random() * 1.8 - 0.9, y: Math.random() * 1.0 - 0.5 } });
+    setTimeout(function () { push({ lookAt: null }); }, 900);
+    return k;
+  };
+
+  k.activity = function () {};
+
+  host.qcKit = k;
+  import('https://cdn.jsdelivr.net/npm/open-bot-avatar@0.3.0/dist/dom/index.js').then(function (m) {
+    k.avatar = m.mountAvatar(host, {
+      definition: DEF,
+      color: '#d92337',
+      material: 'flat',
+      followPointer: opt.follow !== false,
+      state: k.st,
+      mood: k.md,
+      label: opt.label == null ? "Queen's Crown" : opt.label
+    });
+    push();
+    scheduleNext();
+  }).catch(function () {});
+
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && !opt.reduced) scheduleNext();
+  });
+
+  return k;
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<canvas class="season-canvas" id="seasonCanvas" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="lg" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="11" result="n"/>
+      <feGaussianBlur in="n" stdDeviation="2.5" result="nb"/>
+      <feDisplacementMap id="lgMap" in="SourceGraphic" in2="nb" scale="34" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <path id="flake" d="M47 4H53V36L75.6 13.4L79.8 17.6L57.2 40.2L96 47V53H64L86.6 75.6L82.4 79.8L59.8 57.2L53 96H47V64L24.4 86.6L20.2 82.4L42.8 59.8L4 53V47H36L13.4 24.4L17.6 20.2L40.2 42.8Z"/>
+  </defs>
+</svg>
+<div class="bgfx" aria-hidden="true">
+  <svg class="s1" viewBox="0 0 100 100" data-par="0.18"><use href="#flake"/></svg>
+  <svg class="s2" viewBox="0 0 100 100" data-par="-0.12"><use href="#flake"/></svg>
+  <svg class="s3" viewBox="0 0 100 100" data-par="0.1"><use href="#flake"/></svg>
+  <svg class="s4" viewBox="0 0 100 100" data-par="-0.22"><use href="#flake"/></svg>
+</div>
+<div class="prog" aria-hidden="true"><i id="progFill"></i></div>
+<div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+
+<div class="nav-shell" id="navShell">
+  <img class="season-deco deco-garland-nav" src="https://file.garden/alVrmPF1qmak3SyZ/Navidad/deco-lights-garland.webp" alt="" width="800" height="267" loading="lazy" decoding="async" aria-hidden="true">
+  <header class="nav glass" id="nav">
+    <button class="nav__logo" id="logo" type="button" aria-label="Anti-Hambreado Script Team">
+      <img src="https://i.postimg.cc/wTpYKGqV/Anti-Hambreado.jpg" alt="">
+      <b>Anti-Hambreado</b>
+    </button>
+    <nav class="nav__links" id="navLinks" aria-label="Secciones">
+      <span class="nav__blob" id="navBlob" aria-hidden="true"></span>
+      <a href="#estado" data-nav="estado">Estado</a>
+      <a href="#premios" data-nav="premios">Premios</a>
+      <a href="#reglas" data-nav="reglas">Reglas</a>
+      <a href="#legal" data-nav="legal">Legal</a>
+    </nav>
+    <div class="nav__end">
+      <a class="btn btn--w btn--sm btn--d" href="https://discord.gg/rTGF5xhe3h" target="_blank" rel="noopener" aria-label="Discord" data-mag><span><i class="fab fa-discord"></i><b>Discord</b></span></a>
+      <button class="burger glass" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><i></i><i></i></button>
+    </div>
+  </header>
+</div>
+
+<nav class="mob-bar glass" id="mobBar" aria-label="Navegación rápida">
+  <a href="#estado" data-nav="estado"><i class="fas fa-signal"></i><span>Estado</span></a>
+  <a href="#premios" data-nav="premios"><i class="fas fa-gift"></i><span>Premios</span></a>
+  <a href="#reglas" data-nav="reglas"><i class="fas fa-list-check"></i><span>Reglas</span></a>
+  <a href="#legal" data-nav="legal"><i class="fas fa-scale-balanced"></i><span>Legal</span></a>
+</nav>
+
+<div class="menu glass" id="menu" aria-hidden="true">
+  <nav class="menu__nav" aria-label="Menú">
+    <a href="#estado"><em>01</em><b>Estado</b></a>
+    <a href="#premios"><em>02</em><b>Premios</b></a>
+    <a href="#reglas"><em>03</em><b>Reglas</b></a>
+    <a href="#legal"><em>04</em><b>Legal</b></a>
+  </nav>
+  <div class="menu__foot">
+    <p>Sorteo Navidad 2026 · Sin acortadores.</p>
+    <a class="btn btn--w" href="https://discord.gg/rTGF5xhe3h" target="_blank" rel="noopener"><span><i class="fab fa-discord"></i> Entrar al Discord</span></a>
+  </div>
+</div>
+
+<div class="buddy" id="buddy">
+  <div class="buddy__in">
+    <div class="buddy__bot" id="buddyBot" role="button" tabindex="0" aria-label="Queen's Crown. Tócala para cambiar animación."><div class="crown-float"><div id="crown" class="qc"></div></div></div>
+  </div>
+</div>
+<div class="say glass" id="say" aria-live="polite"></div>
+
+<main id="main">
+
+<section class="hero" id="inicio" data-mood="inicio">
+  <div class="hero__bg" aria-hidden="true">AHST</div>
+  <div class="stage" id="stage" aria-hidden="true"></div>
+  <h1 class="hero__t" data-in><span class="sr">Sorteo de Navidad Anti-Hambreado Script Team. </span><span aria-hidden="true">Sorteo de<br><span class="o">Navidad</span></span></h1>
+  <p class="lead hero__p" data-in>Edición especial Navidad 2026 con valor de <strong>~$50 USD</strong> en premios. 100% gratis, sin acortadores ni compras: la comunidad vota primero qué se sortea.</p>
+  <div class="hero__cta" data-in>
+    <a class="btn btn--w" href="https://discord.gg/rTGF5xhe3h" target="_blank" rel="noopener" data-mag><span><i class="fab fa-discord"></i> Votar en Discord</span></a>
+    <a class="btn glass" href="#estado" data-mag>Ver premios y reglas <i class="fas fa-arrow-down"></i></a>
+  </div>
+  <div class="hero__stats glass" data-in>
+    <div><b id="statBudget">~$50 USD</b><span>Presupuesto</span></div>
+    <div><b>10</b><span>Opciones en votación</span></div>
+    <div><b>0</b><span>Acortadores o pagos</span></div>
+  </div>
+  <div class="hero__down" aria-hidden="true"><i></i>Desliza</div>
+</section>
+
+<section class="sec" id="estado" data-mood="estado" data-say="Votación navideña abierta hasta el 12 de dic (aprox.).">
+  <div class="wrap">
+    <div class="sec__head">
+      <h2 class="h2" data-lines>Estado del <span class="red">sorteo.</span></h2>
+      <p class="small sec__sub" data-r>Todas las fechas son aproximadas y se confirman dentro del servidor oficial de Discord conforme avance cada etapa.</p>
+    </div>
+
+    <div class="deco-host" data-r>
+      <img class="season-deco deco-corner-tr" src="https://file.garden/alVrmPF1qmak3SyZ/Navidad/deco-holly-corner.webp" alt="" width="512" height="512" loading="lazy" decoding="async" aria-hidden="true">
+      <div class="status-card glass" id="statusCard">
+        <div class="status-card__top">
+          <div>
+            <h3 class="h3" id="statusTitle">La comunidad está eligiendo el premio en Discord</h3>
+            <p class="lead status-card__desc" id="statusDesc">Aún no hay un premio definitivo. Entra a la encuesta oficial en nuestro Discord para votar entre las 10 opciones de ~$50 USD antes del cierre aproximado el 12 de diciembre.</p>
+            <p class="status-state" id="statusState">Fase actual: Votación de premio abierta</p>
+          </div>
+          <a class="btn btn--w btn--sm" id="statusActionBtn" href="https://discord.gg/rTGF5xhe3h" target="_blank" rel="noopener" data-mag><span><i class="fab fa-discord"></i> Ir a votar</span></a>
+        </div>
+        <div class="status-meta" id="statusMeta"></div>
+        <div class="status-winners" id="statusWinners" hidden></div>
+      </div>
+    </div>
+
+    <div class="timeline glass glass--soft" id="timeline" data-r></div>
+  </div>
+</section>
+
+<section class="sec" id="premios" data-mood="premios" data-say="Todavía no hay premio ganador: tú votas en Discord.">
+  <div class="wrap">
+    <div class="sec__head">
+      <h2 class="h2" data-lines>Posibles <span class="gold">premios.</span></h2>
+      <p class="small sec__sub" data-r>Aún no se escoge un premio definitivo. La opción más votada en la encuesta de Discord (~$50 USD) definirá qué se entrega y a cuántos ganadores.</p>
+    </div>
+
+    <div class="filters" id="prizeFilters" role="tablist" aria-label="Filtrar posibles premios" data-r>
+      <button class="filter-btn on" type="button" data-cat="all" aria-selected="true">Todos (10)</button>
+      <button class="filter-btn" type="button" data-cat="tarjetas" aria-selected="false">Tarjetas</button>
+      <button class="filter-btn" type="button" data-cat="discord" aria-selected="false">Discord</button>
+      <button class="filter-btn" type="button" data-cat="ia" aria-selected="false">IA</button>
+      <button class="filter-btn" type="button" data-cat="streaming" aria-selected="false">Streaming</button>
+      <button class="filter-btn" type="button" data-cat="comunidad" aria-selected="false">Comunidad</button>
+    </div>
+
+    <div class="prizes-grid" id="prizesGrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="reglas" data-mood="reglas" data-say="48 horas para reclamar si ganas. ¡Atento al DM!">
+  <div class="wrap">
+    <div class="sec__head">
+      <h2 class="h2" data-lines>Reglas del <span class="red">sorteo.</span></h2>
+      <p class="small sec__sub" data-r>Claras, cortas y sin letras pequeñas que te obliguen a pasar por acortadores o pagar para entrar.</p>
+    </div>
+
+    <div class="rules-list">
+      <article class="rule-item" data-r>
+        <span class="rule-item__n">01</span>
+        <div>
+          <h3>Participación 100% gratuita</h3>
+          <p>Se participa exclusivamente desde el servidor oficial de Discord de Anti-Hambreado Script Team. <strong>No hay compras, donaciones ni acortadores</strong> para entrar.</p>
+        </div>
+      </article>
+      <article class="rule-item" data-r>
+        <span class="rule-item__n">02</span>
+        <div>
+          <h3>Sin antigüedad mínima en el servidor</h3>
+          <p>No importa cuánto tiempo lleves dentro del Discord de AHST: puedes unirte hoy mismo y participar en igualdad de condiciones.</p>
+        </div>
+      </article>
+      <article class="rule-item" data-r>
+        <span class="rule-item__n">03</span>
+        <div>
+          <h3>Una participación por persona</h3>
+          <p>Está estrictamente prohibido usar <strong>multicuentas, cuentas secundarias o bots</strong>. Cualquier intento de manipulación implica descalificación inmediata.</p>
+        </div>
+      </article>
+      <article class="rule-item" data-r>
+        <span class="rule-item__n">04</span>
+        <div>
+          <h3>Permanecer en el Discord oficial</h3>
+          <p>El participante debe encontrarse dentro del servidor oficial de Discord al momento de anunciarse el ganador (alrededor del <strong>26 de diciembre</strong>).</p>
+        </div>
+      </article>
+      <article class="rule-item" data-r>
+        <span class="rule-item__n">05</span>
+        <div>
+          <h3>48 horas para reclamar el premio</h3>
+          <p>Quien resulte ganador dispone de <strong>48 horas</strong> para responder por DM o abrir ticket oficial. Si no responde a tiempo, se realiza un <strong>reroll</strong> automático.</p>
+        </div>
+      </article>
+      <article class="rule-item" data-r>
+        <span class="rule-item__n">06</span>
+        <div>
+          <h3>Premio definido por votación comunitaria</h3>
+          <p>La opción ganadora de la encuesta abierta hasta el <strong>12 de diciembre (aprox.)</strong> define el premio final dentro del presupuesto de ~$50 USD.</p>
+        </div>
+      </article>
+      <article class="rule-item" data-r>
+        <span class="rule-item__n">07</span>
+        <div>
+          <h3>Transparencia y cero estafas</h3>
+          <p>El anuncio del ganador es público en Discord. El equipo de AHST <strong>jamás pedirá pagos, tarjetas bancarias ni depósitos</strong> para liberar un premio.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="legal" data-mood="legal" data-say="Términos y privacidad bajo la ley de Brasil.">
+  <span id="terminos" aria-hidden="true"></span>
+  <span id="privacidad" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="sec__head">
+      <h2 class="h2" data-lines>Términos y <span class="gold">privacidad.</span></h2>
+      <p class="small sec__sub" data-r>Diez cláusulas de Términos y Condiciones y diez puntos de Política de Privacidad alineados con la legislación brasileña vigente (Código Civil, Marco Civil da Internet y LGPD).</p>
+    </div>
+
+    <div class="legal-bar" data-r>
+      <div class="legal-tabs" role="tablist" aria-label="Documentos legales">
+        <button class="legal-tab on" id="tabTerminos" type="button" role="tab" aria-selected="true" aria-controls="panelTerminos" data-legal-tab="terminos">Términos y Condiciones (10)</button>
+        <button class="legal-tab" id="tabPrivacidad" type="button" role="tab" aria-selected="false" aria-controls="panelPrivacidad" data-legal-tab="privacidad">Política de Privacidad · LGPD (10)</button>
+      </div>
+      <span class="legal-juris">República Federativa del Brasil · Lei nº 13.709/2018</span>
+    </div>
+
+    <div class="legal-panel glass" id="panelTerminos" role="tabpanel" aria-labelledby="tabTerminos">
+      <div class="legal-panel__head">
+        <div>
+          <h3 class="h3">Términos y Condiciones del Sorteo</h3>
+          <p class="small">Regula las condiciones de participación, selección y entrega del Sorteo Navidad 2026 organizado por Anti-Hambreado Script Team conforme a la ley brasileña.</p>
+        </div>
+        <span class="legal-panel__meta">Código Civil Brasileiro · Vigencia Dic 2026</span>
+      </div>
+      <ol class="legal-list">
+        <li class="legal-clause">
+          <div class="legal-clause__top"><b>01</b><h4>Naturaleza comunitaria y gratuidad</h4></div>
+          <p>Esta iniciativa es una acción comunitaria sin fines de lucro, <strong>100% gratuita</strong> y sin exigencia de compra, pago o contraprestación económica, no constituyendo rifa comercial ni operación onerosa bajo la legislación brasileña (Código Civil Brasileiro y distinción respecto a la Lei nº 5.768/1971).</p>
+        </li>
+        <li class="legal-clause">
+          <div class="legal-clause__top"><b>02</b><h4>Identificación del organizador</h4></div>
+          <p>El sorteo es organizado por <strong>Anti-Hambreado Script Team (AHST)</strong> a través de su comunidad oficial en Discord y su sitio web informativo, con canal de contacto oficial en <strong>anti.hambreadoscript.team@gmail.com</strong>.</p>
+        </li>
+        <li class="legal-clause">
+          <div class="legal-clause__top"><b>03</b><h4>Elegibilidad y participación única</h4></div>
+          <p>Puede participar cualquier persona con cuenta válida en Discord y presencia en el servidor oficial, <strong>sin requisito de antigüedad mínima</strong>. Se permite una sola participación por individuo. Menores de 18 años deben contar con autorización de sus padres o responsables legales conforme al Código Civil Brasileiro.</p>
+        </li>
+        <li class="legal-clause">
+          <div class="legal-clause__top"><b>04</b><h4>Definición del premio y calendario aproximado</h4></div>
+          <p>El premio final se elige por mayoría en encuesta comunitaria abierta hasta el <strong>12 de diciembre de 2026 (aprox.)</strong> con presupuesto estimado de <strong>~$50 USD</strong>. El inicio del sorteo está previsto alrededor del <strong>13 de diciembre</strong> y la elección de ganador(es) alrededor del <strong>26 de diciembre de 2026</strong>.</p>
+        </li>
+        <li class="legal-clause">
+          <div class="legal-clause__top"><b>05</b><h4>Selección aleatoria y presencia obligatoria</h4></div>
+          <p>El ganador o ganadores se elegirán de forma aleatoria y verificable dentro del servidor oficial de Discord. Es requisito indispensable permanecer como miembro del servidor en el momento del sorteo para validar la premiación.</p>
+        </li>
+        <li class="legal-clause">
+          <div class="legal-clause__top"><b>06</b><h4>Plazo de reclamo y nuevo sorteo (reroll)</h4></div>
+          <p>Tras el anuncio público, el ganador dispone de <strong>48 horas corridas</strong> para reclamar el premio mediante DM o ticket oficial en Discord. Vencido ese plazo sin respuesta válida, el derecho caduca y se realizará un nuevo sorteo entre los demás participantes.</p>
+        </li>
+        <li class="legal-clause">
+          <div class="legal-clause__top"><b>07</b><h4>Modalidades de entrega por tipo de premio</h4></div>
+          <p><strong>~5200 Robux:</strong> tarjeta regalo canjeable con opción del ganador de dividirla entre sus amigos. <strong>Discord Nitro / Nitro Basic:</strong> regalo oficial por DM. <strong>Google Play:</strong> código regalo por DM sujeto a región. <strong>Suscripciones (Claude Pro, Gemini Pro, ChatGPT Plus, Spotify, YouTube):</strong> el ganador elige entre cuenta nueva creada y pagada por AHST o compra directa en su cuenta. <strong>Otra cosa:</strong> sujeto a aprobación de AHST.</p>
+        </li>
+        <li class="legal-clause">
+          <div class="legal-clause__top"><b>08</b><h4>Servicios de terceros y restricciones regionales</h4></div>
+          <p>AHST no mantiene afiliación ni patrocinio con Roblox, Discord, Google, Anthropic, OpenAI, Spotify o YouTube. Las tarjetas regalo o suscripciones están sujetas a disponibilidad regional y términos de cada plataforma, sin conversión a dinero en efectivo.</p>
+        </li>
+        <li class="legal-clause">
+          <div class="legal-clause__top"><b>09</b><h4>Prevención de fraude y fuerza mayor</h4></div>
+          <p>El uso de bots, multicuentas o fraude conlleva descalificación inmediata. Por razones técnicas o de fuerza mayor (Art. 393 del Código Civil Brasileiro), AHST podrá ajustar fechas aproximadas o sustituir un premio por otro de valor equivalente previo aviso en Discord.</p>
+        </li>
+        <li class="legal-clause">
+          <div class="legal-clause__top"><b>10</b><h4>Legislación aplicable y jurisdicción</h4></div>
+          <p>Estos Términos se rigen e interpretan conforme a las leyes de la <strong>República Federativa del Brasil</strong>, sometiéndose cualquier controversia a la jurisdicción competente en Brasil según el ordenamiento jurídico aplicable.</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="legal-panel glass" id="panelPrivacidad" role="tabpanel" aria-labelledby="tabPrivacidad" hidden>
+      <div class="legal-panel__head">
+        <div>
+          <h3 class="h3">Política de Privacidad · LGPD</h3>
+          <p class="small">Tratamiento de datos personales en cumplimiento de la Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018) y del Marco Civil da Internet (Lei nº 12.965/2014).</p>
+        </div>
+        <span class="legal-panel__meta">LGPD Lei nº 13.709/2018 · Marco Civil</span>
+      </div>
+      <ol class="legal-list">
+        <li class="legal-clause">
+          <div class="legal-clause__top"><b>01</b><h4>Controlador y conformidad legal</h4></div>
+          <p><strong>Anti-Hambreado Script Team</strong> actúa como controlador de los datos estrictamente vinculados al sorteo, observando los principios de finalidad, adecuación, necesidad y transparencia de la <strong>LGPD (Lei nº 13.709/2018)</strong> y del <strong>Marco Civil da Internet (Lei nº 12.965/2014)</strong>.</p>
+        </li>
+        <li class="legal-clause">
+          <div class="legal-clause__top"><b>02</b><h4>Minimización de datos recopilados</h4></div>
+          <p>Durante la inscripción solo se registra tu <strong>nombre de usuario e ID público de Discord</strong>. Únicamente a quien resulte ganador, y según el premio elegido, se solicitará la información mínima necesaria para efectuar la entrega.</p>
+        </li>
+        <li class="legal-clause">
+          <div class="legal-clause__top"><b>03</b><h4>Finalidad y base legal del tratamiento</h4></div>
+          <p>Los datos se tratan exclusivamente para validar la participación única, prevenir multicuentas o bots, anunciar el alias ganador y entregar el premio, amparados en el <strong>consentimiento</strong> del titular y la ejecución de la dinámica comunitaria (<strong>Art. 7º, I y V de la LGPD</strong>).</p>
+        </li>
+        <li class="legal-clause">
+          <div class="legal-clause__top"><b>04</b><h4>Acceso voluntario en suscripciones</h4></div>
+          <p>Si el ganador de una suscripción (Claude Pro, Gemini Pro, ChatGPT Plus, Spotify o YouTube) elige voluntariamente activarla en su cuenta existente en lugar de recibir una cuenta nueva, las credenciales se usan únicamente en el instante de compra, <strong>no se guardan</strong>, y recomendamos cambiar la contraseña y activar 2FA al finalizar.</p>
+        </li>
+        <li class="legal-clause">
+          <div class="legal-clause__top"><b>05</b><h4>Cero venta o cesión comercial</h4></div>
+          <p>AHST <strong>no vende, alquila ni comparte</strong> datos personales con anunciantes, redes de acortadores ni terceros comerciales. Los datos nunca salen de la gestión directa del equipo organizador salvo lo indispensable en las plataformas donde se compra el premio.</p>
+        </li>
+        <li class="legal-clause">
+          <div class="legal-clause__top"><b>06</b><h4>Protección de niños y adolescentes</h4></div>
+          <p>En cumplimiento del <strong>Art. 14 de la LGPD</strong>, la participación de menores requiere autorización de al menos uno de los padres o responsable legal. En ganadores menores de edad se priorizará la entrega mediante código regalo o cuenta nueva sin solicitar credenciales personales.</p>
+        </li>
+        <li class="legal-clause">
+          <div class="legal-clause__top"><b>07</b><h4>Plazo de retención y eliminación</h4></div>
+          <p>Los datos privados de coordinación de entrega se conservan solo hasta confirmar la recepción del premio y se eliminan en un máximo de <strong>30 días</strong> tras el cierre del sorteo (<strong>Art. 15 y 16 de la LGPD</strong>), salvo obligación legal de guarda aplicable.</p>
+        </li>
+        <li class="legal-clause">
+          <div class="legal-clause__top"><b>08</b><h4>Seguridad y página sin rastreadores</h4></div>
+          <p>Adoptamos medidas técnicas y administrativas razonables para proteger los datos contra accesos no autorizados (<strong>Art. 46 de la LGPD</strong>). Esta página web es estática y <strong>no utiliza cookies publicitarias ni rastreadores de terceros</strong>.</p>
+        </li>
+        <li class="legal-clause">
+          <div class="legal-clause__top"><b>09</b><h4>Derechos del titular (Art. 18 LGPD)</h4></div>
+          <p>Puedes solicitar en cualquier momento la confirmación del tratamiento, acceso, corrección de datos inexactos, anonimización, bloqueo o eliminación de datos innecesarios, información sobre uso compartido y <strong>revocación del consentimiento</strong>.</p>
+        </li>
+        <li class="legal-clause">
+          <div class="legal-clause__top"><b>10</b><h4>Canal del Encargado (DPO) y cambios</h4></div>
+          <p>Para ejercer derechos bajo la LGPD o resolver dudas de privacidad, escribe a <strong>anti.hambreadoscript.team@gmail.com</strong> o abre un ticket en Discord. Cualquier actualización de esta política se publicará en esta misma página.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<div class="tape" aria-hidden="true"><div class="tape__in" id="tape"><span>Sorteo Navidad 2026 <i>✦</i> ~$50 USD <i>✦</i> Sin acortadores <i>✦</i> 100% gratis <i>✦</i> Feliz Navidad <i>✦</i></span></div></div>
+
+<section class="sec cta" id="contacto" data-mood="contacto" data-say="¿Ya votaste por tu premio navideño?">
+  <div class="wrap">
+    <h2 class="cta__t" data-lines>¿Ya votaste por tu <span class="red">premio?</span></h2>
+    <p class="lead" data-r style="margin:22px auto 0;max-width:50ch">La encuesta cierra alrededor del 12 de diciembre. Entra al Discord oficial de Anti-Hambreado Script Team, vota por tu opción favorita y estate atento al inicio del sorteo.</p>
+    <div class="cta__links" id="ctaLinks" data-r>
+      <a class="btn btn--w" href="https://discord.gg/rTGF5xhe3h" target="_blank" rel="noopener" data-mag><span><i class="fab fa-discord"></i> Votar en Discord</span></a>
+      <a class="btn glass" href="mailto:anti.hambreadoscript.team@gmail.com" data-mag><i class="fas fa-paper-plane"></i> Escríbenos</a>
+      <a class="btn glass" href="SobreNosotros.html" data-mag><i class="fas fa-users"></i> Sobre nosotros</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot" id="pie" data-mood="pie" data-say="¡Felices fiestas y suerte en el sorteo!">
+  <img class="season-deco deco-garland-foot" src="https://file.garden/alVrmPF1qmak3SyZ/Navidad/deco-lights-garland.webp" alt="" width="800" height="267" loading="lazy" decoding="async" aria-hidden="true">
+  <img class="season-deco deco-ornament-foot" src="https://file.garden/alVrmPF1qmak3SyZ/Navidad/deco-ornament.webp" alt="" width="400" height="400" loading="lazy" decoding="async" aria-hidden="true">
+  <img class="season-deco deco-gifts-foot" src="https://file.garden/alVrmPF1qmak3SyZ/Navidad/deco-gift-stack.webp" alt="" width="512" height="512" loading="lazy" decoding="async" aria-hidden="true">
+  <div class="foot__grid">
+    <div>
+      <div class="foot__b">
+        <img src="https://i.postimg.cc/wTpYKGqV/Anti-Hambreado.jpg" alt="" loading="lazy">
+        <span><b>Anti-Hambreado</b><span>Script Team</span></span>
+      </div>
+      <p class="small" style="margin-top:14px;max-width:36ch">Sorteo comunitario de Navidad 2026. Participación directa, gratuita y sin acortadores.</p>
+    </div>
+    <div class="foot__cols">
+      <div>
+        <p class="foot__col-h">Sorteo</p>
+        <a href="#estado">Estado actual</a>
+        <a href="#premios">Posibles premios</a>
+        <a href="#reglas">Reglas oficiales</a>
+      </div>
+      <div>
+        <p class="foot__col-h">Legal</p>
+        <a href="#terminos" data-go-legal="terminos">Términos y Condiciones</a>
+        <a href="#privacidad" data-go-legal="privacidad">Política de Privacidad</a>
+        <a href="SobreNosotros.html">Sobre nosotros</a>
+      </div>
+      <div>
+        <p class="foot__col-h">Enlaces</p>
+        <a href="https://discord.gg/rTGF5xhe3h" target="_blank" rel="noopener">Discord</a>
+        <a href="https://antihambreadoscriptteam.github.io/" target="_blank" rel="noopener">Sitio principal</a>
+        <a href="mailto:anti.hambreadoscript.team@gmail.com">Correo</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot__bot">
+    <span>&copy; 2026 Anti-Hambreado Script Team · Edición Navidad</span>
+    <span id="egg">Cero acortadores · Cero hambre</span>
+  </div>
+  <div class="foot__mega" aria-hidden="true"><span class="o">AHST</span><span class="f" id="megaFill">AHST</span></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+(function () {
+  var SORTEO = {
+    phase: 'votacion',
+    edicion: 'Navidad 2026',
+    presupuesto: '~$50 USD',
+    fechas: {
+      cierreVotacion: '12 dic 2026 (aprox.)',
+      inicioSorteo: '13 dic 2026 (aprox.)',
+      eleccionGanador: '26 dic 2026 (aprox.)'
+    },
+    premioElegido: null,
+    ganadores: [],
+    discord: 'https://discord.gg/rTGF5xhe3h',
+    email: 'anti.hambreadoscript.team@gmail.com',
+    sitio: 'https://antihambreadoscriptteam.github.io/'
+  };
+
+  var PHASES = [
+    {
+      id: 'votacion',
+      num: '01',
+      title: 'Votación',
+      dateLabel: 'Cierra ~' + SORTEO.fechas.cierreVotacion,
+      desc: 'La comunidad vota en Discord entre las 10 opciones de ~$50 USD para decidir qué se sortea.',
+      badge: 'Votación de premio abierta',
+      headline: 'La comunidad está eligiendo el premio en Discord',
+      summary: 'Aún no hay un premio definitivo. Entra a la encuesta oficial en nuestro Discord para votar entre las 10 opciones de ~$50 USD antes del cierre aproximado el 12 de diciembre.',
+      cta: 'Ir a votar en Discord'
+    },
+    {
+      id: 'inscripcion',
+      num: '02',
+      title: 'Inscripción',
+      dateLabel: 'Inicia ~' + SORTEO.fechas.inicioSorteo,
+      desc: 'Con el premio ya elegido, se abre la entrada gratuita y sin antigüedad mínima dentro de Discord.',
+      badge: 'Inscripciones abiertas',
+      headline: 'El sorteo ha iniciado: participa gratis en Discord',
+      summary: 'El premio ganador de la encuesta ya fue definido. Únete al canal del sorteo en nuestro Discord oficial para registrar tu participación única antes de la selección.',
+      cta: 'Participar en Discord'
+    },
+    {
+      id: 'sorteo',
+      num: '03',
+      title: 'Sorteo',
+      dateLabel: 'Elección ~' + SORTEO.fechas.eleccionGanador,
+      desc: 'Selección aleatoria en vivo dentro de Discord y anuncio público con 48 h para reclamar.',
+      badge: 'Selección en curso',
+      headline: 'Seleccionando ganador(es) en Discord',
+      summary: 'Estamos ejecutando la selección aleatoria entre los participantes válidos que permanecen en el servidor. El ganador tendrá 48 horas para reclamar su premio.',
+      cta: 'Ver anuncio en Discord'
+    },
+    {
+      id: 'entregado',
+      num: '04',
+      title: 'Entrega',
+      dateLabel: 'Cierre de edición',
+      desc: 'Verificación del ganador y entrega directa según la modalidad del premio elegido.',
+      badge: 'Premio entregado',
+      headline: 'Sorteo finalizado y premio entregado',
+      summary: 'El sorteo de Navidad 2026 ha concluido y los premios fueron entregados a los ganadores verificados conforme a las reglas.',
+      cta: 'Ver resumen en Discord'
+    }
+  ];
+
+  var PRIZES = [
+    {
+      id: 'google-play',
+      cat: 'tarjetas',
+      logo: 'https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_Play_2022_icon.svg',
+      title: '5 Tarjetas de Google Play (~10 dólares cada una)',
+      winners: '5 ganadores (1 c/u)',
+      method: 'Código regalo por DM',
+      delivery: 'Se envía el <strong>código digital de la tarjeta regalo por DM en Discord</strong> a cada uno de los 5 ganadores (sujeto a compatibilidad regional de la cuenta Google Play del ganador).'
+    },
+    {
+      id: 'claude-pro',
+      cat: 'ia',
+      logo: 'https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/claude-color.svg',
+      title: '2 Suscripciones a Claude Pro',
+      winners: '2 ganadores (1 c/u)',
+      method: 'Cuenta nueva o tu cuenta',
+      delivery: '<strong>Decisión del ganador:</strong> nosotros creamos una cuenta nueva y compramos la suscripción para entregársela, o ingresamos temporalmente a su cuenta para comprar la suscripción.'
+    },
+    {
+      id: 'robux',
+      cat: 'tarjetas',
+      logo: 'https://upload.wikimedia.org/wikipedia/commons/c/c7/Robux_2019_Logo_gold.svg',
+      title: '~5200 Robux',
+      winners: '1 ganador (divisible)',
+      method: 'Tarjeta Roblox canjeable',
+      delivery: 'Se entrega una <strong>tarjeta regalo de Roblox</strong> que el ganador canjea por DM, con la opción de <strong>dividir el premio entre sus amigos</strong> si así lo prefiere.'
+    },
+    {
+      id: 'discord-nitro',
+      cat: 'discord',
+      logo: 'https://cdn.discordapp.com/badge-icons/2ba85e8026a8614b640c2837bcdfe21b.png',
+      title: '6 Discord nitro',
+      winners: '6 ganadores (1 c/u)',
+      method: 'Regalo directo por DM',
+      delivery: 'Cada ganador recibe su suscripción directamente mediante un <strong>regalo oficial de Discord enviado por mensaje directo (DM)</strong>.'
+    },
+    {
+      id: 'nitro-basic',
+      cat: 'discord',
+      logo: 'https://cdn.discordapp.com/badge-icons/2ba85e8026a8614b640c2837bcdfe21b.png',
+      title: '20 Nitro Basic',
+      winners: '20 ganadores (1 c/u)',
+      method: 'Regalo directo por DM',
+      delivery: 'Cada uno de los 20 ganadores recibe su Nitro Basic directamente mediante un <strong>regalo oficial de Discord enviado por mensaje directo (DM)</strong>.'
+    },
+    {
+      id: 'gemini-pro',
+      cat: 'ia',
+      logo: 'https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/gemini-color.svg',
+      title: '2 Suscripciones a Gemini Pro',
+      winners: '2 ganadores (1 c/u)',
+      method: 'Cuenta nueva o tu cuenta',
+      delivery: '<strong>Decisión del ganador:</strong> nosotros creamos una cuenta nueva y compramos la suscripción, o accedemos temporalmente a su cuenta para comprar y activar la suscripción.'
+    },
+    {
+      id: 'chatgpt-plus',
+      cat: 'ia',
+      logo: 'https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/openai.svg',
+      inv: true,
+      title: '2 Suscripciones a Chatgpt Plus',
+      winners: '2 ganadores (1 c/u)',
+      method: 'Cuenta nueva o tu cuenta',
+      delivery: '<strong>Decisión del ganador:</strong> nosotros creamos una cuenta nueva y compramos la suscripción, o ingresamos temporalmente a su cuenta para comprar la suscripción.'
+    },
+    {
+      id: 'spotify-premium',
+      cat: 'streaming',
+      logo: 'https://cdn.simpleicons.org/spotify/1ED760',
+      title: '7 Spotify Premium',
+      winners: '7 ganadores (1 c/u)',
+      method: 'Cuenta nueva o tu cuenta',
+      delivery: '<strong>Decisión del ganador:</strong> nosotros creamos una cuenta nueva y compramos la suscripción, o ingresamos temporalmente a su cuenta para comprar la suscripción.'
+    },
+    {
+      id: 'youtube-premium',
+      cat: 'streaming',
+      logo: 'https://cdn.simpleicons.org/youtube/FF0000',
+      title: '7 Youtube Premium',
+      winners: '7 ganadores (1 c/u)',
+      method: 'Cuenta nueva o tu cuenta',
+      delivery: '<strong>Decisión del ganador:</strong> nosotros creamos una cuenta nueva y compramos la suscripción, o ingresamos temporalmente a su cuenta para comprar la suscripción.'
+    },
+    {
+      id: 'otra-cosa',
+      cat: 'comunidad',
+      icon: 'fa-solid fa-gift',
+      title: 'Otra cosa',
+      winners: 'Premio comunitario',
+      method: 'Acordado con AHST',
+      delivery: 'Propuesta elegida por la comunidad dentro del presupuesto de <strong>~$50 USD</strong> y aprobada por el equipo de AHST; ganadores y entrega se confirman antes de abrir inscripciones.'
+    }
+  ];
+
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FINE = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var HAS = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+  var GO = HAS && !RM;
+  var root = document.documentElement;
+  var app = { lenis: null, vel: 0, lastY: window.pageYOffset };
+  var clamp = function (v, a, b) { return Math.min(Math.max(v, a), b); };
+  var easeIO = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+
+  if (HAS) {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.defaults({ ease: 'power3.out' });
+    ScrollTrigger.config({ ignoreMobileResize: true });
+  }
+
+  var ua = navigator.userAgent;
+  if (FINE && !RM && !!window.chrome && /Chrome|Edg/.test(ua) && !/iPhone|iPad|iPod|Android/.test(ua)) root.classList.add('lg-ok');
+
+  function initSnow() {
+    var canvas = $('#seasonCanvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var rafId = 0, w = 0, h = 0, dpr = 1, particles = [];
+
+    function paused() {
+      return reduced.matches || document.hidden || Boolean(navigator.connection && navigator.connection.saveData);
+    }
+
+    function makeParticle(randomY) {
+      var roll = Math.random();
+      var color = roll > 0.85 ? '#dfba6f' : (roll > 0.45 ? '#faf5ec' : '#e8d3ad');
+      return {
+        x: Math.random() * w,
+        y: randomY ? Math.random() * h : -12,
+        r: 1.1 + Math.random() * 2.4,
+        vy: 0.45 + Math.random() * 0.9,
+        vx: (Math.random() - 0.5) * 0.35,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.28 + Math.random() * 0.46,
+        color: color
+      };
+    }
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var target = w < 640 ? 22 : (w < 1024 ? 36 : 52);
+      while (particles.length < target) particles.push(makeParticle(true));
+      if (particles.length > target) particles.length = target;
+    }
+
+    function tick() {
+      if (paused()) { rafId = 0; return; }
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        p.phase += 0.02;
+        p.x += p.vx + Math.sin(p.phase) * 0.32;
+        p.y += p.vy;
+        if (p.y > h + 14) {
+          var fresh = makeParticle(false);
+          p.x = fresh.x; p.y = fresh.y; p.r = fresh.r; p.vy = fresh.vy; p.vx = fresh.vx; p.phase = fresh.phase; p.alpha = fresh.alpha; p.color = fresh.color;
+        }
+        if (p.x < -16) p.x = w + 16;
+        if (p.x > w + 16) p.x = -16;
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function sync() {
+      if (paused()) {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+        ctx.clearRect(0, 0, w, h);
+      } else if (!rafId) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    resize();
+    sync();
+    window.addEventListener('resize', resize, { passive: true });
+    document.addEventListener('visibilitychange', sync);
+    if (reduced.addEventListener) reduced.addEventListener('change', sync);
+  }
+
+  function findPrize(id) {
+    for (var i = 0; i < PRIZES.length; i++) {
+      if (PRIZES[i].id === id) return PRIZES[i];
+    }
+    return null;
+  }
+
+  function renderStatus() {
+    var activeIdx = 0;
+    for (var i = 0; i < PHASES.length; i++) {
+      if (PHASES[i].id === SORTEO.phase) { activeIdx = i; break; }
+    }
+    var cur = PHASES[activeIdx];
+    var chosen = SORTEO.premioElegido ? findPrize(SORTEO.premioElegido) : null;
+
+    var sb = $('#statBudget');
+    if (sb) sb.textContent = SORTEO.presupuesto;
+    var st = $('#statusState');
+    if (st) st.textContent = 'Fase ' + cur.num + ' (' + SORTEO.edicion + '): ' + cur.badge;
+    var titleEl = $('#statusTitle');
+    if (titleEl) titleEl.textContent = cur.headline;
+    var descEl = $('#statusDesc');
+    if (descEl) descEl.textContent = cur.summary;
+    var actBtn = $('#statusActionBtn');
+    if (actBtn) {
+      actBtn.href = SORTEO.discord;
+      var sp = $('span', actBtn);
+      if (sp) sp.innerHTML = '<i class="fab fa-discord"></i> ' + cur.cta;
+    }
+
+    var meta = $('#statusMeta');
+    if (meta) {
+      var items = [
+        { k: 'Premio seleccionado', v: chosen ? chosen.title : 'Por definir (votación abierta)' },
+        { k: 'Cierre de votación', v: SORTEO.fechas.cierreVotacion },
+        { k: 'Inicio del sorteo', v: SORTEO.fechas.inicioSorteo },
+        { k: 'Elección del ganador', v: SORTEO.fechas.eleccionGanador }
+      ];
+      meta.innerHTML = items.map(function (it) {
+        return '<div class="status-meta__item"><span>' + it.k + '</span><b>' + it.v + '</b></div>';
+      }).join('');
+    }
+
+    var winEl = $('#statusWinners');
+    if (winEl) {
+      if (SORTEO.ganadores && SORTEO.ganadores.length) {
+        winEl.hidden = false;
+        winEl.innerHTML = '<strong>Ganador(es):</strong> ' + SORTEO.ganadores.join(', ');
+      } else {
+        winEl.hidden = true;
+      }
+    }
+
+    var tl = $('#timeline');
+    if (tl) {
+      tl.innerHTML = PHASES.map(function (p, idx) {
+        var cls = idx < activeIdx ? 'is-done' : (idx === activeIdx ? 'is-active' : '');
+        var stateText = idx < activeIdx ? 'Completada' : (idx === activeIdx ? 'En curso' : 'Próxima');
+        return '<article class="phase ' + cls + '">' +
+          '<div class="phase__top"><span class="phase__num">Fase ' + p.num + '</span><span class="phase__state">' + stateText + '</span></div>' +
+          '<h3 class="phase__title">' + p.title + '</h3>' +
+          '<p class="phase__date">' + p.dateLabel + '</p>' +
+          '<p class="phase__desc">' + p.desc + '</p>' +
+          '</article>';
+      }).join('');
+    }
+  }
+
+  function renderPrizes(filterCat) {
+    var grid = $('#prizesGrid');
+    if (!grid) return;
+    var list = PRIZES.filter(function (p) { return filterCat === 'all' || p.cat === filterCat; });
+    grid.innerHTML = list.map(function (p) {
+      var chosen = SORTEO.premioElegido === p.id;
+      var media = p.logo
+        ? '<img src="' + p.logo + '" alt="" width="24" height="24" decoding="async"' + (p.inv ? ' class="is-inv"' : '') + '>'
+        : '<i class="' + p.icon + '" aria-hidden="true"></i>';
+      return '<article class="prize-item' + (chosen ? ' is-chosen' : '') + '">' +
+        '<div class="prize-item__head">' +
+          '<span class="prize-item__ic">' + media + '</span>' +
+          '<h3 class="prize-item__title">' + p.title + '</h3>' +
+        '</div>' +
+        '<dl class="prize-meta">' +
+          '<div><dt>Ganadores</dt><dd' + (chosen ? ' class="is-win"' : '') + '>' + (chosen ? 'Premio elegido · ' : '') + p.winners + '</dd></div>' +
+          '<div><dt>Entrega</dt><dd>' + p.method + '</dd></div>' +
+        '</dl>' +
+        '<p class="prize-item__body">' + p.delivery + '</p>' +
+      '</article>';
+    }).join('');
+  }
+
+  function initPrizeFilters() {
+    var box = $('#prizeFilters');
+    if (!box) return;
+    var btns = $$('.filter-btn', box);
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var cat = btn.dataset.cat || 'all';
+        btns.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('on', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        renderPrizes(cat);
+        if (HAS) ScrollTrigger.refresh();
+      });
+    });
+  }
+
+  function setLegalTab(name, scrollToLegal) {
+    var isPriv = name === 'privacidad';
+    var tBtn = $('#tabTerminos'), pBtn = $('#tabPrivacidad');
+    var tPan = $('#panelTerminos'), pPan = $('#panelPrivacidad');
+    if (!tBtn || !pBtn || !tPan || !pPan) return;
+    tBtn.classList.toggle('on', !isPriv);
+    pBtn.classList.toggle('on', isPriv);
+    tBtn.setAttribute('aria-selected', isPriv ? 'false' : 'true');
+    pBtn.setAttribute('aria-selected', isPriv ? 'true' : 'false');
+    tPan.hidden = isPriv;
+    pPan.hidden = !isPriv;
+    if (scrollToLegal) goTo('#legal');
+    if (HAS) ScrollTrigger.refresh();
+  }
+
+  function initLegalTabs() {
+    $$('[data-legal-tab]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setLegalTab(btn.dataset.legalTab, false);
+      });
+    });
+    $$('[data-go-legal]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        setLegalTab(link.dataset.goLegal, true);
+      });
+    });
+    var syncHash = function () {
+      var h = window.location.hash;
+      if (h === '#privacidad') setLegalTab('privacidad', true);
+      else if (h === '#terminos') setLegalTab('terminos', true);
+    };
+    if (window.location.hash === '#privacidad' || window.location.hash === '#terminos') {
+      setLegalTab(window.location.hash.slice(1), false);
+    }
+    window.addEventListener('hashchange', syncHash);
+  }
+
+  var crownEl = null, qc = null;
+  function initCrown() {
+    crownEl = $('#crown');
+    qc = CrownKit(crownEl, {
+      label: "Queen's Crown — Anti-Hambreado",
+      reduced: RM
+    });
+  }
+
+  var buddy = $('#buddy'), stage = $('#stage'), sayEl = $('#say');
+  var B = { S: 0, p: 0, docked: false, still: RM };
+
+  function dockSize() { return window.innerWidth < 768 ? 62 : (window.innerWidth < 1024 ? 78 : 94); }
+  function dockGap() { return window.innerWidth < 768 ? 14 : (window.innerWidth < 1024 ? 20 : 26); }
+  function dockBottom() { return window.innerWidth < 768 ? 86 : dockGap(); }
+
+  function layoutBuddy() {
+    if (B.still) return;
+    var r = stage.getBoundingClientRect();
+    B.S = r.width || 220;
+    buddy.style.width = buddy.style.height = B.S + 'px';
+    sayEl.style.right = dockGap() + 'px';
+    sayEl.style.bottom = (dockBottom() + dockSize() + 14) + 'px';
+    placeBuddy();
+  }
+
+  function placeBuddy() {
+    if (B.still) return;
+    var r = stage.getBoundingClientRect();
+    var d = dockSize(), g = dockGap(), gb = dockBottom();
+    var hero = $('#inicio');
+    var p = clamp(window.pageYOffset / Math.max(hero.offsetHeight * 0.62, 1), 0, 1);
+    B.p = p;
+    var e = easeIO(p);
+    var tx = window.innerWidth - g - d, ty = window.innerHeight - gb - d;
+    var k = 1 + (d / B.S - 1) * e;
+    var x = r.left + (tx - r.left) * e, y = r.top + (ty - r.top) * e;
+    buddy.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + k.toFixed(4) + ')';
+    if (p >= 1 && !B.docked) {
+      B.docked = true;
+      if (GO) gsap.fromTo('.buddy__in', { scale: 1.22 }, { scale: 1, duration: 1.1, ease: 'elastic.out(1,.4)' });
+    } else if (p < 0.98 && B.docked) {
+      B.docked = false;
+    }
+  }
+
+  function stillBuddy() {
+    B.still = true;
+    stage.appendChild(buddy);
+    buddy.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;transform:none';
+  }
+
+  var sayT = null;
+  function say(text, ms) {
+    if (!text || (!B.docked && !B.still)) return;
+    sayEl.textContent = text;
+    clearTimeout(sayT);
+    if (GO) {
+      gsap.killTweensOf(sayEl);
+      gsap.fromTo(sayEl, { opacity: 0, scale: 0.55, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.9, ease: 'elastic.out(1,.6)' });
+      gsap.to(sayEl, { opacity: 0, scale: 0.9, y: 8, duration: 0.35, ease: 'power2.in', delay: (ms || 2900) / 1000 });
+    } else {
+      sayEl.style.opacity = 1;
+      sayT = setTimeout(function () { sayEl.style.opacity = 0; }, ms || 2900);
+    }
+  }
+
+  var SECRETS = [
+    'Votación navideña abierta hasta el 12 de dic.',
+    'Cero acortadores ni compras para entrar.',
+    '~5200 Robux o 20 Nitro Basic… tú decides.',
+    '48 horas para reclamar si resultas ganador.',
+    'Zani Queen vigila que no haya multicuentas.',
+    '¡Felices fiestas! Reglas bajo la ley de Brasil.'
+  ];
+  var secretN = -1;
+  function poke() {
+    if (qc) {
+      qc.next();
+      if (Math.random() > 0.45) qc.glance();
+    }
+    if (B.docked || B.still) {
+      var n;
+      do { n = Math.floor(Math.random() * SECRETS.length); } while (n === secretN && SECRETS.length > 1);
+      secretN = n;
+      say(SECRETS[n], 2300);
+    }
+  }
+
+  var sections = [], curSec = null, saidOnce = {};
+  var NAVMAP = { estado: 'estado', premios: 'premios', reglas: 'reglas', legal: 'legal' };
+
+  function pickSection() {
+    var mid = window.innerHeight * 0.5, act = null;
+    var atEnd = window.pageYOffset + window.innerHeight >= document.documentElement.scrollHeight - 6;
+    if (atEnd) act = $('#pie');
+    else {
+      for (var i = 0; i < sections.length; i++) {
+        var r = sections[i].getBoundingClientRect();
+        if (r.top <= mid && r.bottom > mid) act = sections[i];
+      }
+    }
+    if (!act || act === curSec) return;
+    curSec = act;
+    var s = act.dataset.say;
+    if (s && !saidOnce[act.id]) {
+      if (B.docked || B.still) { saidOnce[act.id] = 1; say(s); }
+    }
+    setNav(NAVMAP[act.id] || null);
+  }
+
+  var navLinks = $$('#navLinks a'), mobLinks = $$('#mobBar a'), blob = $('#navBlob'), curNav = undefined;
+  function setNav(id) {
+    if (id === curNav) return;
+    curNav = id;
+    var a = null;
+    navLinks.forEach(function (l) {
+      var on = l.dataset.nav === id;
+      l.classList.toggle('on', on);
+      if (on) a = l;
+    });
+    mobLinks.forEach(function (l) {
+      l.classList.toggle('on', l.dataset.nav === id);
+    });
+    if (!blob) return;
+    if (!a || !a.offsetWidth) {
+      if (HAS) gsap.to(blob, { opacity: 0, scale: 0.6, duration: 0.4, ease: 'power2.out' });
+      else blob.style.opacity = 0;
+      return;
+    }
+    var x = a.offsetLeft, w = a.offsetWidth;
+    if (GO) {
+      var was = parseFloat(blob.style.opacity || 0) > 0.1;
+      if (!was) gsap.set(blob, { x: x, width: w, scale: 0.6 });
+      gsap.to(blob, { x: x, width: w, opacity: 1, scale: 1, duration: 1, ease: 'elastic.out(1,.62)', overwrite: 'auto' });
+      gsap.fromTo(blob, { scaleY: 0.72 }, { scaleY: 1, duration: 0.9, ease: 'elastic.out(1,.4)' });
+    } else {
+      blob.style.transform = 'translateX(' + x + 'px)';
+      blob.style.width = w + 'px';
+      blob.style.opacity = 1;
+    }
+  }
+
+  var navShell = $('#navShell'), prog = $('#progFill'), ctaLinks = $('#ctaLinks');
+  var bgEls = $$('.bgfx [data-par]');
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var y = window.pageYOffset, max = document.documentElement.scrollHeight - window.innerHeight;
+      if (!app.lenis) { app.vel = y - app.lastY; }
+      if (prog) prog.style.transform = 'scaleX(' + (max > 0 ? y / max : 0).toFixed(4) + ')';
+      if (y > 240 && y > app.lastY + 2 && !document.body.classList.contains('is-locked')) navShell.classList.add('up');
+      else if (y < app.lastY - 2 || y <= 240) navShell.classList.remove('up');
+      app.lastY = y;
+      placeBuddy();
+      if (ctaLinks && !B.still) {
+        var r = ctaLinks.getBoundingClientRect();
+        var away = window.innerWidth < 768 && r.top < window.innerHeight && r.bottom > window.innerHeight - dockSize() - dockBottom() - 20;
+        buddy.classList.toggle('away', away);
+      }
+      pickSection();
+    });
+  }
+
+  var floatT0 = performance.now();
+  var lgMap = root.classList.contains('lg-ok') ? $('#lgMap') : null, lgCur = 34, lgLast = 34;
+  function floatLoop(now) {
+    var t = (now - floatT0) / 1000, y = window.pageYOffset;
+    for (var i = 0; i < bgEls.length; i++) {
+      var el = bgEls[i], par = parseFloat(el.dataset.par) || 0;
+      var fy = Math.sin(t * 0.35 + i * 1.7) * 14, fx = Math.cos(t * 0.27 + i) * 10;
+      var rot = (t * (i % 2 ? -4 : 5) + y * par * 0.08);
+      el.style.transform = 'translate3d(' + fx.toFixed(1) + 'px,' + (fy - y * par).toFixed(1) + 'px,0) rotate(' + rot.toFixed(2) + 'deg)';
+    }
+    if (lgMap) {
+      var target = 34 + Math.min(Math.abs(app.vel) * 2.4, 46);
+      lgCur += (target - lgCur) * 0.08;
+      if (Math.abs(lgCur - lgLast) > 0.6) { lgMap.setAttribute('scale', lgCur.toFixed(1)); lgLast = lgCur; }
+    }
+    if (!app.lenis) app.vel *= 0.9;
+    requestAnimationFrame(floatLoop);
+  }
+
+  function initLenis() {
+    if (!HAS || RM || !window.Lenis) return;
+    var l = new Lenis({ lerp: 0.08, smoothWheel: true, wheelMultiplier: 1, touchMultiplier: 1.6 });
+    l.on('scroll', function (e) { app.vel = e.velocity || 0; ScrollTrigger.update(); });
+    gsap.ticker.add(function (t) { l.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+    app.lenis = l;
+  }
+
+  function goTo(sel) {
+    var el = typeof sel === 'string' ? $(sel) : sel;
+    if (!el) return;
+    if (app.lenis) app.lenis.scrollTo(el, { offset: -70, duration: 1.4, easing: function (t) { return 1 - Math.pow(1 - t, 4); } });
+    else window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 70, behavior: RM ? 'auto' : 'smooth' });
+  }
+
+  function lock(on) {
+    document.body.classList.toggle('is-locked', on);
+    if (app.lenis) { if (on) app.lenis.stop(); else app.lenis.start(); }
+  }
+
+  function initNav() {
+    var burger = $('#burger'), menu = $('#menu'), open = false;
+    var setMenu = function (v) {
+      open = v;
+      burger.classList.toggle('on', v);
+      burger.setAttribute('aria-expanded', v ? 'true' : 'false');
+      burger.setAttribute('aria-label', v ? 'Cerrar menú' : 'Abrir menú');
+      menu.setAttribute('aria-hidden', v ? 'false' : 'true');
+      lock(v);
+      var links = $$('.menu__nav a, .menu__foot', menu);
+      if (GO) {
+        gsap.killTweensOf([menu].concat(links));
+        if (v) {
+          gsap.set(menu, { visibility: 'visible' });
+          gsap.fromTo(menu, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'power3.out' });
+          gsap.fromTo(links, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'back.out(1.6)', stagger: 0.06, delay: 0.08 });
+        } else {
+          gsap.to(menu, { opacity: 0, scale: 1.03, duration: 0.4, ease: 'power2.in', onComplete: function () { gsap.set(menu, { visibility: 'hidden' }); } });
+        }
+      } else {
+        menu.style.visibility = v ? 'visible' : 'hidden';
+      }
+    };
+    burger.addEventListener('click', function () { setMenu(!open); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) setMenu(false); });
+    $$('a[href^="#"]').forEach(function (a) {
+      if (a.dataset.goLegal) return;
+      a.addEventListener('click', function (e) {
+        var id = a.getAttribute('href');
+        if (id.length < 2 || !$(id)) return;
+        e.preventDefault();
+        var wasOpen = open;
+        if (open) setMenu(false);
+        setTimeout(function () { goTo(id); }, wasOpen ? 260 : 0);
+      });
+    });
+  }
+
+  function wordsOf(el, wrap) {
+    var out = [], ACC = ['red', 'gold'];
+    var walk = function (node, cls) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (ch) {
+        if (ch.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          ch.textContent.split(/(\s+)/).forEach(function (p) {
+            if (!p) return;
+            if (!p.trim()) { frag.appendChild(document.createTextNode(' ')); return; }
+            var s = document.createElement('span');
+            s.textContent = p;
+            if (cls) s.className = cls;
+            if (wrap) {
+              var w = document.createElement('span');
+              w.className = 'wm';
+              w.appendChild(s);
+              frag.appendChild(w);
+            } else frag.appendChild(s);
+            out.push(s);
+          });
+          node.replaceChild(frag, ch);
+        } else if (ch.nodeType === 1 && ch.tagName !== 'BR') {
+          var nextCls = cls;
+          if (!nextCls && ch.classList) {
+            for (var i = 0; i < ACC.length; i++) {
+              if (ch.classList.contains(ACC[i])) { nextCls = ACC[i]; break; }
+            }
+          }
+          walk(ch, nextCls);
+        }
+      });
+    };
+    walk(el, '');
+    return out;
+  }
+
+  function initReveals() {
+    if (!GO) return;
+    $$('[data-lines]').forEach(function (el) {
+      var ws = wordsOf(el, true);
+      gsap.set(ws, { yPercent: 115, rotate: 3 });
+      ScrollTrigger.create({
+        trigger: el, start: 'top 88%', once: true,
+        onEnter: function () { gsap.to(ws, { yPercent: 0, rotate: 0, duration: 1.15, ease: 'back.out(1.25)', stagger: 0.045 }); }
+      });
+    });
+    var rs = $$('[data-r]');
+    gsap.set(rs, { opacity: 0, y: 40 });
+    ScrollTrigger.batch(rs, {
+      start: 'top 92%', once: true,
+      onEnter: function (b) { gsap.to(b, { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06, overwrite: true }); }
+    });
+  }
+
+  function initHero() {
+    var ins = $$('[data-in]');
+    if (!GO) return function () {};
+    return function () {
+      gsap.from(ins, { y: 18, duration: 0.75, ease: 'expo.out', stagger: 0.05, clearProps: 'transform' });
+      gsap.from('.buddy__in', { scale: 0.88, y: 14, duration: 0.9, ease: 'expo.out', clearProps: 'transform' });
+      gsap.fromTo('#inicio', { opacity: 1 }, {
+        opacity: 0.12, ease: 'none', immediateRender: false,
+        scrollTrigger: { trigger: '#inicio', start: 'top top', end: 'bottom top', scrub: true }
+      });
+      gsap.fromTo('.hero__t, .hero__p, .hero__cta, .hero__stats', { yPercent: 0 }, {
+        yPercent: -22, ease: 'none', immediateRender: false,
+        scrollTrigger: { trigger: '#inicio', start: 'top top', end: 'bottom top', scrub: true }
+      });
+      gsap.to('.hero__bg', { yPercent: 30, ease: 'none', scrollTrigger: { trigger: '#inicio', start: 'top top', end: 'bottom top', scrub: true } });
+    };
+  }
+
+  function initScenes() {
+    var fill = $('#megaFill');
+    if (!GO) {
+      if (fill) fill.style.clipPath = 'inset(0 0 0 0)';
+      return;
+    }
+    if (fill) {
+      gsap.fromTo(fill, { clipPath: 'inset(0% 100% 0% 0%)' }, {
+        clipPath: 'inset(0% 0% 0% 0%)', ease: 'none',
+        scrollTrigger: { trigger: '.foot__mega', start: 'top 98%', end: 'bottom bottom', scrub: 0.6 }
+      });
+    }
+    var tape = $('#tape');
+    if (tape) {
+      tape.appendChild(tape.firstElementChild.cloneNode(true));
+      var tl = gsap.to(tape, { xPercent: -50, ease: 'none', duration: 26, repeat: -1 });
+      var ts = { v: 1 };
+      gsap.ticker.add(function () {
+        var target = 1 + Math.min(Math.abs(app.vel) * 0.25, 5);
+        ts.v += (target - ts.v) * 0.08;
+        tl.timeScale(ts.v);
+      });
+    }
+  }
+
+  function initFeel() {
+    if (FINE) {
+      document.addEventListener('pointermove', function (e) {
+        var g = e.target && e.target.closest ? e.target.closest('.glass') : null;
+        if (!g) return;
+        var r = g.getBoundingClientRect();
+        g.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        g.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      }, { passive: true });
+    }
+    if (!GO) return;
+    if (FINE) {
+      $$('[data-mag]').forEach(function (el) {
+        el.addEventListener('pointermove', function (e) {
+          var r = el.getBoundingClientRect();
+          gsap.to(el, { x: (e.clientX - r.left - r.width / 2) * 0.22, y: (e.clientY - r.top - r.height / 2) * 0.3, duration: 0.5, ease: 'power3.out' });
+        });
+        el.addEventListener('pointerleave', function () {
+          gsap.to(el, { x: 0, y: 0, duration: 1.2, ease: 'elastic.out(1,.38)' });
+        });
+      });
+    }
+    var press = '.btn, .burger, .filter-btn, .legal-tab, .buddy__bot, .nav__logo, .mob-bar a';
+    document.addEventListener('pointerdown', function (e) {
+      var el = e.target.closest ? e.target.closest(press) : null;
+      if (!el) return;
+      gsap.to(el, { scale: 0.95, duration: 0.14, ease: 'power2.out', overwrite: 'auto' });
+      var up = function () {
+        gsap.to(el, { scale: 1, duration: 1, ease: 'elastic.out(1,.42)', overwrite: 'auto' });
+        window.removeEventListener('pointerup', up);
+        window.removeEventListener('pointercancel', up);
+      };
+      window.addEventListener('pointerup', up);
+      window.addEventListener('pointercancel', up);
+    });
+  }
+
+  function initEgg() {
+    var toast = $('#toast'), logo = $('#logo'), egg = $('#egg');
+    var n = 0, tm = null, s = 0;
+    var LOGO_SECRETS = ['Hunger level: 0%', 'Cero acortadores', 'Sorteo Navidad 2026', 'Sin compras para entrar'];
+    var show = function (msg) {
+      toast.textContent = msg;
+      if (!HAS) { toast.style.opacity = 1; setTimeout(function () { toast.style.opacity = 0; }, 2400); return; }
+      gsap.killTweensOf(toast);
+      gsap.fromTo(toast, { opacity: 0, y: 40, scale: 0.7, xPercent: -50, x: 0 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: 'elastic.out(1,.55)' });
+      gsap.to(toast, { opacity: 0, y: 20, scale: 0.9, duration: 0.4, ease: 'power2.in', delay: 2.3 });
+    };
+    if (HAS) gsap.set(toast, { xPercent: -50, x: 0 });
+    if (toast) toast.style.transform = HAS ? '' : 'translateX(-50%)';
+    if (logo) {
+      logo.addEventListener('click', function () {
+        n++;
+        clearTimeout(tm);
+        tm = setTimeout(function () { n = 0; }, 1300);
+        if (n >= 3) { n = 0; show(LOGO_SECRETS[s++ % LOGO_SECRETS.length]); poke(); }
+      });
+    }
+    if (egg) egg.addEventListener('click', function () { show('Hecho sin hambre · Felices fiestas'); poke(); });
+  }
+
+  function initBuddy() {
+    initCrown();
+    if (RM) stillBuddy();
+    var el = $('#buddyBot');
+    el.addEventListener('click', poke);
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); poke(); }
+    });
+  }
+
+  function boot() {
+    initSnow();
+    renderStatus();
+    renderPrizes('all');
+    initPrizeFilters();
+    initLegalTabs();
+    sections = $$('[data-mood]');
+    initLenis();
+    initNav();
+    initBuddy();
+    layoutBuddy();
+    var playHero = initHero();
+    initReveals();
+    initScenes();
+    initFeel();
+    initEgg();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    requestAnimationFrame(floatLoop);
+    playHero();
+    onScroll();
+    var rt = null;
+    window.addEventListener('resize', function () {
+      layoutBuddy();
+      clearTimeout(rt);
+      rt = setTimeout(function () {
+        if (HAS) ScrollTrigger.refresh();
+        curNav = undefined;
+        if (curSec) setNav(NAVMAP[curSec.id] || null);
+        layoutBuddy();
+      }, 220);
+    });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { if (HAS) ScrollTrigger.refresh(); layoutBuddy(); });
+    }
+    window.addEventListener('load', function () { if (HAS) ScrollTrigger.refresh(); layoutBuddy(); });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
