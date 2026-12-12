@@ -45,11 +45,10 @@ local function Notify(title, text, duration)
     end)
 end
 
-local function CopyInvite()
+local function CopyText(Text)
     local clip = setclipboard or toclipboard or (syn and syn.write_clipboard)
     if clip then
-        pcall(clip, Invite)
-        return true
+        return pcall(clip, Text)
     end
     return false
 end
@@ -65,123 +64,7 @@ local function GetGuiParent()
 end
 
 local HttpService = game:GetService("HttpService")
-local ScriptsURL = "https://antihambreadoscriptteam.github.io/Script-Hub/scripts.json"
-local DefaultEmoji = "🎮"
-
-local GameEmojis = {
-    ["+1 LOOT TO FORGE"] = "🔨",
-    ["+1 SPEED KEYBOARD ESCAPE"] = "💻",
-    ["+1 SPEED MONKEY ESCAPE"] = "🐒",
-    ["99 NOCHES EN EL BOSQUE"] = "🌲",
-    ["ABYSS"] = "🌊",
-    ["ANIMAL HOSPITAL"] = "🏥",
-    ["ANIME APOCALIPSIS"] = "🌠",
-    ["ANIME ASTRAL"] = "🌌",
-    ["ANIME DIMENSIONS SIMULATOR"] = "🌀",
-    ["ANIME EXPEDITIONS"] = "🌍",
-    ["ANIME FIGHTING SIMULADOR"] = "👊",
-    ["ANIME FINAL QUESTS"] = "📜",
-    ["ANIME GHOST"] = "👻",
-    ["ANIME PIECE"] = "⚓",
-    ["ANIME VANGUARD"] = "🏰",
-    ["ANIME WARRIORS"] = "👊",
-    ["ANIME WEAPONS"] = "🔪",
-    ["ANIME ZERO"] = "✨",
-    ["ARISE CROSSOVER"] = "👊",
-    ["ARSENAL"] = "🎯",
-    ["ATTACK ON TITAN REVOLUTION"] = "🗿",
-    ["BASICALLY FNF: REMIX"] = "🎤",
-    ["BEE SWARM SIMULATOR"] = "🐝",
-    ["BITE BY NIGHT"] = "🌙",
-    ["BIZARRE LINEAGE"] = "⭐",
-    ["BLADE BALL"] = "👊",
-    ["BLOCK SPIN"] = "🌃",
-    ["BLOODMONEY"] = "💉",
-    ["BLOX FRUITS"] = "🍈",
-    ["BLUE LOCK RIVALS"] = "⚽",
-    ["BOB ESPONJA TOWER DEFENSE"] = "🍍",
-    ["BRAINROT SEA"] = "🌊",
-    ["BREAK A LUCKY BLOCK"] = "🍀",
-    ["BREAK AND STEAL AN EGG"] = "🐣",
-    ["BROKEN BLADE"] = "🔪",
-    ["BUILD A BOAT"] = "⛵",
-    ["BUILD A RING FARM"] = "💍",
-    ["CATCH 1 BILLION DUCKS"] = "🐤",
-    ["CATCH A BRAINROT"] = "👾",
-    ["CLOVER TIME"] = "🍀",
-    ["CREATURE OF SONARÍA"] = "🐉",
-    ["CRIMINAL TYCOON"] = "💰",
-    ["DANDY'S WORLD"] = "🌼",
-    ["DEAD DEFENSE"] = "💀",
-    ["DEAD RAILS"] = "🚂",
-    ["DEATH BALL"] = "🔴",
-    ["DEMON BLADE"] = "👊",
-    ["DEMON FALL"] = "👹",
-    ["DIG"] = "🔨",
-    ["DOORS"] = "🚪",
-    ["DRAGON BALL RAGE"] = "🐉",
-    ["DRAGON BLOX"] = "🐲",
-    ["DUNGEON LOOTR"] = "💰",
-    ["DUNGEON QUEST REBORN"] = "🏰",
-    ["EVADE"] = "🏃",
-    ["EVOMON"] = "🐾",
-    ["FISCH"] = "🎣",
-    ["FISH IT"] = "🐟",
-    ["FORSAKEN"] = "💀",
-    ["FRUIT BATTLEGROUNDS"] = "🍉",
-    ["GARDEN TOWER DEFENSE"] = "🌻",
-    ["GRAND PIECE ONLINE"] = "⚓",
-    ["GROW A CHICKEN FIGHTER"] = "🐔",
-    ["GROW A GARDEN"] = "🌱",
-    ["GROW A GARDEN 2"] = "🌿",
-    ["HAZE SEAS"] = "🌁",
-    ["HUNTY ZOMBIE"] = "💀",
-    ["INK GAME"] = "🐙",
-    ["IRON SOUL"] = "🔧",
-    ["ITEM ASYLUM"] = "⚔️",
-    ["JAILBREAK"] = "🚓",
-    ["JUJUTSU INFINITE"] = "🌀",
-    ["JUJUTSU ZERO"] = "🔮",
-    ["KAISEN"] = "✨",
-    ["KICK A LUCKY BLOCK"] = "🍀",
-    ["KING LEGACY"] = "👑",
-    ["MEDVED"] = "🐻",
-    ["MINE A MOUNTAIN"] = "🗻",
-    ["MURDER MYSTERY"] = "🔍",
-    ["MUSCLE LEGENDS"] = "💪",
-    ["NINJA TIMES"] = "👺",
-    ["NOTORIETY PAYDAY"] = "💰",
-    ["PIGGY"] = "🐷",
-    ["PLANTAS VS BRAINROT"] = "🌱",
-    ["PREHISTORIC FARM"] = "🐉",
-    ["PROJECT SLAYERS 2"] = "👊",
-    ["PROSPECTING"] = "💎",
-    ["RAISE A FLOPPA"] = "🐈",
-    ["RAISE ANIMALS"] = "🐮",
-    ["RIDE A PET"] = "🐎",
-    ["RIVALS"] = "🎯",
-    ["RNG SLIME"] = "💧",
-    ["SAILOR PIECE"] = "⚓",
-    ["SCRIPTS UNIVERSALES"] = "🌐",
-    ["SHINDO LIFE 2"] = "👺",
-    ["SLAP BATTLES"] = "👋",
-    ["SMASH PROJECT"] = "💥",
-    ["SOLO HUNTER"] = "🎯",
-    ["STEAL A BRAINROT"] = "👾",
-    ["STEAL AN EGG"] = "🐣",
-    ["SURVIVE A MILLION MONKEYS"] = "🐒",
-    ["SURVIVE LAVA BRAINROT"] = "🌋",
-    ["SURVIVE THE APOCALYPSE"] = "💀",
-    ["THE FORGE"] = "🔨",
-    ["THE STRONGEST BATTLEGROUNDS"] = "👊",
-    ["TOWER DEFENSE SIMULATOR"] = "🏰",
-    ["TOWER OF HELL"] = "🗼",
-    ["TSUNAMI BRAINROT"] = "🌊",
-    ["UNIVERSAL TOWER DEFENSE"] = "🏰",
-    ["VOX SEAS"] = "🌊",
-    ["WEAK LEGACY"] = "🔪",
-    ["WIZARD ARCHEMY"] = "🔮",
-}
+local ScriptsURL = "https://ahst-scripts-api.mw-zerophyx.workers.dev/scripts"
 
 local function SortByName(First, Second)
     local A, B = string.lower(First.Name), string.lower(Second.Name)
@@ -191,40 +74,103 @@ local function SortByName(First, Second)
     return A < B
 end
 
+local function HasText(Value)
+    return type(Value) == "string" and Value:find("%S") ~= nil
+end
+
 local function LoadGames()
-    local Result = {}
+    local Result, ById = {}, {}
     local ok, data = pcall(function()
-        return HttpService:JSONDecode(game:HttpGet(ScriptsURL .. "?t=" .. tostring(os.time())))
+        return HttpService:JSONDecode(game:HttpGet(ScriptsURL))
     end)
-    if not ok or type(data) ~= "table" or type(data.games) ~= "table" then
+    if not ok or type(data) ~= "table" or type(data.scripts) ~= "table" then
         Notify(HubName, "No se pudo cargar la lista de scripts", 8)
-        warn(HubName .. " | scripts.json | " .. tostring(data))
+        warn(HubName .. " | /scripts | " .. tostring(data))
         return Result
     end
-    for GameName, List in pairs(data.games) do
-        local Scripts = {}
-        if type(List) == "table" then
-            for _, Item in ipairs(List) do
-                if type(Item) == "table" and type(Item.name) == "string" and type(Item.script) == "string" then
-                    table.insert(Scripts, {
-                        Name = Item.name,
-                        Source = Item.script,
-                        Note = type(Item.note) == "string" and Item.note or nil
-                    })
-                end
+    for _, Item in ipairs(data.scripts) do
+        if type(Item) == "table" and HasText(Item.juego) and HasText(Item.nombre) and HasText(Item.script)
+            and (Item.tipo == "script" or Item.tipo == "link" or Item.tipo == "key") then
+            local Id = HasText(Item.juego_id) and Item.juego_id or Item.juego
+            local Game = ById[Id]
+            if not Game then
+                Game = {Name = Item.juego, Scripts = {}}
+                ById[Id] = Game
+                table.insert(Result, Game)
             end
-        end
-        if #Scripts > 0 then
-            table.sort(Scripts, SortByName)
-            table.insert(Result, {
-                Name = GameName,
-                Emoji = GameEmojis[GameName] or DefaultEmoji,
-                Scripts = Scripts
+            local Universe = tonumber(Item.universeId)
+            if Universe and Universe > 0 and Universe % 1 == 0 then
+                Game.Icon = "rbxthumb://type=GameIcon&id=" .. tostring(Universe) .. "&w=150&h=150"
+            end
+            if HasText(Item.imagen) and Item.imagen:match("^https://tr%.rbxcdn%.com/") then
+                Game.Image = Item.imagen
+            end
+            table.insert(Game.Scripts, {
+                Name = Item.nombre,
+                Source = Item.script,
+                Kind = Item.tipo,
+                Note = Item.tipo == "link" and "Copiar enlace" or Item.tipo == "key" and "Copiar código para insertar tu clave" or nil
             })
         end
     end
+    for _, Game in ipairs(Result) do
+        table.sort(Game.Scripts, SortByName)
+    end
     table.sort(Result, SortByName)
     return Result
+end
+
+local function LoadTabIcons(Container, ByTitle)
+    local Pending = {}
+    for _, Button in ipairs(Container:GetChildren()) do
+        local Title = Button:FindFirstChild("Title")
+        local Game = Title and Title:IsA("TextLabel") and ByTitle[Title.Text]
+        if Game then
+            local Icon = Instance.new("ImageLabel")
+            Icon.Name = "GameIcon"
+            Icon.BackgroundTransparency = 1
+            Icon.AnchorPoint = Vector2.new(0, 0.5)
+            Icon.Position = UDim2.new(0, 8, 0.5, 0)
+            Icon.Size = UDim2.fromOffset(20, 20)
+            Icon.Image = Game.Icon or Logo
+            Icon.Parent = Button
+            Instance.new("UICorner", Icon).CornerRadius = UDim.new(0, 4)
+            Title.Position = UDim2.fromOffset(33, 0)
+            Title.Size = UDim2.new(1, -35, 1, 0)
+            if Game.Image then
+                table.insert(Pending, {Icon = Icon, Game = Game})
+            end
+        end
+    end
+    local GetAsset = getcustomasset or getsynasset
+    if not (GetAsset and writefile) then
+        return
+    end
+    local function LoadPending()
+        while #Pending > 0 do
+            local Entry = table.remove(Pending)
+            local Icon, Game = Entry.Icon, Entry.Game
+            if Icon.Parent and (not Game.Icon or not Icon.IsLoaded) then
+                local Hash = Game.Image:match("/[%d]+DAY%-(%x+)/")
+                if Hash then
+                    pcall(function()
+                        local Path = "AHST-Hub/game-" .. Hash .. ".png"
+                        if not (isfile and isfile(Path)) then
+                            local Bytes = game:HttpGet(Game.Image)
+                            if Bytes:sub(1, 8) ~= "\137PNG\r\n\26\n" then
+                                return
+                            end
+                            writefile(Path, Bytes)
+                        end
+                        Icon.Image = GetAsset(Path)
+                    end)
+                end
+            end
+        end
+    end
+    for _ = 1, math.min(4, #Pending) do
+        task.delay(8, LoadPending)
+    end
 end
 
 local Games = LoadGames()
@@ -406,11 +352,14 @@ local function LoadHub()
         end
     })
 
-    table.sort(Games, SortByName)
-
-    local SearchEntries = {}
+    local SearchEntries, ByTitle = {}, {}
     for _, Game in ipairs(Games) do
-        local TabTitle = Game.Emoji .. "┃" .. Game.Name
+        local TabTitle = Game.Name
+        if Game.Icon or Game.Image then
+            ByTitle[TabTitle] = Game
+        else
+            TabTitle = "🎮┃" .. Game.Name
+        end
         local GameTab = Window:MakeTab({TabTitle})
         GameTab:AddSection(Game.Name)
         table.insert(SearchEntries, {
@@ -425,7 +374,13 @@ local function LoadHub()
                 Title = Item.Name,
                 Description = Item.Note,
                 Callback = function()
-                    RunScript(Item.Name, Item.Source)
+                    if Item.Kind == "script" then
+                        RunScript(Item.Name, Item.Source)
+                    elseif CopyText(Item.Source) then
+                        Notify(HubName, Item.Kind == "link" and "Enlace copiado" or "Código copiado. Inserta tu clave antes de ejecutarlo.")
+                    else
+                        Notify(HubName, "No se pudo copiar al portapapeles", 6)
+                    end
                 end
             })
             table.insert(SearchEntries, {
@@ -437,6 +392,7 @@ local function LoadHub()
         end
     end
 
+    LoadTabIcons(Window:GetElements().TabsContainer, ByTitle)
     AddCatalogSearch(DiscordTab, SearchEntries)
 end
 
@@ -559,7 +515,7 @@ local function ShowDiscordPrompt()
         if Closing then
             return
         end
-        if CopyInvite() then
+        if CopyText(Invite) then
             JoinButton.Text = "¡Invitación copiada!"
             Notify(HubName, "Invitación copiada al portapapeles", 5)
         else
