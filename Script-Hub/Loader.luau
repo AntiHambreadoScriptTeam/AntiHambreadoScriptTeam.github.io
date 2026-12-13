@@ -1,5 +1,3 @@
-
-
 local HubName = "AHST HUB"
 local Invite = "https://discord.gg/rTGF5xhe3h"
 local LogoURL = "https://antihambreadoscriptteam.github.io/Script-Hub/4feec9d1-30a9-475f-b557-a5020d537615.png"
@@ -105,7 +103,7 @@ local function LoadGames()
                 Game.Icon = "rbxthumb://type=GameIcon&id=" .. tostring(Universe) .. "&w=150&h=150"
             end
             if HasText(Item.imagen) and Item.imagen:match("^https://tr%.rbxcdn%.com/") then
-                Game.Image = Item.imagen
+                Game.Image = (Item.imagen:gsub("/[Ww][Ee][Bb][Pp]/", "/Png/"))
             end
             table.insert(Game.Scripts, {
                 Name = Item.nombre,
@@ -147,6 +145,9 @@ local function LoadTabIcons(Container, ByTitle)
     local GetAsset = getcustomasset or getsynasset
     if not (GetAsset and writefile) then
         return
+    end
+    if isfolder and makefolder and not isfolder("AHST-Hub") then
+        makefolder("AHST-Hub")
     end
     local function LoadPending()
         while #Pending > 0 do
