@@ -1,4719 +1,720 @@
-<!doctype html>
-<html lang="es-MX">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Descarga la app oficial de Anti-Hambreado para Android y Windows. Scripts, executores y bypass con enlaces directos, sin acortadores ni anuncios."
-    />
-    <title>Anti-Hambreado App — Descarga oficial para Android y Windows</title>
-    <link rel="icon" href="https://i.postimg.cc/wTpYKGqV/Anti-Hambreado.jpg" type="image/jpeg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        color-scheme: dark;
-        --bg: #000000;
-        --fg: #f4f4f5;
-        --muted: rgba(244, 244, 245, 0.66);
-        --faint: rgba(244, 244, 245, 0.44);
-        --s1: #0a0a0b;
-        --s2: #121215;
-        --well: #050506;
-        --red: #e50036;
-        --red-hi: #f2384b;
-        --red-deep: #9e0018;
-        --red-tint: rgba(242, 56, 75, 0.14);
-        --red-line: rgba(242, 56, 75, 0.38);
-        --ok: #86efac;
-        --warn: #fcd34d;
-        --bad: #fca5a5;
-        --line: rgba(255, 255, 255, 0.08);
-        --line-2: rgba(255, 255, 255, 0.15);
-        --ease: cubic-bezier(0.16, 1, 0.3, 1);
-        --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
-        --spring: linear(0, 0.034 1.5%, 0.136 3.3%, 0.494 8.6%, 0.809 14%, 1.013 19.4%, 1.088 23%, 1.115 26.3%, 1.106 29.6%, 1.062 34.9%, 1.008 41.6%, 0.983 47.2%, 0.979 53%, 0.993 64.6%, 1.002 77.4%, 1);
-        --spring-soft: linear(0, 0.05 2%, 0.2 5%, 0.62 12%, 0.9 19%, 1.02 26%, 1.04 31%, 1.02 40%, 1 55%, 1);
-        --wrap: 74rem;
-        --r-xl: 1.75rem;
-        --r-lg: 1.25rem;
-        --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-        --mono: "Geist Mono", ui-monospace, "Cascadia Code", monospace;
-      }
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-
-      html {
-        background: var(--bg);
-        scroll-behavior: smooth;
-        scroll-padding-top: 5.5rem;
-        scrollbar-color: #27272a var(--bg);
-        scrollbar-width: thin;
-      }
-
-      body {
-        margin: 0;
-        min-width: 20rem;
-        background: var(--bg);
-        color: var(--fg);
-        font-family: var(--font);
-        font-size: 1rem;
-        line-height: 1.55;
-        -webkit-font-smoothing: antialiased;
-        text-rendering: optimizeLegibility;
-        overflow-x: clip;
-      }
-
-      ::selection {
-        background: rgba(229, 0, 54, 0.45);
-        color: #fff;
-      }
-
-      :focus-visible {
-        outline: 2px solid var(--red-hi);
-        outline-offset: 3px;
-        border-radius: 0.5rem;
-      }
-
-      a {
-        color: inherit;
-        text-underline-offset: 0.22em;
-      }
-
-      button {
-        font: inherit;
-        color: inherit;
-      }
-
-      h1,
-      h2,
-      h3 {
-        margin: 0;
-        font-weight: 500;
-        letter-spacing: -0.035em;
-        text-wrap: balance;
-      }
-
-      p {
-        margin: 0;
-      }
-
-      .sr-only {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-        white-space: nowrap;
-      }
-
-      .wrap {
-        width: min(100% - 2rem, var(--wrap));
-        margin-inline: auto;
-      }
-
-      .icon {
-        width: 1.15em;
-        height: 1.15em;
-        flex: none;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 1.8;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-
-      .icon.fill {
-        fill: currentColor;
-        stroke: none;
-      }
-
-      .liquid-glass {
-        position: relative;
-        isolation: isolate;
-        background: linear-gradient(
-          180deg,
-          rgba(255, 255, 255, 0.08) 0%,
-          rgba(255, 255, 255, 0.025) 45%,
-          rgba(8, 8, 10, 0.62) 100%
-        );
-        -webkit-backdrop-filter: blur(24px) saturate(1.75) brightness(0.94);
-        backdrop-filter: blur(24px) saturate(1.75) brightness(0.94);
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.22),
-          inset 0 -1px 0 rgba(255, 255, 255, 0.04),
-          inset 1px 0 0 rgba(255, 255, 255, 0.07),
-          inset -1px 0 0 rgba(255, 255, 255, 0.05),
-          0 28px 70px -28px rgba(0, 0, 0, 0.96),
-          0 4px 16px rgba(0, 0, 0, 0.45);
-      }
-
-      .liquid-glass::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -2;
-        border-radius: inherit;
-        -webkit-backdrop-filter: url(#lg) blur(16px) saturate(1.85);
-        backdrop-filter: url(#lg) blur(16px) saturate(1.85);
-        pointer-events: none;
-      }
-
-      .liquid-glass::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: 2;
-        border-radius: inherit;
-        padding: 1px;
-        background: linear-gradient(
-          180deg,
-          rgba(255, 255, 255, 0.24) 0%,
-          rgba(255, 255, 255, 0.05) 38%,
-          rgba(255, 255, 255, 0.01) 65%,
-          rgba(255, 255, 255, 0.1) 100%
-        );
-        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-        -webkit-mask-composite: xor;
-        mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-        mask-composite: exclude;
-        pointer-events: none;
-      }
-
-      .qc-mount {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        position: relative;
-        flex: none;
-        line-height: 0;
-      }
-
-      .qc-mount svg,
-      .qc-mount canvas {
-        width: 100%;
-        height: 100%;
-        display: block;
-      }
-
-      .site-header {
-        position: fixed;
-        inset: 0 0 auto;
-        z-index: 50;
-        padding-top: 0.65rem;
-        pointer-events: none;
-        transition: padding-top 0.4s var(--ease);
-      }
-
-      .nav-bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        height: 4rem;
-        padding: 0 0.75rem 0 1rem;
-        border-radius: 999px;
-        border: 1px solid transparent;
-        pointer-events: auto;
-        transition:
-          background 0.4s var(--ease),
-          border-color 0.4s var(--ease),
-          box-shadow 0.4s var(--ease),
-          backdrop-filter 0.4s var(--ease);
-      }
-
-      .site-header.is-scrolled .nav-bar {
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.085) 0%, rgba(16, 16, 20, 0.78) 100%);
-        border-color: var(--line-2);
-        -webkit-backdrop-filter: blur(24px) saturate(1.8) brightness(0.96);
-        backdrop-filter: blur(24px) saturate(1.8) brightness(0.96);
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.2),
-          inset 0 -1px 0 rgba(255, 255, 255, 0.04),
-          0 20px 50px -20px rgba(0, 0, 0, 0.95);
-      }
-
-      .brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.65rem;
-        font-weight: 600;
-        letter-spacing: -0.03em;
-        text-decoration: none;
-        font-size: 1.02rem;
-      }
-
-      .brand-logo {
-        width: 1.85rem;
-        height: 1.85rem;
-        border-radius: 0.5rem;
-        object-fit: cover;
-        flex: none;
-      }
-
-      .nav-links {
-        display: flex;
-        gap: 0.2rem;
-        padding: 0.25rem;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid var(--line);
-      }
-
-      .nav-links a {
-        padding: 0.42rem 0.9rem;
-        border-radius: 999px;
-        color: var(--muted);
-        font-size: 0.9rem;
-        text-decoration: none;
-        transition:
-          color 0.25s,
-          background-color 0.25s;
-      }
-
-      .nav-links a:hover {
-        color: var(--fg);
-        background: rgba(255, 255, 255, 0.08);
-      }
-
-      .nav-cta {
-        opacity: 0;
-        translate: 0 -4px;
-        pointer-events: none;
-        transition:
-          opacity 0.35s var(--ease),
-          translate 0.35s var(--ease);
-      }
-
-      .site-header.is-scrolled .nav-cta {
-        opacity: 1;
-        translate: 0;
-        pointer-events: auto;
-      }
-
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.55rem;
-        min-height: 3.15rem;
-        padding: 0 1.55rem;
-        border: 1px solid transparent;
-        border-radius: 999px;
-        font-size: 1rem;
-        font-weight: 500;
-        letter-spacing: -0.01em;
-        text-decoration: none;
-        cursor: pointer;
-        transition:
-          transform 0.45s var(--spring),
-          background-color 0.25s,
-          border-color 0.25s,
-          box-shadow 0.35s var(--ease);
-      }
-
-      .btn:active {
-        transform: scale(0.96);
-        transition-duration: 0.12s;
-      }
-
-      .btn-primary {
-        background: var(--red);
-        color: #fff;
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.22),
-          0 10px 26px -12px rgba(229, 0, 54, 0.55);
-      }
-
-      .btn-primary:hover {
-        background: #cc0030;
-      }
-
-      .btn-ghost {
-        background: rgba(255, 255, 255, 0.07);
-        border-color: var(--line-2);
-        color: var(--fg);
-        -webkit-backdrop-filter: blur(14px);
-        backdrop-filter: blur(14px);
-      }
-
-      .btn-ghost:hover {
-        background: rgba(255, 255, 255, 0.13);
-        border-color: rgba(255, 255, 255, 0.24);
-      }
-
-      .btn-sm {
-        min-height: 2.5rem;
-        padding: 0 1.15rem;
-        font-size: 0.9rem;
-      }
-
-      .btn .icon {
-        width: 1.15em;
-        height: 1.15em;
-      }
-
-      .js .rv {
-        opacity: 0;
-        transform: translateY(24px);
-        filter: blur(6px);
-        transition:
-          opacity 0.9s var(--ease),
-          transform 1s var(--ease),
-          filter 0.9s var(--ease);
-        transition-delay: var(--d, 0s);
-      }
-
-      .js .rv.in {
-        opacity: 1;
-        transform: none;
-        filter: none;
-      }
-
-      .hero {
-        position: relative;
-        padding-top: clamp(7.5rem, 16vh, 10.5rem);
-        text-align: center;
-      }
-
-      .hero::before {
-        position: absolute;
-        inset: -8rem 0 auto;
-        height: 44rem;
-        z-index: -1;
-        background: radial-gradient(
-          ellipse 48% 38% at 50% 42%,
-          rgba(229, 0, 54, 0.16),
-          transparent 72%
-        );
-        content: "";
-        pointer-events: none;
-      }
-
-      .hero h1 {
-        font-size: clamp(2.75rem, 7.2vw, 5.65rem);
-        line-height: 1.02;
-        letter-spacing: -0.04em;
-      }
-
-      .hero h1 .line {
-        display: block;
-      }
-
-      .hero h1 .qc-mount {
-        width: 1.06em;
-        height: 1.06em;
-        margin: 0 0.04em 0 0.06em;
-        vertical-align: -0.14em;
-      }
-
-      .js .hero h1 .qc-mount {
-        animation: crown-drop 1.15s var(--spring-soft) 0.15s both;
-      }
-
-      @keyframes crown-drop {
-        0% {
-          opacity: 0;
-          transform: translateY(-0.45em) scale(0.72);
-          filter: blur(6px);
-        }
-        65% {
-          opacity: 1;
-          filter: blur(0);
-        }
-        100% {
-          transform: none;
-        }
-      }
-
-      .hero-lede {
-        max-width: 39rem;
-        margin: 1.5rem auto 0;
-        color: var(--muted);
-        font-size: clamp(1.06rem, 1.8vw, 1.25rem);
-        line-height: 1.52;
-        text-wrap: pretty;
-      }
-
-      .hero-actions {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.75rem;
-        margin-top: 2.15rem;
-      }
-
-      .hero-meta {
-        margin-top: 1rem;
-        color: var(--faint);
-        font-size: 0.88rem;
-      }
-
-      .hero-meta a {
-        color: var(--muted);
-      }
-
-      .mock-wrap {
-        position: relative;
-        margin-top: clamp(3rem, 7vw, 4.75rem);
-      }
-
-      .mock-wrap::after {
-        position: absolute;
-        inset: auto 10% -2.75rem;
-        height: 5.5rem;
-        z-index: -1;
-        background: radial-gradient(ellipse at center, rgba(229, 0, 54, 0.24), transparent 70%);
-        filter: blur(22px);
-        content: "";
-      }
-
-      .mock {
-        position: relative;
-        overflow: hidden;
-        border-radius: clamp(1rem, 2vw, 1.5rem);
-        text-align: left;
-      }
-
-      .mock-stage {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 1120px;
-        height: 660px;
-        transform-origin: 0 0;
-        font-size: 14px;
-        line-height: 1.45;
-        display: flex;
-        flex-direction: column;
-      }
-
-      .m-titlebar {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        height: 44px;
-        padding: 0 0 0 18px;
-        border-bottom: 1px solid var(--line);
-        background: rgba(255, 255, 255, 0.02);
-        color: var(--muted);
-        font-size: 13px;
-        flex: none;
-      }
-
-      .m-titlebar-logo {
-        width: 18px;
-        height: 18px;
-        border-radius: 5px;
-        object-fit: cover;
-      }
-
-      .m-winctl {
-        display: flex;
-        margin-left: auto;
-        height: 100%;
-      }
-
-      .m-winctl span {
-        display: grid;
-        place-items: center;
-        width: 46px;
-        color: var(--faint);
-      }
-
-      .m-body {
-        display: flex;
-        flex: 1;
-        min-height: 0;
-      }
-
-      .m-side {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        width: 224px;
-        padding: 16px 14px;
-        border-right: 1px solid var(--line);
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(10, 10, 12, 0.72) 100%);
-        flex: none;
-      }
-
-      .m-side-brand {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 2px 6px 6px;
-      }
-
-      .m-side-brand strong {
-        display: block;
-        font-size: 13px;
-        font-weight: 600;
-        line-height: 1.2;
-      }
-
-      .m-side-brand span {
-        display: block;
-        font-size: 11px;
-        color: var(--faint);
-      }
-
-      .m-side-search {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        height: 36px;
-        padding: 0 10px;
-        border-radius: 10px;
-        border: 1px solid var(--line);
-        background: var(--well);
-        color: var(--faint);
-        font-size: 12.5px;
-      }
-
-      .m-side-search kbd {
-        margin-left: auto;
-        padding: 2px 6px;
-        border-radius: 5px;
-        border: 1px solid var(--line-2);
-        background: rgba(255, 255, 255, 0.05);
-        font-family: var(--mono);
-        font-size: 10px;
-        color: var(--muted);
-      }
-
-      .m-side-nav {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-      }
-
-      .m-tab-ind {
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 0;
-        height: 38px;
-        border-radius: 10px;
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04));
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
-        transition: transform 0.5s var(--spring);
-        pointer-events: none;
-      }
-
-      .m-tab-ind.is-stretch {
-        animation: liquidStretch 0.48s var(--ease);
-      }
-
-      @keyframes liquidStretch {
-        0% {
-          scale: 1 1;
-        }
-        35% {
-          scale: 0.97 1.22;
-        }
-        65% {
-          scale: 1.01 0.95;
-        }
-        100% {
-          scale: 1 1;
-        }
-      }
-
-      .m-side-btn {
-        position: relative;
-        z-index: 1;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        height: 38px;
-        padding: 0 12px;
-        border-radius: 10px;
-        color: var(--muted);
-        font-size: 13px;
-        font-weight: 500;
-        transition:
-          color 0.3s var(--ease),
-          transform 0.2s var(--ease);
-      }
-
-      .m-side-btn .icon {
-        width: 16px;
-        height: 16px;
-        color: var(--faint);
-        transition: color 0.3s var(--ease);
-      }
-
-      .m-side-btn.is-active {
-        color: var(--fg);
-      }
-
-      .m-side-btn.is-active .icon {
-        color: var(--red-hi);
-      }
-
-      .m-side-spacer {
-        flex: 1;
-      }
-
-      .m-profile {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 8px 10px;
-        border-radius: 12px;
-        border: 1px solid var(--line);
-        background: rgba(255, 255, 255, 0.03);
-      }
-
-      .m-avatar {
-        display: grid;
-        place-items: center;
-        width: 28px;
-        height: 28px;
-        border-radius: 50%;
-        background: rgba(229, 0, 54, 0.18);
-        border: 1px solid var(--red-line);
-        color: var(--fg);
-        font-size: 12px;
-        font-weight: 600;
-      }
-
-      .m-profile-meta strong {
-        display: block;
-        font-size: 12.5px;
-        font-weight: 500;
-      }
-
-      .m-profile-meta span {
-        display: block;
-        font-size: 11px;
-        color: var(--faint);
-      }
-
-      .m-main {
-        position: relative;
-        flex: 1;
-        min-width: 0;
-        background: var(--well);
-      }
-
-      .m-view {
-        position: absolute;
-        inset: 0;
-        padding: 26px 28px;
-        opacity: 0;
-        transform: translateY(8px);
-        transition:
-          opacity 0.45s var(--ease),
-          transform 0.55s var(--ease);
-        pointer-events: none;
-      }
-
-      .m-view.is-active {
-        opacity: 1;
-        transform: none;
-      }
-
-      .m-hello {
-        color: var(--faint);
-        font-size: 12.5px;
-      }
-
-      .m-view .m-h {
-        margin-top: 2px;
-        font-size: 26px;
-        font-weight: 600;
-        letter-spacing: -0.03em;
-      }
-
-      .m-sub {
-        margin-top: 4px;
-        color: var(--muted);
-        font-size: 13.5px;
-      }
-
-      .m-search {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        height: 44px;
-        margin-top: 16px;
-        padding: 0 14px;
-        border: 1px solid var(--line-2);
-        border-radius: 12px;
-        background: var(--s1);
-        color: var(--faint);
-        transition:
-          border-color 0.3s,
-          box-shadow 0.3s;
-      }
-
-      .m-search.is-focus {
-        border-color: var(--red-line);
-        box-shadow: 0 0 0 3px rgba(229, 0, 54, 0.12);
-      }
-
-      .m-typed {
-        color: var(--fg);
-        font-size: 14px;
-        text-transform: uppercase;
-        letter-spacing: 0.02em;
-      }
-
-      .m-ph {
-        font-size: 14px;
-      }
-
-      .m-caret {
-        width: 2px;
-        height: 17px;
-        margin-left: -8px;
-        background: var(--red-hi);
-        animation: caret 1s steps(1) infinite;
-      }
-
-      @keyframes caret {
-        50% {
-          opacity: 0;
-        }
-      }
-
-      .m-kbd {
-        margin-left: auto;
-        padding: 2px 7px;
-        border: 1px solid var(--line-2);
-        border-radius: 6px;
-        font-family: var(--mono);
-        font-size: 11px;
-      }
-
-      .m-filters {
-        display: flex;
-        gap: 14px;
-        margin-top: 14px;
-        font-size: 12.5px;
-        color: var(--faint);
-      }
-
-      .m-filters span.is-on {
-        color: var(--fg);
-        font-weight: 500;
-        border-bottom: 1.5px solid var(--red-hi);
-        padding-bottom: 2px;
-      }
-
-      .m-list {
-        display: flex;
-        flex-direction: column;
-        margin: 14px 0 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .m-row {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        height: 50px;
-        margin-bottom: 8px;
-        padding: 0 10px 0 16px;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        background: var(--s1);
-        overflow: hidden;
-        transition:
-          opacity 0.4s var(--ease),
-          height 0.5s var(--ease),
-          margin 0.5s var(--ease),
-          border-width 0.5s var(--ease),
-          border-color 0.4s var(--ease),
-          background-color 0.4s var(--ease);
-      }
-
-      .m-row.is-out {
-        height: 0;
-        margin-bottom: 0;
-        opacity: 0;
-        border-width: 0;
-      }
-
-      .m-row.is-hot {
-        border-color: var(--red-line);
-        background: rgba(229, 0, 54, 0.08);
-      }
-
-      .m-row-name {
-        font-size: 13.5px;
-        font-weight: 500;
-        letter-spacing: 0.01em;
-      }
-
-      .m-row-meta {
-        color: var(--faint);
-        font-size: 12px;
-      }
-
-      .m-copy {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        margin-left: auto;
-        padding: 6px 13px;
-        border: 1px solid var(--line-2);
-        border-radius: 8px;
-        font-size: 12.5px;
-        transition:
-          background-color 0.3s,
-          border-color 0.3s,
-          transform 0.25s var(--spring);
-      }
-
-      .m-copy.is-done {
-        border-color: transparent;
-        background: var(--red);
-        color: #fff;
-      }
-
-      .m-copy.is-press,
-      .m-btn.is-press,
-      .m-side-btn.is-press {
-        transform: scale(0.94);
-      }
-
-      .m-input {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        height: 48px;
-        margin-top: 18px;
-        padding: 0 7px 0 14px;
-        border: 1px solid var(--line-2);
-        border-radius: 12px;
-        background: var(--s1);
-        color: var(--faint);
-      }
-
-      .m-url {
-        flex: 1;
-        overflow: hidden;
-        color: var(--fg);
-        font-family: var(--mono);
-        font-size: 12.5px;
-        white-space: nowrap;
-      }
-
-      .m-btn {
-        padding: 8px 15px;
-        border-radius: 8px;
-        background: var(--fg);
-        color: #000;
-        font-size: 12.5px;
-        font-weight: 500;
-        transition: transform 0.25s var(--spring);
-      }
-
-      .m-mode-line {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        margin-top: 14px;
-        color: var(--muted);
-        font-size: 12.5px;
-      }
-
-      .m-mode-line .icon {
-        color: var(--red-hi);
-      }
-
-      .m-route {
-        display: flex;
-        align-items: center;
-        margin-top: 24px;
-      }
-
-      .m-node {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 10px 14px;
-        border: 1px solid var(--line-2);
-        border-radius: 12px;
-        background: var(--s1);
-        color: var(--muted);
-        font-size: 13px;
-        transition:
-          border-color 0.4s,
-          color 0.4s,
-          background-color 0.4s;
-      }
-
-      .m-node .icon {
-        width: 14px;
-        height: 14px;
-        color: var(--faint);
-      }
-
-      .m-node.is-run {
-        border-color: rgba(255, 255, 255, 0.48);
-        color: var(--fg);
-      }
-
-      .m-node.is-run .icon {
-        color: var(--fg);
-        animation: refreshSpin 0.9s linear infinite;
-      }
-
-      @keyframes refreshSpin {
-        to {
-          transform: rotate(360deg);
-        }
-      }
-
-      .m-node.is-fail {
-        color: var(--faint);
-        text-decoration: line-through;
-      }
-
-      .m-node.is-ok {
-        border-color: var(--red-line);
-        background: var(--red-tint);
-        color: var(--fg);
-      }
-
-      .m-node.is-ok .icon {
-        color: var(--red-hi);
-      }
-
-      .m-link {
-        position: relative;
-        width: 40px;
-        height: 2px;
-        background: #232327;
-        overflow: hidden;
-      }
-
-      .m-link::after {
-        position: absolute;
-        inset: 0;
-        background: var(--red-hi);
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 0.55s var(--ease);
-        content: "";
-      }
-
-      .m-link.is-on::after {
-        transform: scaleX(1);
-      }
-
-      .m-result {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-top: 24px;
-        padding: 15px;
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        background: var(--s1);
-        opacity: 0;
-        transform: translateY(10px);
-        transition:
-          opacity 0.5s var(--ease),
-          transform 0.6s var(--ease);
-      }
-
-      .m-result.is-on {
-        opacity: 1;
-        transform: none;
-      }
-
-      .m-result-icon {
-        display: grid;
-        place-items: center;
-        width: 34px;
-        height: 34px;
-        border-radius: 10px;
-        background: var(--red);
-        color: #fff;
-      }
-
-      .m-result small {
-        display: block;
-        color: var(--faint);
-        font-size: 12px;
-      }
-
-      .zani-avatar {
-        display: grid;
-        place-items: center;
-        width: 42px;
-        height: 42px;
-        border: 1px solid var(--red-line);
-        border-radius: 50%;
-        background: radial-gradient(circle at 50% 35%, rgba(229, 0, 54, 0.22), #0a0a0c 72%);
-        flex: none;
-        padding: 5px;
-      }
-
-      .zani-avatar .qc-mount {
-        width: 100%;
-        height: 100%;
-      }
-
-      .m-toast {
-        position: absolute;
-        bottom: 24px;
-        left: 50%;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 9px 16px;
-        border-radius: 999px;
-        border: 1px solid var(--line-2);
-        background: rgba(18, 18, 22, 0.92);
-        -webkit-backdrop-filter: blur(18px);
-        backdrop-filter: blur(18px);
-        color: var(--fg);
-        font-size: 13px;
-        font-weight: 500;
-        opacity: 0;
-        transform: translate(-50%, 16px);
-        transition:
-          opacity 0.38s var(--ease),
-          transform 0.45s var(--spring);
-        box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.85);
-      }
-
-      .m-toast .icon {
-        color: var(--ok);
-      }
-
-      .m-toast.is-on {
-        opacity: 1;
-        transform: translate(-50%, 0);
-      }
-
-      .m-cursor {
-        position: absolute;
-        top: 0;
-        left: 0;
-        z-index: 5;
-        width: 22px;
-        height: 22px;
-        transform: translate(620px, 500px);
-        transition: transform 0.85s var(--ease);
-        pointer-events: none;
-      }
-
-      .m-cursor svg {
-        display: block;
-        width: 100%;
-        height: 100%;
-        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.7));
-      }
-
-      .m-cursor::after {
-        position: absolute;
-        top: -10px;
-        left: -10px;
-        width: 22px;
-        height: 22px;
-        border: 2px solid var(--red-hi);
-        border-radius: 50%;
-        opacity: 0;
-        content: "";
-      }
-
-      .m-cursor.is-click::after {
-        animation: ripple 0.5s var(--ease) forwards;
-      }
-
-      @keyframes ripple {
-        from {
-          opacity: 1;
-          transform: scale(0.3);
-        }
-        to {
-          opacity: 0;
-          transform: scale(1.6);
-        }
-      }
-
-      .mock-stage.is-compact .m-side {
-        width: 68px;
-        padding: 14px 10px;
-      }
-
-      .mock-stage.is-compact .m-side-brand div,
-      .mock-stage.is-compact .m-side-search,
-      .mock-stage.is-compact .m-side-btn span,
-      .mock-stage.is-compact .m-profile-meta {
-        display: none;
-      }
-
-      .mock-stage.is-compact .m-side-btn {
-        justify-content: center;
-        padding: 0;
-      }
-
-      .section {
-        padding-block: clamp(5.5rem, 12vw, 9.5rem) 0;
-      }
-
-      .section-head {
-        max-width: 48rem;
-        margin: 0 auto;
-        text-align: center;
-      }
-
-      .section-head h2 {
-        font-size: clamp(2.05rem, 4.8vw, 3.45rem);
-        line-height: 1.06;
-      }
-
-      .section-head p {
-        max-width: 42rem;
-        margin: 1.15rem auto 0;
-        color: var(--muted);
-        font-size: clamp(1.02rem, 1.55vw, 1.18rem);
-        text-wrap: pretty;
-      }
-
-      .platforms {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.25rem;
-        margin-top: 3.5rem;
-      }
-
-      .card {
-        border-radius: var(--r-xl);
-        overflow: hidden;
-      }
-
-      .card-copy {
-        padding: clamp(1.6rem, 3vw, 2.35rem) clamp(1.6rem, 3vw, 2.35rem) 0;
-      }
-
-      .card-copy h3 {
-        font-size: clamp(1.32rem, 2.2vw, 1.6rem);
-        letter-spacing: -0.025em;
-      }
-
-      .card-copy p {
-        max-width: 31rem;
-        margin-top: 0.55rem;
-        color: var(--muted);
-        text-wrap: pretty;
-      }
-
-      .plat-tag {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.45rem;
-        margin-bottom: 0.9rem;
-        color: var(--fg);
-        font-size: 0.92rem;
-        font-weight: 500;
-      }
-
-      .plat-tag .icon {
-        width: 1.2rem;
-        height: 1.2rem;
-        color: var(--red-hi);
-      }
-
-      .plat-specs {
-        margin-top: 1rem;
-        color: var(--faint);
-        font-family: var(--mono);
-        font-size: 0.8rem;
-      }
-
-      .scene {
-        display: block;
-        width: 100%;
-        height: auto;
-        margin-top: 1.35rem;
-      }
-
-      .scene text {
-        font-family: var(--font);
-      }
-
-      .scene * {
-        animation-play-state: paused !important;
-      }
-
-      .scene.playing * {
-        animation-play-state: running !important;
-      }
-
-      .sv-panel {
-        fill: #0a0a0c;
-        stroke: rgba(255, 255, 255, 0.12);
-      }
-
-      .sv-field {
-        fill: #050506;
-        stroke: rgba(255, 255, 255, 0.14);
-      }
-
-      .sv-row {
-        fill: #0d0d10;
-        stroke: rgba(255, 255, 255, 0.08);
-      }
-
-      .sv-t {
-        fill: #f4f4f5;
-        font-size: 15px;
-        font-weight: 500;
-      }
-
-      .sv-m {
-        fill: rgba(244, 244, 245, 0.58);
-        font-size: 12.5px;
-      }
-
-      .sv-s {
-        fill: rgba(244, 244, 245, 0.44);
-        font-size: 11px;
-      }
-
-      .sv-red {
-        fill: var(--red);
-      }
-
-      .sv-stroke {
-        fill: none;
-        stroke: rgba(244, 244, 245, 0.55);
-        stroke-width: 1.8;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-
-      .sv-anim {
-        transform-box: fill-box;
-        transform-origin: center;
-      }
-
-      .ph-ind {
-        animation: ph-ind 9.2s var(--spring-soft) infinite;
-        transform-box: view-box;
-      }
-
-      @keyframes ph-ind {
-        0%,
-        19% {
-          transform: translateX(0) scaleX(1);
-        }
-        23% {
-          transform: translateX(22px) scaleX(1.32);
-        }
-        27%,
-        44% {
-          transform: translateX(44px) scaleX(1);
-        }
-        48% {
-          transform: translateX(66px) scaleX(1.32);
-        }
-        52%,
-        69% {
-          transform: translateX(88px) scaleX(1);
-        }
-        73% {
-          transform: translateX(110px) scaleX(1.32);
-        }
-        77%,
-        93% {
-          transform: translateX(132px) scaleX(1);
-        }
-        97% {
-          transform: translateX(52px) scaleX(1.5);
-        }
-        100% {
-          transform: translateX(0) scaleX(1);
-        }
-      }
-
-      .ph-screen {
-        animation: ph-screen 9.2s var(--ease) infinite;
-      }
-
-      .ph-screen-2 {
-        animation-name: ph-screen-2;
-      }
-
-      .ph-screen-3 {
-        animation-name: ph-screen-3;
-      }
-
-      .ph-screen-4 {
-        animation-name: ph-screen-4;
-      }
-
-      @keyframes ph-screen {
-        0%,
-        20% {
-          opacity: 1;
-          transform: none;
-        }
-        24%,
-        96% {
-          opacity: 0;
-          transform: translateY(8px);
-        }
-        100% {
-          opacity: 1;
-          transform: none;
-        }
-      }
-
-      @keyframes ph-screen-2 {
-        0%,
-        22% {
-          opacity: 0;
-          transform: translateY(8px);
-        }
-        26%,
-        45% {
-          opacity: 1;
-          transform: none;
-        }
-        49%,
-        100% {
-          opacity: 0;
-          transform: translateY(8px);
-        }
-      }
-
-      @keyframes ph-screen-3 {
-        0%,
-        47% {
-          opacity: 0;
-          transform: translateY(8px);
-        }
-        51%,
-        70% {
-          opacity: 1;
-          transform: none;
-        }
-        74%,
-        100% {
-          opacity: 0;
-          transform: translateY(8px);
-        }
-      }
-
-      @keyframes ph-screen-4 {
-        0%,
-        72% {
-          opacity: 0;
-          transform: translateY(8px);
-        }
-        76%,
-        94% {
-          opacity: 1;
-          transform: none;
-        }
-        98%,
-        100% {
-          opacity: 0;
-          transform: translateY(8px);
-        }
-      }
-
-      .dk-key {
-        animation: dk-key 8s var(--spring-soft) infinite;
-      }
-
-      .dk-key-2 {
-        animation-delay: 0.08s;
-      }
-
-      @keyframes dk-key {
-        0%,
-        8%,
-        14%,
-        100% {
-          transform: translateY(0);
-        }
-        10%,
-        12% {
-          transform: translateY(3px);
-        }
-      }
-
-      .dk-dim {
-        animation: dk-dim 8s var(--ease) infinite;
-      }
-
-      @keyframes dk-dim {
-        0%,
-        12% {
-          opacity: 0;
-        }
-        18%,
-        88% {
-          opacity: 1;
-        }
-        94%,
-        100% {
-          opacity: 0;
-        }
-      }
-
-      .dk-pal {
-        animation: dk-pal 8s var(--spring-soft) infinite;
-      }
-
-      @keyframes dk-pal {
-        0%,
-        12% {
-          opacity: 0;
-          transform: translateY(-10px) scale(0.95);
-        }
-        20%,
-        88% {
-          opacity: 1;
-          transform: none;
-        }
-        94%,
-        100% {
-          opacity: 0;
-          transform: translateY(-10px) scale(0.95);
-        }
-      }
-
-      .dk-typed {
-        animation: dk-typed 8s infinite;
-      }
-
-      @keyframes dk-typed {
-        0%,
-        24% {
-          clip-path: inset(0 100% 0 0);
-          animation-timing-function: steps(7, end);
-        }
-        44%,
-        100% {
-          clip-path: inset(0 0 0 0);
-        }
-      }
-
-      .dk-res {
-        animation: dk-res 8s var(--ease) infinite;
-      }
-
-      .dk-res-2 {
-        animation-name: dk-res-2;
-      }
-
-      @keyframes dk-res {
-        0%,
-        30% {
-          opacity: 0;
-          transform: translateY(6px);
-        }
-        36%,
-        88% {
-          opacity: 1;
-          transform: none;
-        }
-        94%,
-        100% {
-          opacity: 0;
-        }
-      }
-
-      @keyframes dk-res-2 {
-        0%,
-        40% {
-          opacity: 0;
-          transform: translateY(6px);
-        }
-        46%,
-        88% {
-          opacity: 1;
-          transform: none;
-        }
-        94%,
-        100% {
-          opacity: 0;
-        }
-      }
-
-      .dk-sel {
-        animation: dk-sel 8s var(--ease) infinite;
-      }
-
-      @keyframes dk-sel {
-        0%,
-        50% {
-          opacity: 0;
-        }
-        56%,
-        88% {
-          opacity: 1;
-        }
-        94%,
-        100% {
-          opacity: 0;
-        }
-      }
-
-      .dk-enter {
-        animation: dk-enter 8s var(--spring) infinite;
-      }
-
-      @keyframes dk-enter {
-        0%,
-        64% {
-          opacity: 0;
-          transform: scale(0.84);
-        }
-        68%,
-        86% {
-          opacity: 1;
-          transform: none;
-        }
-        92%,
-        100% {
-          opacity: 0;
-        }
-      }
-
-      .features-list {
-        margin-top: 4rem;
-        border-top: 1px solid var(--line);
-      }
-
-      .feature-row {
-        display: grid;
-        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-        gap: clamp(1.75rem, 4vw, 4rem);
-        align-items: center;
-        padding-block: clamp(3rem, 6vw, 4.75rem);
-        border-bottom: 1px solid var(--line);
-      }
-
-      .feature-row.is-rev .feature-copy {
-        order: 2;
-      }
-
-      .feature-row.is-rev .feature-visual {
-        order: 1;
-      }
-
-      .feature-copy h3 {
-        font-size: clamp(1.55rem, 2.8vw, 2.15rem);
-        line-height: 1.12;
-        letter-spacing: -0.03em;
-      }
-
-      .feature-copy p {
-        margin-top: 0.9rem;
-        color: var(--muted);
-        font-size: 1.04rem;
-        text-wrap: pretty;
-      }
-
-      .feature-note {
-        margin-top: 0.85rem;
-        color: var(--faint);
-        font-size: 0.92rem;
-        line-height: 1.5;
-      }
-
-      .feature-note strong {
-        color: var(--fg);
-        font-weight: 500;
-      }
-
-      .feature-note a {
-        color: var(--fg);
-        text-decoration-color: var(--red-hi);
-      }
-
-      .feature-visual {
-        border-radius: var(--r-xl);
-        overflow: hidden;
-        padding: 1rem;
-      }
-
-      .feature-visual .scene {
-        margin-top: 0;
-      }
-
-      .ca-typed {
-        animation: ca-typed 8s infinite;
-      }
-
-      @keyframes ca-typed {
-        0%,
-        6% {
-          clip-path: inset(0 100% 0 0);
-          animation-timing-function: steps(5, end);
-        }
-        20%,
-        92% {
-          clip-path: inset(0 0 0 0);
-        }
-        96%,
-        100% {
-          clip-path: inset(0 100% 0 0);
-        }
-      }
-
-      .ca-caret {
-        animation: ca-caret 8s infinite;
-      }
-
-      @keyframes ca-caret {
-        0%,
-        6% {
-          transform: translateX(0);
-          animation-timing-function: steps(5, end);
-        }
-        20%,
-        92% {
-          transform: translateX(52px);
-        }
-        96%,
-        100% {
-          transform: translateX(0);
-        }
-      }
-
-      .ca-fade {
-        animation: ca-fade 8s var(--ease) infinite;
-      }
-
-      @keyframes ca-fade {
-        0%,
-        22% {
-          opacity: 1;
-        }
-        30%,
-        90% {
-          opacity: 0;
-        }
-        97%,
-        100% {
-          opacity: 1;
-        }
-      }
-
-      .ca-hit {
-        animation: ca-hit 8s var(--ease) infinite;
-      }
-
-      @keyframes ca-hit {
-        0%,
-        24% {
-          transform: translateY(0);
-        }
-        34%,
-        90% {
-          transform: translateY(-112px);
-        }
-        97%,
-        100% {
-          transform: translateY(0);
-        }
-      }
-
-      .ca-hit-bg {
-        animation: ca-hit-bg 8s var(--ease) infinite;
-      }
-
-      @keyframes ca-hit-bg {
-        0%,
-        30% {
-          stroke: rgba(255, 255, 255, 0.08);
-          fill: #0d0d10;
-        }
-        36%,
-        90% {
-          stroke: rgba(242, 56, 75, 0.55);
-          fill: #17080c;
-        }
-        97%,
-        100% {
-          stroke: rgba(255, 255, 255, 0.08);
-          fill: #0d0d10;
-        }
-      }
-
-      .ca-btn {
-        animation: ca-btn 8s var(--ease) infinite;
-      }
-
-      @keyframes ca-btn {
-        0%,
-        46% {
-          fill: transparent;
-          stroke: rgba(255, 255, 255, 0.25);
-        }
-        49%,
-        90% {
-          fill: #e50036;
-          stroke: transparent;
-        }
-        97%,
-        100% {
-          fill: transparent;
-          stroke: rgba(255, 255, 255, 0.25);
-        }
-      }
-
-      .ca-l1 {
-        animation: ca-l1 8s infinite;
-      }
-
-      .ca-l2 {
-        animation: ca-l2 8s infinite;
-      }
-
-      @keyframes ca-l1 {
-        0%,
-        47% {
-          opacity: 1;
-        }
-        49%,
-        92% {
-          opacity: 0;
-        }
-        96%,
-        100% {
-          opacity: 1;
-        }
-      }
-
-      @keyframes ca-l2 {
-        0%,
-        47% {
-          opacity: 0;
-        }
-        49%,
-        90% {
-          opacity: 1;
-        }
-        94%,
-        100% {
-          opacity: 0;
-        }
-      }
-
-      .ca-cursor {
-        animation: ca-cursor 8s var(--ease) infinite;
-      }
-
-      @keyframes ca-cursor {
-        0%,
-        34% {
-          transform: translate(330px, 300px);
-          opacity: 0;
-        }
-        36% {
-          opacity: 1;
-        }
-        44% {
-          transform: translate(412px, 116px) scale(1);
-        }
-        46% {
-          transform: translate(412px, 116px) scale(0.8);
-        }
-        48%,
-        70% {
-          transform: translate(412px, 116px) scale(1);
-          opacity: 1;
-        }
-        78%,
-        100% {
-          transform: translate(460px, 150px);
-          opacity: 0;
-        }
-      }
-
-      .ca-toast {
-        animation: ca-toast 8s var(--spring-soft) infinite;
-      }
-
-      @keyframes ca-toast {
-        0%,
-        50% {
-          opacity: 0;
-          transform: translateY(18px);
-        }
-        56%,
-        86% {
-          opacity: 1;
-          transform: none;
-        }
-        92%,
-        100% {
-          opacity: 0;
-          transform: translateY(18px);
-        }
-      }
-
-      .bp-path {
-        fill: none;
-        stroke-width: 2.4;
-        stroke-linecap: round;
-        stroke-dasharray: 1;
-        stroke-dashoffset: 1;
-      }
-
-      .bp-base {
-        fill: none;
-        stroke: rgba(255, 255, 255, 0.1);
-        stroke-width: 2;
-        stroke-dasharray: 4 6;
-      }
-
-      .bp-p1 {
-        stroke: #f4f4f5;
-        animation: bp-p1 8s var(--ease-io) infinite;
-      }
-
-      .bp-p2 {
-        stroke: rgba(244, 244, 245, 0.55);
-        animation: bp-p2 8s var(--ease-io) infinite;
-      }
-
-      .bp-p3 {
-        stroke: var(--red-hi);
-        animation: bp-p3 8s var(--ease-io) infinite;
-      }
-
-      .bp-p4 {
-        stroke: var(--red-hi);
-        animation: bp-p4 8s var(--ease-io) infinite;
-      }
-
-      @keyframes bp-p1 {
-        0%,
-        5% {
-          stroke-dashoffset: 1;
-        }
-        16%,
-        100% {
-          stroke-dashoffset: 0;
-        }
-      }
-
-      @keyframes bp-p2 {
-        0%,
-        28% {
-          stroke-dashoffset: 1;
-        }
-        36%,
-        100% {
-          stroke-dashoffset: 0.52;
-        }
-      }
-
-      @keyframes bp-p3 {
-        0%,
-        44% {
-          stroke-dashoffset: 1;
-        }
-        54%,
-        100% {
-          stroke-dashoffset: 0;
-        }
-      }
-
-      @keyframes bp-p4 {
-        0%,
-        60% {
-          stroke-dashoffset: 1;
-        }
-        70%,
-        100% {
-          stroke-dashoffset: 0;
-        }
-      }
-
-      .bp-all {
-        animation: bp-all 8s var(--ease) infinite;
-      }
-
-      @keyframes bp-all {
-        0%,
-        90% {
-          opacity: 1;
-        }
-        96% {
-          opacity: 0.15;
-        }
-        100% {
-          opacity: 1;
-        }
-      }
-
-      .bp-trw {
-        animation: bp-trw 8s var(--ease) infinite;
-      }
-
-      @keyframes bp-trw {
-        0%,
-        15% {
-          stroke: rgba(255, 255, 255, 0.14);
-        }
-        18%,
-        34% {
-          stroke: rgba(255, 255, 255, 0.72);
-        }
-        40%,
-        100% {
-          stroke: rgba(255, 255, 255, 0.14);
-        }
-      }
-
-      .bp-izen {
-        animation: bp-izen 8s var(--ease) infinite;
-      }
-
-      @keyframes bp-izen {
-        0%,
-        52% {
-          stroke: rgba(255, 255, 255, 0.14);
-          fill: #0d0d10;
-        }
-        56%,
-        90% {
-          stroke: rgba(242, 56, 75, 0.75);
-          fill: #18080c;
-        }
-        96%,
-        100% {
-          stroke: rgba(255, 255, 255, 0.14);
-          fill: #0d0d10;
-        }
-      }
-
-      .bp-x {
-        animation: bp-x 8s var(--spring) infinite;
-      }
-
-      @keyframes bp-x {
-        0%,
-        35% {
-          transform: scale(0);
-        }
-        40%,
-        90% {
-          transform: scale(1);
-        }
-        96%,
-        100% {
-          transform: scale(0);
-        }
-      }
-
-      .bp-res {
-        animation: bp-res 8s var(--ease) infinite;
-      }
-
-      @keyframes bp-res {
-        0%,
-        70% {
-          fill: #0d0d10;
-          stroke: rgba(255, 255, 255, 0.14);
-        }
-        74%,
-        90% {
-          fill: #e50036;
-          stroke: #f2384b;
-        }
-        96%,
-        100% {
-          fill: #0d0d10;
-          stroke: rgba(255, 255, 255, 0.14);
-        }
-      }
-
-      .bp-check {
-        animation: bp-check 8s var(--spring) infinite;
-      }
-
-      @keyframes bp-check {
-        0%,
-        72% {
-          opacity: 0;
-          transform: scale(0.4);
-        }
-        78%,
-        90% {
-          opacity: 1;
-          transform: none;
-        }
-        96%,
-        100% {
-          opacity: 0;
-        }
-      }
-
-      .bp-spin {
-        animation: bp-spin 8s linear infinite;
-      }
-
-      @keyframes bp-spin {
-        0%,
-        17% {
-          opacity: 0;
-          transform: rotate(0deg);
-        }
-        19% {
-          opacity: 1;
-        }
-        34% {
-          opacity: 1;
-          transform: rotate(540deg);
-        }
-        36%,
-        100% {
-          opacity: 0;
-          transform: rotate(540deg);
-        }
-      }
-
-      .bp-sand {
-        animation: bp-sand 8s var(--ease) infinite;
-      }
-
-      @keyframes bp-sand {
-        0%,
-        54% {
-          opacity: 0;
-          transform: translateY(-4px);
-        }
-        60%,
-        90% {
-          opacity: 1;
-          transform: none;
-        }
-        96%,
-        100% {
-          opacity: 0;
-        }
-      }
-
-      .ex-scan {
-        animation: ex-scan 8s var(--ease) infinite;
-      }
-
-      @keyframes ex-scan {
-        0%,
-        6% {
-          transform: translateY(0);
-          opacity: 0;
-        }
-        10% {
-          opacity: 1;
-        }
-        20% {
-          transform: translateY(0);
-        }
-        30%,
-        84% {
-          transform: translateY(58px);
-          opacity: 1;
-        }
-        92%,
-        100% {
-          transform: translateY(58px);
-          opacity: 0;
-        }
-      }
-
-      .ex-dim {
-        animation: ex-dim 8s var(--ease) infinite;
-      }
-
-      @keyframes ex-dim {
-        0%,
-        34% {
-          opacity: 0;
-        }
-        40%,
-        82% {
-          opacity: 1;
-        }
-        88%,
-        100% {
-          opacity: 0;
-        }
-      }
-
-      .ex-sheet {
-        animation: ex-sheet 8s var(--spring-soft) infinite;
-      }
-
-      @keyframes ex-sheet {
-        0%,
-        34% {
-          transform: translateY(185px);
-        }
-        44%,
-        80% {
-          transform: none;
-        }
-        88%,
-        100% {
-          transform: translateY(185px);
-        }
-      }
-
-      .ex-pill {
-        animation: ex-pill 8s var(--ease) infinite;
-      }
-
-      @keyframes ex-pill {
-        0%,
-        66% {
-          fill: transparent;
-        }
-        70%,
-        80% {
-          fill: rgba(255, 255, 255, 0.12);
-        }
-        86%,
-        100% {
-          fill: transparent;
-        }
-      }
-
-      .chat {
-        display: flex;
-        flex-direction: column;
-        gap: 0.7rem;
-        width: 100%;
-        min-height: 19.5rem;
-        padding: 1.25rem;
-        border-radius: 1.2rem;
-        background: var(--well);
-        border: 1px solid var(--line);
-        font-size: 0.92rem;
-      }
-
-      .chat-row {
-        display: flex;
-        align-items: flex-end;
-        gap: 0.6rem;
-        opacity: 0;
-        transform: translateY(10px);
-      }
-
-      .chat-row .zani-avatar {
-        width: 2.25rem;
-        height: 2.25rem;
-        padding: 4px;
-      }
-
-      .chat-b {
-        max-width: 82%;
-        padding: 0.65rem 0.95rem;
-        border-radius: 1rem 1rem 1rem 0.3rem;
-        background: var(--s2);
-        border: 1px solid var(--line);
-        line-height: 1.42;
-      }
-
-      .chat-b b {
-        display: block;
-        color: var(--red-hi);
-        font-size: 0.72rem;
-        font-weight: 600;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        margin-bottom: 0.15rem;
-      }
-
-      .chat-row.me {
-        justify-content: flex-end;
-      }
-
-      .chat-row.me .chat-b {
-        border-radius: 1rem 1rem 0.3rem 1rem;
-        background: var(--fg);
-        border-color: transparent;
-        color: #000;
-      }
-
-      .chat-typing {
-        display: inline-flex;
-        gap: 4px;
-        padding: 0.85rem 0.95rem;
-      }
-
-      .chat-typing i {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--faint);
-        animation: dots 1s var(--ease-io) infinite;
-      }
-
-      .chat-typing i:nth-child(2) {
-        animation-delay: 0.15s;
-      }
-
-      .chat-typing i:nth-child(3) {
-        animation-delay: 0.3s;
-      }
-
-      @keyframes dots {
-        50% {
-          transform: translateY(-4px);
-          opacity: 0.4;
-        }
-      }
-
-      .chat-c1 {
-        animation: chat-c1 10s var(--spring-soft) infinite;
-      }
-
-      .chat-c2 {
-        animation: chat-c2 10s var(--spring-soft) infinite;
-      }
-
-      .chat-c3 {
-        animation: chat-c3 10s var(--ease) infinite;
-      }
-
-      .chat-c4 {
-        animation: chat-c4 10s var(--spring-soft) infinite;
-      }
-
-      .chat-c5 {
-        animation: chat-c5 10s var(--spring-soft) infinite;
-      }
-
-      @keyframes chat-c1 {
-        0%,
-        3% {
-          opacity: 0;
-          transform: translateY(10px) scale(0.96);
-        }
-        7%,
-        92% {
-          opacity: 1;
-          transform: none;
-        }
-        97%,
-        100% {
-          opacity: 0;
-        }
-      }
-
-      @keyframes chat-c2 {
-        0%,
-        16% {
-          opacity: 0;
-          transform: translateY(10px) scale(0.96);
-        }
-        20%,
-        92% {
-          opacity: 1;
-          transform: none;
-        }
-        97%,
-        100% {
-          opacity: 0;
-        }
-      }
-
-      @keyframes chat-c3 {
-        0%,
-        26% {
-          opacity: 0;
-          transform: translateY(10px);
-          max-height: 3rem;
-        }
-        29%,
-        40% {
-          opacity: 1;
-          transform: none;
-          max-height: 3rem;
-        }
-        43%,
-        100% {
-          opacity: 0;
-          max-height: 0;
-        }
-      }
-
-      @keyframes chat-c4 {
-        0%,
-        42% {
-          opacity: 0;
-          transform: translateY(10px) scale(0.96);
-        }
-        46%,
-        92% {
-          opacity: 1;
-          transform: none;
-        }
-        97%,
-        100% {
-          opacity: 0;
-        }
-      }
-
-      @keyframes chat-c5 {
-        0%,
-        60% {
-          opacity: 0;
-          transform: translateY(10px) scale(0.96);
-        }
-        64%,
-        92% {
-          opacity: 1;
-          transform: none;
-        }
-        97%,
-        100% {
-          opacity: 0;
-        }
-      }
-
-      .nt-bell {
-        transform-box: fill-box;
-        transform-origin: 50% 8%;
-        animation: nt-bell 7s var(--ease-io) infinite;
-      }
-
-      @keyframes nt-bell {
-        0%,
-        8%,
-        100% {
-          transform: rotate(0);
-        }
-        10% {
-          transform: rotate(16deg);
-        }
-        13% {
-          transform: rotate(-13deg);
-        }
-        16% {
-          transform: rotate(8deg);
-        }
-        19% {
-          transform: rotate(0);
-        }
-      }
-
-      .nt-dot {
-        animation: nt-dot 7s var(--spring) infinite;
-      }
-
-      @keyframes nt-dot {
-        0%,
-        8% {
-          transform: scale(0);
-        }
-        12%,
-        86% {
-          transform: scale(1);
-        }
-        92%,
-        100% {
-          transform: scale(0);
-        }
-      }
-
-      .nt-n {
-        animation: nt-n1 7s var(--spring-soft) infinite;
-      }
-
-      .nt-n2 {
-        animation-name: nt-n2;
-      }
-
-      .nt-n3 {
-        animation-name: nt-n3;
-      }
-
-      @keyframes nt-n1 {
-        0%,
-        14% {
-          opacity: 0;
-          transform: translateX(30px);
-        }
-        22%,
-        88% {
-          opacity: 1;
-          transform: none;
-        }
-        94%,
-        100% {
-          opacity: 0;
-        }
-      }
-
-      @keyframes nt-n2 {
-        0%,
-        32% {
-          opacity: 0;
-          transform: translateX(30px);
-        }
-        40%,
-        88% {
-          opacity: 1;
-          transform: none;
-        }
-        94%,
-        100% {
-          opacity: 0;
-        }
-      }
-
-      @keyframes nt-n3 {
-        0%,
-        50% {
-          opacity: 0;
-          transform: translateX(30px);
-        }
-        58%,
-        88% {
-          opacity: 1;
-          transform: none;
-        }
-        94%,
-        100% {
-          opacity: 0;
-        }
-      }
-
-      .cases {
-        display: grid;
-        grid-template-columns: minmax(15rem, 0.8fr) minmax(0, 2fr);
-        gap: 1.25rem;
-        margin-top: 3.5rem;
-      }
-
-      .case-tabs {
-        display: flex;
-        flex-direction: column;
-        gap: 0.25rem;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .case-tab {
-        position: relative;
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        width: 100%;
-        padding: 0.85rem 1rem;
-        overflow: hidden;
-        border: 1px solid transparent;
-        border-radius: 0.9rem;
-        background: transparent;
-        color: var(--muted);
-        font-size: 0.98rem;
-        text-align: left;
-        cursor: pointer;
-        transition:
-          color 0.3s,
-          background-color 0.3s,
-          border-color 0.3s;
-      }
-
-      .case-tab:hover {
-        color: var(--fg);
-        background: rgba(255, 255, 255, 0.04);
-      }
-
-      .case-tab[aria-selected="true"] {
-        border-color: var(--line-2);
-        background: rgba(255, 255, 255, 0.06);
-        color: var(--fg);
-      }
-
-      .case-tab .icon {
-        color: var(--faint);
-        transition: color 0.3s;
-      }
-
-      .case-tab[aria-selected="true"] .icon {
-        color: var(--red-hi);
-      }
-
-      .case-tab .bar {
-        position: absolute;
-        inset: auto 1rem 0;
-        height: 2px;
-        border-radius: 2px;
-        background: var(--red-hi);
-        transform: scaleX(0);
-        transform-origin: left;
-      }
-
-      .case-panel {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        gap: 2rem;
-        min-height: 25rem;
-        padding: clamp(1.5rem, 3vw, 2.5rem);
-        border-radius: var(--r-xl);
-      }
-
-      .case-copy {
-        display: flex;
-        flex-direction: column;
-      }
-
-      .case-plats {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        color: var(--muted);
-        font-size: 0.85rem;
-        font-weight: 500;
-      }
-
-      .case-plat {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-      }
-
-      .case-plat .icon {
-        width: 1rem;
-        height: 1rem;
-        color: var(--red-hi);
-      }
-
-      .case-copy h3 {
-        margin-top: 1.15rem;
-        font-size: clamp(1.45rem, 2.6vw, 2rem);
-        line-height: 1.1;
-      }
-
-      .case-copy p {
-        margin-top: 0.85rem;
-        color: var(--muted);
-        text-wrap: pretty;
-      }
-
-      .case-example {
-        display: flex;
-        align-items: center;
-        gap: 0.6rem;
-        margin-top: auto;
-        padding: 0.8rem 1rem;
-        border: 1px solid var(--line);
-        border-radius: 0.85rem;
-        background: var(--well);
-        color: var(--muted);
-        font-family: var(--mono);
-        font-size: 0.82rem;
-        overflow-wrap: anywhere;
-      }
-
-      .case-example .icon {
-        color: var(--red-hi);
-      }
-
-      .case-steps {
-        position: relative;
-        display: grid;
-        align-content: center;
-        gap: 0.6rem;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .case-step {
-        position: relative;
-        display: flex;
-        align-items: center;
-        gap: 0.9rem;
-        padding: 0.95rem 1rem;
-        border: 1px solid var(--line);
-        border-radius: 0.95rem;
-        background: var(--well);
-        color: var(--faint);
-        transition:
-          color 0.45s var(--ease),
-          border-color 0.45s var(--ease),
-          background-color 0.45s var(--ease),
-          transform 0.55s var(--ease);
-      }
-
-      .case-step .st {
-        position: relative;
-        display: grid;
-        place-items: center;
-        width: 1.9rem;
-        height: 1.9rem;
-        border: 1px solid var(--line-2);
-        border-radius: 50%;
-        font-size: 0.8rem;
-        font-variant-numeric: tabular-nums;
-        flex: none;
-        transition:
-          background-color 0.35s,
-          border-color 0.35s;
-      }
-
-      .case-step .st .icon {
-        position: absolute;
-        width: 0.95rem;
-        height: 0.95rem;
-        opacity: 0;
-        transform: scale(0.4);
-        transition:
-          opacity 0.3s,
-          transform 0.4s var(--spring);
-      }
-
-      .case-step.is-run {
-        border-color: rgba(255, 255, 255, 0.32);
-        background: rgba(255, 255, 255, 0.04);
-        color: var(--fg);
-        transform: translateX(4px);
-      }
-
-      .case-step.is-run .st {
-        border-color: var(--fg);
-        color: var(--fg);
-      }
-
-      .case-step.is-done {
-        color: var(--fg);
-      }
-
-      .case-step.is-done .st {
-        border-color: var(--red);
-        background: var(--red);
-        color: transparent;
-      }
-
-      .case-step.is-done .st .icon {
-        opacity: 1;
-        transform: none;
-        color: #fff;
-      }
-
-      .case-anim > * {
-        animation: case-in 0.7s var(--ease) both;
-      }
-
-      .case-anim > *:nth-child(2) {
-        animation-delay: 0.06s;
-      }
-
-      .case-anim > *:nth-child(3) {
-        animation-delay: 0.12s;
-      }
-
-      .case-anim > *:nth-child(4) {
-        animation-delay: 0.18s;
-      }
-
-      @keyframes case-in {
-        from {
-          opacity: 0;
-          transform: translateY(12px);
-          filter: blur(4px);
-        }
-      }
-
-      .manifesto {
-        max-width: 60rem;
-        margin: 0 auto;
-        text-align: left;
-      }
-
-      .manifesto-text {
-        font-size: clamp(1.7rem, 4.2vw, 3.05rem);
-        line-height: 1.2;
-        letter-spacing: -0.03em;
-        font-weight: 500;
-        text-wrap: pretty;
-      }
-
-      .js .manifesto-text .w {
-        color: rgba(255, 255, 255, 0.16);
-        transition: color 0.4s var(--ease);
-      }
-
-      .js .manifesto-text .w.lit {
-        color: var(--fg);
-      }
-
-      .js .manifesto-text .w.lit.hl {
-        color: var(--red-hi);
-      }
-
-      .manifesto-sign {
-        display: flex;
-        align-items: center;
-        gap: 0.85rem;
-        margin-top: 2.25rem;
-        color: var(--muted);
-      }
-
-      .manifesto-sign .zani-avatar {
-        width: 3rem;
-        height: 3rem;
-        padding: 5px;
-      }
-
-      .manifesto-sign strong {
-        display: block;
-        color: var(--fg);
-        font-weight: 500;
-      }
-
-      .downloads {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1.15rem;
-        margin-top: 3.5rem;
-      }
-
-      .dl {
-        display: flex;
-        flex-direction: column;
-        gap: 0.35rem;
-        padding: 1.75rem;
-        border-radius: var(--r-xl);
-        text-decoration: none;
-        transition:
-          transform 0.5s var(--spring-soft),
-          box-shadow 0.4s var(--ease);
-      }
-
-      .dl:hover {
-        transform: translateY(-4px);
-      }
-
-      .dl.is-rec {
-        background: linear-gradient(
-          180deg,
-          rgba(229, 0, 54, 0.16) 0%,
-          rgba(255, 255, 255, 0.03) 45%,
-          rgba(8, 8, 10, 0.72) 100%
-        );
-      }
-
-      .dl-head {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 0.75rem;
-        margin-bottom: 1rem;
-      }
-
-      .dl-icon {
-        display: grid;
-        place-items: center;
-        width: 3rem;
-        height: 3rem;
-        border: 1px solid var(--line-2);
-        border-radius: 0.9rem;
-        background: rgba(255, 255, 255, 0.04);
-        color: var(--fg);
-      }
-
-      .dl-icon .icon {
-        width: 1.5rem;
-        height: 1.5rem;
-      }
-
-      .dl.is-rec .dl-icon {
-        border-color: transparent;
-        background: var(--red);
-        color: #fff;
-      }
-
-      .dl-rec {
-        display: none;
-        color: var(--red-hi);
-        font-size: 0.82rem;
-        font-weight: 500;
-        padding-top: 0.25rem;
-      }
-
-      .dl.is-rec .dl-rec {
-        display: block;
-      }
-
-      .dl h3 {
-        font-size: 1.3rem;
-        letter-spacing: -0.02em;
-      }
-
-      .dl p {
-        color: var(--muted);
-        font-size: 0.95rem;
-      }
-
-      .dl-meta {
-        margin-top: 0.25rem;
-        color: var(--faint);
-        font-family: var(--mono);
-        font-size: 0.78rem;
-      }
-
-      .dl-go {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.45rem;
-        margin-top: auto;
-        padding-top: 1.5rem;
-        color: var(--fg);
-        font-weight: 500;
-      }
-
-      .dl-go .icon {
-        transition: transform 0.35s var(--ease);
-      }
-
-      .dl:hover .dl-go .icon {
-        transform: translateY(2px);
-      }
-
-      .dl-help {
-        margin-top: 1.35rem;
-        color: var(--faint);
-        font-size: 0.9rem;
-        text-align: center;
-      }
-
-      .faq {
-        display: grid;
-        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
-        gap: 3rem;
-      }
-
-      .faq .section-head {
-        margin: 0;
-        text-align: left;
-      }
-
-      .faq .section-head p {
-        margin-left: 0;
-      }
-
-      .faq-list {
-        border-top: 1px solid var(--line);
-      }
-
-      .faq-item {
-        border-bottom: 1px solid var(--line);
-      }
-
-      .faq-item summary {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        padding: 1.35rem 0;
-        font-size: 1.06rem;
-        font-weight: 500;
-        letter-spacing: -0.01em;
-        list-style: none;
-        cursor: pointer;
-      }
-
-      .faq-item summary::-webkit-details-marker {
-        display: none;
-      }
-
-      .faq-item summary .pm {
-        position: relative;
-        width: 1.75rem;
-        height: 1.75rem;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.07);
-        flex: none;
-        transition:
-          background-color 0.3s,
-          transform 0.45s var(--ease);
-      }
-
-      .faq-item summary .pm::before,
-      .faq-item summary .pm::after {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 0.7rem;
-        height: 1.6px;
-        background: var(--fg);
-        translate: -50% -50%;
-        content: "";
-        transition: transform 0.45s var(--ease);
-      }
-
-      .faq-item summary .pm::after {
-        transform: rotate(90deg);
-      }
-
-      .faq-item[open] summary .pm {
-        background: var(--red);
-        transform: rotate(180deg);
-      }
-
-      .faq-item[open] summary .pm::after {
-        transform: rotate(0deg);
-      }
-
-      .faq-item::details-content {
-        block-size: 0;
-        overflow: hidden;
-        transition:
-          block-size 0.5s var(--ease),
-          content-visibility 0.5s allow-discrete;
-      }
-
-      .faq-item[open]::details-content {
-        block-size: auto;
-      }
-
-      @supports (interpolate-size: allow-keywords) {
-        :root {
-          interpolate-size: allow-keywords;
-        }
-      }
-
-      .faq-answer {
-        padding: 0 3rem 1.5rem 0;
-        color: var(--muted);
-      }
-
-      .faq-answer p + p {
-        margin-top: 0.75rem;
-      }
-
-      .faq-answer strong {
-        color: var(--fg);
-        font-weight: 500;
-      }
-
-      .closing {
-        padding-block: clamp(7rem, 14vw, 10.5rem);
-        text-align: center;
-      }
-
-      .closing .qc-mount {
-        width: clamp(5.5rem, 11vw, 7.5rem);
-        height: clamp(5.5rem, 11vw, 7.5rem);
-        margin-inline: auto;
-        filter: drop-shadow(0 16px 32px rgba(229, 0, 54, 0.35));
-      }
-
-      .closing h2 {
-        margin-top: 1.85rem;
-        font-size: clamp(2.3rem, 6vw, 4.4rem);
-        line-height: 1.04;
-        letter-spacing: -0.04em;
-      }
-
-      .closing p {
-        margin-top: 1rem;
-        color: var(--muted);
-        font-size: 1.12rem;
-      }
-
-      .closing .hero-actions {
-        margin-top: 2rem;
-      }
-
-      .footer {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        padding-block: 2rem 2.5rem;
-        border-top: 1px solid var(--line);
-        color: var(--faint);
-        font-size: 0.9rem;
-      }
-
-      .footer nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1.5rem;
-      }
-
-      .footer a {
-        color: var(--muted);
-        text-decoration: none;
-        transition: color 0.25s;
-      }
-
-      .footer a:hover {
-        color: var(--fg);
-      }
-
-      @media (max-width: 960px) {
-        .nav-links {
-          display: none;
-        }
-
-        .nav-cta {
-          opacity: 1;
-          translate: 0;
-          pointer-events: auto;
-        }
-
-        .feature-row {
-          grid-template-columns: minmax(0, 1fr);
-          gap: 1.75rem;
-        }
-
-        .feature-row.is-rev .feature-copy {
-          order: 1;
-        }
-
-        .feature-row.is-rev .feature-visual {
-          order: 2;
-        }
-
-        .cases {
-          grid-template-columns: minmax(0, 1fr);
-        }
-
-        .case-tabs {
-          flex-direction: row;
-          gap: 0.4rem;
-          overflow-x: auto;
-          margin-inline: -1rem;
-          padding: 0 1rem 0.25rem;
-          scrollbar-width: none;
-          scroll-snap-type: x mandatory;
-        }
-
-        .case-tabs::-webkit-scrollbar {
-          display: none;
-        }
-
-        .case-tabs li {
-          flex: none;
-          scroll-snap-align: start;
-        }
-
-        .case-tab {
-          width: auto;
-          padding: 0.65rem 0.95rem;
-          border-color: var(--line);
-          border-radius: 999px;
-          font-size: 0.92rem;
-          white-space: nowrap;
-        }
-
-        .case-tab .bar {
-          inset: auto 0.9rem 0;
-        }
-
-        .downloads {
-          grid-template-columns: minmax(0, 1fr);
-        }
-
-        .faq {
-          grid-template-columns: minmax(0, 1fr);
-          gap: 2rem;
-        }
-      }
-
-      @media (max-width: 760px) {
-        .platforms {
-          grid-template-columns: minmax(0, 1fr);
-        }
-
-        .case-panel {
-          grid-template-columns: minmax(0, 1fr);
-          min-height: 0;
-        }
-
-        .case-example {
-          margin-top: 1.25rem;
-        }
-
-        .hero-actions .btn {
-          width: 100%;
-          max-width: 22rem;
-        }
-
-        .faq-answer {
-          padding-right: 0;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-
-        *,
-        *::before,
-        *::after {
-          animation-duration: 0.001s !important;
-          animation-iteration-count: 1 !important;
-          transition-duration: 0.001s !important;
-        }
-
-        .js .rv {
-          opacity: 1;
-          transform: none;
-          filter: none;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <script>
-      document.documentElement.classList.add("js");
-    </script>
-
-    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
-      <defs>
-        <filter id="lg" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-          <feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="11" result="n" />
-          <feGaussianBlur in="n" stdDeviation="2.5" result="nb" />
-          <feDisplacementMap in="SourceGraphic" in2="nb" scale="24" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </defs>
-
-      <symbol id="i-windows" viewBox="0 0 24 24">
-        <path d="M3 5.1 10.4 4v7.2H3V5.1Zm8.4-1.2L21 2.5v8.7h-9.6V3.9ZM3 12.4h7.4v7.2L3 18.5v-6.1Zm8.4 0H21v9.1l-9.6-1.4v-7.7Z" />
-      </symbol>
-      <symbol id="i-android" viewBox="0 0 24 24">
-        <path
-          d="M17.6 9.5 19.4 6.4a.4.4 0 0 0-.7-.4l-1.8 3.1A11 11 0 0 0 12 8a11 11 0 0 0-4.9 1.1L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.4 10.4 0 0 0 1 18h22a10.4 10.4 0 0 0-5.4-8.5ZM7 15.3a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Zm10 0a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Z"
-        />
-      </symbol>
-      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></symbol>
-      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5" /><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9" /></symbol>
-      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
-      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L11.8 5.8" /><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.4-1.4" /></symbol>
-      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z" /></symbol>
-      <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16" /></symbol>
-      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5" /><path d="m11.2 11.8 8.3-8.3M16.5 6.5l2.5 2.5M14.5 8.5l2 2" /></symbol>
-      <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4v-6h-5v6h-4A1.5 1.5 0 0 1 4 19v-8.5Z" /></symbol>
-      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15L6 16ZM10 20.5a2.2 2.2 0 0 0 4 0" /></symbol>
-      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5Z" /></symbol>
-      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M6.5 10.5 12 16l5.5-5.5M5 20h14" /></symbol>
-      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.2 2.9 8 7 9.5 4.1-1.5 7-5.3 7-9.5V6l-7-3Z" /><path d="M12 8.5v4M12 15.5v.1" /></symbol>
-      <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5" /><path d="M6.5 10h.1M10 10h.1M13.5 10h.1M17 10h.1M7.5 14h9" /></symbol>
-      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" /><path d="M9.5 9.5h5v5h-5zM9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5" /></symbol>
-      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6L20 8.5M20 4v4.5h-4.5" /></symbol>
-    </svg>
-
-    <header class="site-header" id="header">
-      <div class="wrap nav-bar">
-        <a class="brand" href="#inicio" aria-label="Anti-Hambreado, inicio">
-          <img class="brand-logo" src="https://i.postimg.cc/wTpYKGqV/Anti-Hambreado.jpg" alt="" width="30" height="30" />
-          Anti-Hambreado
-        </a>
-        <nav class="nav-links" aria-label="Principal">
-          <a href="#pantallas">Plataformas</a>
-          <a href="#funciones">Funciones</a>
-          <a href="#casos">Casos de uso</a>
-          <a href="#descargar">Descargar</a>
-          <a href="#faq">Preguntas</a>
-        </nav>
-        <a class="btn btn-primary btn-sm nav-cta" href="#descargar" data-dl data-dl-short>
-          <svg class="icon fill" aria-hidden="true" data-dl-icon><use href="#i-down" /></svg>
-          <span data-dl-label>Descargar</span>
-        </a>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080d10">
+<title>Migración a ahsteam.pages.dev — Anti-Hambreado Script Team</title>
+<meta name="description" content="Estamos migrando de https://antihambreadoscriptteam.github.io/* a https://ahsteam.pages.dev/*. AHST Never Dies.">
+<meta property="og:title" content="Estamos migrando a ahsteam.pages.dev — AHST">
+<meta property="og:description" content="Todas nuestras páginas webs se mudan a https://ahsteam.pages.dev/* para ser más fáciles de recordar y editar. AHST Never Dies.">
+<meta property="og:image" content="https://file.garden/alVrmPF1qmak3SyZ/zani-queen-migracion.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://file.garden/alVrmPF1qmak3SyZ/zani-queen-migracion.jpg">
+<link rel="icon" href="https://i.postimg.cc/wTpYKGqV/Anti-Hambreado.jpg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #080d10;
+  --surface: #0e151a;
+  --surface-hover: #141d24;
+  --ink: #f3f6f8;
+  --muted: #9aa8b4;
+  --subtle: #6e7f8e;
+  --crimson: #c81d32;
+  --crimson-bright: #e6394c;
+  --rule: #1e2830;
+  --rule-strong: #2d3b46;
+  --font-display: 'Bebas Neue', 'Impact', sans-serif;
+  --font-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+}
+
+.topbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 18px clamp(20px, 4vw, 48px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  font-family: var(--font-display);
+  font-size: 26px;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.brand-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(340px, 45%) minmax(0, 1fr);
+  align-items: start;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 48px);
+  gap: clamp(28px, 4.5vw, 72px);
+}
+
+.layout > * {
+  min-width: 0;
+}
+
+.visual-col {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: clamp(20px, 3.2vw, 48px);
+  overflow: hidden;
+  animation: enter-visual 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.portrait-frame {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.portrait-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, var(--bg) 0%, transparent 6%, transparent 95%, var(--bg) 100%),
+    linear-gradient(to bottom, var(--bg) 0%, transparent 4%, transparent 82%, var(--bg) 100%);
+}
+
+.portrait-frame img {
+  display: block;
+  width: 100%;
+  max-width: 620px;
+  height: auto;
+  max-height: calc(100dvh - 104px);
+  object-fit: contain;
+  object-position: top center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.content-col {
+  padding: clamp(32px, 5vw, 68px) 0 clamp(56px, 7vw, 96px);
+  max-width: 680px;
+  animation: enter-copy 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.headline {
+  margin: 0;
+  font-size: clamp(28px, 3.6vw, 42px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.migration-route {
+  margin: 22px 0 26px;
+  padding: 20px 0 20px 20px;
+  border-left: 3px solid var(--crimson);
+  display: grid;
+  gap: 8px;
+}
+
+.route-old {
+  font-family: var(--font-mono);
+  font-size: clamp(12.5px, 1.45vw, 15px);
+  color: #8b99a6;
+  text-decoration: line-through;
+  text-decoration-color: var(--crimson);
+  text-decoration-thickness: 1.5px;
+  overflow-wrap: anywhere;
+}
+
+.route-connector {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.route-new {
+  font-family: var(--font-mono);
+  font-size: clamp(18px, 2.4vw, 26px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.lead {
+  margin: 0 0 28px;
+  max-width: 60ch;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.62;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 48px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--muted);
+}
+
+.btn-primary {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--crimson-bright);
+  border-color: var(--crimson-bright);
+}
+
+.btn:focus-visible,
+.site-link:focus-visible,
+.copy-row:focus-visible,
+.brand:focus-visible {
+  outline: 2px solid var(--crimson-bright);
+  outline-offset: 2px;
+}
+
+.section-title {
+  margin: 0 0 18px;
+  font-size: clamp(19px, 2vw, 23px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  max-width: 48ch;
+}
+
+.site-list {
+  list-style: none;
+  margin: 0 0 40px;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.site-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--rule);
+  border-left: 2px solid transparent;
+  transition: background-color 0.14s ease, border-left-color 0.14s ease;
+}
+
+.site-item:hover {
+  background: var(--surface);
+  border-left-color: var(--crimson);
+}
+
+.site-link {
+  display: flex;
+  flex-direction: column;
+  padding: 13px 0 13px 14px;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.site-url {
+  font-family: var(--font-mono);
+  font-size: clamp(13px, 1.35vw, 14.5px);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.site-origin {
+  color: var(--muted);
+}
+
+.site-path {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.site-link:hover .site-url {
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-color: var(--crimson-bright);
+  text-underline-offset: 4px;
+}
+
+.copy-row {
+  min-height: 36px;
+  padding: 0 14px;
+  margin-right: 10px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.copy-row:hover {
+  color: var(--ink);
+  border-color: var(--muted);
+  background: var(--surface-hover);
+}
+
+.copy-row.copied {
+  color: #ffffff;
+  background: var(--crimson);
+  border-color: var(--crimson);
+}
+
+.notice {
+  margin: 0 0 44px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border-left: 3px solid var(--crimson);
+  font-size: 15.5px;
+  line-height: 1.62;
+  color: var(--ink);
+  max-width: 62ch;
+}
+
+.notice-url {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  color: #f08a95;
+  word-break: break-word;
+}
+
+.closing {
+  padding-top: 28px;
+  border-top: 1px solid var(--rule);
+}
+
+.closing-lead {
+  margin: 0 0 14px;
+  font-size: clamp(16px, 1.5vw, 19px);
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.motto {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(54px, 7.6vw, 96px);
+  line-height: 0.92;
+  letter-spacing: 0.025em;
+  color: var(--ink);
+}
+
+.motto-rule {
+  width: 88px;
+  height: 4px;
+  margin: 18px 0 22px;
+  background: var(--crimson);
+}
+
+.signature {
+  margin: 0;
+  font-size: clamp(16px, 1.4vw, 19px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes enter-visual {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes enter-copy {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 920px) {
+  .topbar {
+    flex-wrap: wrap;
+    padding: 14px 20px;
+  }
+
+  .brand-name {
+    display: none;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0 20px;
+  }
+
+  .visual-col {
+    position: relative;
+    top: auto;
+    width: 100%;
+    padding-top: 8px;
+    margin: 0;
+  }
+
+  .portrait-frame img {
+    max-width: 320px;
+    max-height: 48vh;
+  }
+
+  .content-col {
+    max-width: 100%;
+    padding: 8px 0 64px;
+  }
+
+  .headline {
+    font-size: 28px;
+  }
+
+  .migration-route {
+    padding: 14px 0 14px 14px;
+  }
+
+  .route-old {
+    font-size: 11.5px;
+  }
+
+  .route-new {
+    font-size: 18px;
+  }
+
+  .site-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .site-url {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .site-origin {
+    display: block;
+    font-size: 11px;
+  }
+
+  .site-path {
+    display: block;
+    font-size: 13.5px;
+  }
+
+  .copy-row {
+    min-height: 40px;
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .site-link {
+    padding: 13px 0 13px 10px;
+  }
+
+  .copy-row {
+    margin-right: 6px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .visual-col,
+  .content-col {
+    animation: none;
+  }
+
+  .btn,
+  .site-item,
+  .copy-row {
+    transition: none;
+  }
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="https://ahsteam.pages.dev/">
+      <span class="brand-mark">AHST</span>
+      <span class="brand-name">Anti-Hambreado Script Team</span>
+    </a>
+  </header>
+
+  <main class="layout">
+    <aside class="visual-col" aria-label="Zani Queen">
+      <div class="portrait-frame">
+        <img
+          src="https://file.garden/alVrmPF1qmak3SyZ/zani-queen-migracion.jpg"
+          alt="Zani Queen presentando la migración de Anti-Hambreado Script Team a ahsteam.pages.dev"
+          width="864"
+          height="1152"
+          decoding="async"
+          fetchpriority="high"
+        >
       </div>
-    </header>
+    </aside>
 
-    <main id="inicio">
-      <section class="hero wrap">
-        <h1 class="rv">
-          <span class="line">
-            Conoce
-            <span class="qc-mount" data-qc="hero" role="img" aria-label="Corona de Zani">
-              <svg viewBox="0 0 100 100">
-                <path fill="#e50036" d="M14 86C10 86 10 82 10 78L10 64C10 59 12.5 56 16 53.5C17.5 52 19 47.5 20 44C21 46 24 50 28 56C31 51 33 42 35 36C37 43 39 48 42 52C45 46 48 34 50 28C52 34 55 46 58 52C60 48 62 43 65 36C67 42 69 51 72 56C74 50 77 46 80 44C83 47 88 54 90 62L90 78C90 82 88 86 84 86C70 89 30 89 14 86ZM20 35.5L21.47 38.98L25.23 39.3L22.38 41.77L23.23 45.45L20 43.5L16.77 45.45L17.62 41.77L14.77 39.3L18.53 38.98ZM35 27L36.59 30.82L40.71 31.15L37.57 33.83L38.53 37.85L35 35.7L31.47 37.85L32.43 33.83L29.29 31.15L33.41 30.82ZM50 17L51.85 21.45L56.66 21.84L53 24.97L54.11 29.66L50 27.15L45.89 29.66L47.01 24.97L43.34 21.84L48.15 21.45ZM65 27L66.59 30.82L70.71 31.15L67.57 33.83L68.53 37.85L65 35.7L61.47 37.85L62.43 33.83L59.29 31.15L63.41 30.82ZM80 35.5L81.47 38.98L85.23 39.3L82.38 41.77L83.23 45.45L80 43.5L76.77 45.45L77.62 41.77L74.77 39.3L78.53 38.98Z" />
-                <rect x="39" y="62" width="6" height="11" rx="3" fill="#141416" />
-                <rect x="55" y="62" width="6" height="11" rx="3" fill="#141416" />
-              </svg>
-            </span>
-          </span>
-          <span class="line">Anti-Hambreado</span>
-        </h1>
+    <article class="content-col">
+      <h1 class="headline">Estamos migrando de dominio</h1>
 
-        <p class="hero-lede rv" style="--d: 0.08s">
-          Scripts, executores y bypass de enlaces en una sola app. Busca el juego, copia el script y
-          sigue, en tu teléfono Android o en tu PC con Windows.
-        </p>
+      <div class="migration-route" aria-label="Cambio de dominio">
+        <span class="route-old">https://antihambreadoscriptteam.github.io/*</span>
+        <span class="route-connector">pasa a</span>
+        <span class="route-new">https://ahsteam.pages.dev/*</span>
+      </div>
 
-        <div class="hero-actions rv" style="--d: 0.14s">
-          <a class="btn btn-primary" href="#descargar" data-dl>
-            <svg class="icon fill" aria-hidden="true" data-dl-icon><use href="#i-down" /></svg>
-            <span data-dl-label>Descargar</span>
-          </a>
-          <a class="btn btn-ghost" href="#casos">Ver casos de uso</a>
-        </div>
-        <p class="hero-meta rv" style="--d: 0.18s">
-          <span data-dl-meta>Disponible para Android y Windows</span> ·
-          <a href="#descargar">Otras descargas</a>
-        </p>
+      <p class="lead">
+        Esto con el propósito de que nuestras páginas webs sean más fáciles de recordar y escribir de memoria, además, esto nos permite editar las webs con más facilidad.
+      </p>
 
-        <div class="mock-wrap rv" style="--d: 0.24s">
-          <div class="mock liquid-glass" id="heroMock" aria-hidden="true">
-            <div class="mock-stage">
-              <div class="m-titlebar">
-                <img class="m-titlebar-logo" src="https://i.postimg.cc/wTpYKGqV/Anti-Hambreado.jpg" alt="" />
-                Anti-Hambreado Team
-                <div class="m-winctl">
-                  <span><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 5h10" stroke="currentColor" /></svg></span>
-                  <span><svg width="10" height="10" viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" fill="none" stroke="currentColor" /></svg></span>
-                  <span><svg width="10" height="10" viewBox="0 0 10 10"><path d="m0 0 10 10M10 0 0 10" stroke="currentColor" /></svg></span>
-                </div>
-              </div>
-              <div class="m-body">
-                <aside class="m-side">
-                  <div class="m-side-brand">
-                    <img class="m-titlebar-logo" src="https://i.postimg.cc/wTpYKGqV/Anti-Hambreado.jpg" alt="" style="width: 26px; height: 26px; border-radius: 7px" />
-                    <div>
-                      <strong>Anti-Hambreado</strong>
-                      <span>Escritorio Windows</span>
-                    </div>
-                  </div>
-                  <div class="m-side-search">
-                    <svg class="icon"><use href="#i-search" /></svg>
-                    <span>Buscar</span>
-                    <kbd>Ctrl K</kbd>
-                  </div>
-                  <nav class="m-side-nav">
-                    <span class="m-tab-ind" id="mockTabInd"></span>
-                    <span class="m-side-btn" data-side="home" data-idx="0"><svg class="icon"><use href="#i-home" /></svg><span>Inicio</span></span>
-                    <span class="m-side-btn is-active" data-side="scripts" data-idx="1"><svg class="icon"><use href="#i-code" /></svg><span>Scripts</span></span>
-                    <span class="m-side-btn" data-side="exec" data-idx="2"><svg class="icon"><use href="#i-bolt" /></svg><span>Executores</span></span>
-                    <span class="m-side-btn" data-side="bypass" data-idx="3"><svg class="icon"><use href="#i-key" /></svg><span>Bypass</span></span>
-                  </nav>
-                  <span class="m-side-spacer"></span>
-                  <div class="m-profile">
-                    <span class="m-avatar">U</span>
-                    <div class="m-profile-meta">
-                      <strong>Usuario</strong>
-                      <span>Sin cuenta · Local</span>
-                    </div>
-                  </div>
-                </aside>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://ahsteam.pages.dev/">Ir a ahsteam.pages.dev</a>
+        <button class="btn" type="button" id="copyAllBtn">Copiar todos los enlaces</button>
+      </div>
 
-                <section class="m-main">
-                  <div class="m-view is-active" data-view="scripts">
-                    <p class="m-hello">Biblioteca de scripts</p>
-                    <div class="m-h">Scripts</div>
-                    <div class="m-search">
-                      <svg class="icon"><use href="#i-search" /></svg>
-                      <span class="m-typed"></span><span class="m-caret"></span>
-                      <span class="m-ph">Buscar script o juego</span>
-                      <span class="m-kbd">Ctrl K</span>
-                    </div>
-                    <div class="m-filters">
-                      <span class="is-on">Todos · 274</span>
-                      <span>Favoritos</span>
-                      <span>Nuevos</span>
-                      <span>A–Z</span>
-                    </div>
-                    <ul class="m-list">
-                      <li class="m-row" data-name="ARSENAL"><span class="m-row-name">ARSENAL</span><span class="m-row-meta">4 scripts</span><span class="m-copy"><svg class="icon"><use href="#i-copy" /></svg>Copiar</span></li>
-                      <li class="m-row" data-name="BEE SWARM SIMULATOR"><span class="m-row-name">BEE SWARM SIMULATOR</span><span class="m-row-meta">2 scripts</span><span class="m-copy"><svg class="icon"><use href="#i-copy" /></svg>Copiar</span></li>
-                      <li class="m-row" data-name="BITE BY NIGHT"><span class="m-row-name">BITE BY NIGHT</span><span class="m-row-meta">1 script</span><span class="m-copy"><svg class="icon"><use href="#i-copy" /></svg>Copiar</span></li>
-                      <li class="m-row" data-name="BLADE BALL"><span class="m-row-name">BLADE BALL</span><span class="m-row-meta">3 scripts</span><span class="m-copy"><svg class="icon"><use href="#i-copy" /></svg>Copiar</span></li>
-                      <li class="m-row" data-name="BLOCK SPIN"><span class="m-row-name">BLOCK SPIN</span><span class="m-row-meta">2 scripts</span><span class="m-copy"><svg class="icon"><use href="#i-copy" /></svg>Copiar</span></li>
-                      <li class="m-row" data-name="99 NOCHES EN EL BOSQUE"><span class="m-row-name">99 NOCHES EN EL BOSQUE</span><span class="m-row-meta">3 scripts</span><span class="m-copy"><svg class="icon"><use href="#i-copy" /></svg>Copiar</span></li>
-                    </ul>
-                  </div>
-
-                  <div class="m-view" data-view="bypass">
-                    <p class="m-hello">Dos rutas, un resultado</p>
-                    <div class="m-h">Bypass</div>
-                    <p class="m-sub">Pega un enlace. Primero probamos trw.lat y, si hace falta, abrimos el respaldo aislado.</p>
-                    <div class="m-input">
-                      <svg class="icon"><use href="#i-link" /></svg>
-                      <span class="m-url"></span>
-                      <span class="m-btn">Resolver enlace</span>
-                    </div>
-                    <span class="m-mode-line"><svg class="icon"><use href="#i-key" /></svg>Modo Automático · trw.lat + izen.lol</span>
-                    <div class="m-route">
-                      <span class="m-node" data-node="trw"><svg class="icon"><use href="#i-refresh" /></svg>trw.lat</span>
-                      <span class="m-link" data-link="1"></span>
-                      <span class="m-node" data-node="izen"><svg class="icon"><use href="#i-shield" /></svg>izen.lol · sandbox</span>
-                      <span class="m-link" data-link="2"></span>
-                      <span class="m-node" data-node="done"><svg class="icon"><use href="#i-check" /></svg>Resultado</span>
-                    </div>
-                    <div class="m-result">
-                      <span class="m-result-icon"><svg class="icon"><use href="#i-check" /></svg></span>
-                      <div>
-                        Enlace directo listo
-                        <small>Guardado en tu historial de bypass</small>
-                      </div>
-                      <span class="m-copy is-done"><svg class="icon"><use href="#i-copy" /></svg>Copiar</span>
-                    </div>
-                  </div>
-                </section>
-              </div>
-              <div class="m-toast"><svg class="icon"><use href="#i-check" /></svg><span>Script copiado</span></div>
-              <div class="m-cursor">
-                <svg viewBox="0 0 24 24"><path d="M4 2.5v17l4.6-4.4 3 6.6 3-1.3-3-6.5H18L4 2.5Z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round" /></svg>
-              </div>
-            </div>
-          </div>
-        </div>
+      <section aria-labelledby="urls-title">
+        <h2 class="section-title" id="urls-title">
+          Este cambio no se limita a sólo nuestra página principal, sino a TODAS nuestras webs
+        </h2>
+        <ul class="site-list" id="siteList"></ul>
       </section>
 
-      <section class="section wrap" id="pantallas">
-        <div class="section-head">
-          <h2 class="rv">Una app pensada para cada pantalla</h2>
-          <p class="rv" style="--d: 0.08s">
-            La misma biblioteca de scripts, executores y rutas de bypass. En Android cabe en una mano; en Windows
-            aprovecha el teclado, la barra lateral y el espacio de tu monitor.
-          </p>
-        </div>
+      <p class="notice">
+        Y las viejas webs en <span class="notice-url">https://antihambreadoscriptteam.github.io/*</span> serán borradas; y dicho github sólo será usado para alojar nuestros Userscripts, Scripts, Imágenes, etc.
+      </p>
 
-        <div class="platforms">
-          <article class="card liquid-glass rv">
-            <div class="card-copy">
-              <span class="plat-tag"><svg class="icon fill" aria-hidden="true"><use href="#i-android" /></svg>Android · v4.0</span>
-              <h3>Todo a un toque, en tu bolsillo</h3>
-              <p>Navegación inferior Liquid Glass, Corona de Zani en Inicio y executores con versión, estado y arquitectura ARM64 o ARM32.</p>
-              <p class="plat-specs">Negro AMOLED · ARM64 y ARM32 · Desde 320 px hasta tablet</p>
-            </div>
-            <svg class="scene" viewBox="0 0 480 340" aria-hidden="true">
-              <defs>
-                <linearGradient id="phGlass" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="rgba(255,255,255,0.12)" />
-                  <stop offset="1" stop-color="rgba(255,255,255,0.03)" />
-                </linearGradient>
-                <linearGradient id="phRedTint" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="rgba(229,0,54,0.28)" />
-                  <stop offset="1" stop-color="rgba(229,0,54,0.08)" />
-                </linearGradient>
-              </defs>
-              <g transform="translate(148 12) scale(0.84)">
-                <rect x="0" y="0" width="220" height="384" rx="34" fill="#050506" stroke="rgba(255,255,255,.18)" />
-                <rect x="84" y="10" width="52" height="12" rx="6" fill="#000" />
-                <rect x="14" y="28" width="192" height="34" rx="17" fill="url(#phGlass)" stroke="rgba(255,255,255,.14)" />
-                <text x="30" y="49" class="sv-t" style="font-size: 11px">Anti-Hambreado</text>
-                <use href="#i-bell" x="164" y="38" width="14" height="14" class="sv-stroke" />
-                <circle cx="177" cy="40" r="2.5" fill="#e50036" />
+      <footer class="closing">
+        <p class="closing-lead">Tenemos cambios como estos y muchos más para 2027</p>
+        <p class="motto">AHST Never Dies</p>
+        <div class="motto-rule" aria-hidden="true"></div>
+        <p class="signature">TheRealBanHammer</p>
+      </footer>
+    </article>
+  </main>
 
-                <g class="ph-screen sv-anim">
-                  <text x="18" y="80" class="sv-s">HOY</text>
-                  <text x="18" y="100" class="sv-t" style="font-size: 19px">Hola, Usuario</text>
-                  <rect x="18" y="112" width="184" height="68" rx="16" fill="url(#phGlass)" stroke="rgba(255,255,255,.14)" />
-                  <g transform="translate(28 126) scale(0.36)">
-                    <path fill="#e50036" d="M14 86C10 86 10 82 10 78L10 64C10 59 12.5 56 16 53.5C17.5 52 19 47.5 20 44C21 46 24 50 28 56C31 51 33 42 35 36C37 43 39 48 42 52C45 46 48 34 50 28C52 34 55 46 58 52C60 48 62 43 65 36C67 42 69 51 72 56C74 50 77 46 80 44C83 47 88 54 90 62L90 78C90 82 88 86 84 86C70 89 30 89 14 86ZM20 35.5L21.47 38.98L25.23 39.3L22.38 41.77L23.23 45.45L20 43.5L16.77 45.45L17.62 41.77L14.77 39.3L18.53 38.98ZM35 27L36.59 30.82L40.71 31.15L37.57 33.83L38.53 37.85L35 35.7L31.47 37.85L32.43 33.83L29.29 31.15L33.41 30.82ZM50 17L51.85 21.45L56.66 21.84L53 24.97L54.11 29.66L50 27.15L45.89 29.66L47.01 24.97L43.34 21.84L48.15 21.45ZM65 27L66.59 30.82L70.71 31.15L67.57 33.83L68.53 37.85L65 35.7L61.47 37.85L62.43 33.83L59.29 31.15L63.41 30.82ZM80 35.5L81.47 38.98L85.23 39.3L82.38 41.77L83.23 45.45L80 43.5L76.77 45.45L77.62 41.77L74.77 39.3L78.53 38.98Z" />
-                    <rect x="39" y="62" width="6" height="11" rx="3" fill="#141416" />
-                    <rect x="55" y="62" width="6" height="11" rx="3" fill="#141416" />
-                  </g>
-                  <text x="72" y="138" class="sv-s" style="fill: #f2384b">Corona de Zani</text>
-                  <text x="72" y="156" class="sv-t" style="font-size: 12px">Buenas, Usuario</text>
-                  <rect x="18" y="190" width="88" height="48" rx="13" class="sv-row" />
-                  <text x="30" y="213" class="sv-t" style="font-size: 12px">Scripts</text>
-                  <text x="30" y="228" class="sv-s">274 listos</text>
-                  <rect x="114" y="190" width="88" height="48" rx="13" class="sv-row" />
-                  <text x="126" y="213" class="sv-t" style="font-size: 12px">Bypass</text>
-                  <text x="126" y="228" class="sv-s">57 rutas</text>
-                  <rect x="18" y="246" width="184" height="46" rx="13" class="sv-row" />
-                  <text x="30" y="268" class="sv-t" style="font-size: 12px">Executores · ARM64</text>
-                  <text x="30" y="283" class="sv-s">Estado verificado</text>
-                </g>
+  <div class="sr-only" aria-live="polite" id="liveStatus"></div>
 
-                <g class="ph-screen ph-screen-2 sv-anim">
-                  <text x="18" y="92" class="sv-t" style="font-size: 20px">Scripts</text>
-                  <rect x="18" y="104" width="184" height="34" rx="11" class="sv-field" />
-                  <text x="34" y="125" class="sv-m">Buscar juego…</text>
-                  <rect x="18" y="148" width="184" height="42" rx="11" class="sv-row" />
-                  <text x="30" y="173" class="sv-t" style="font-size: 12px">BLADE BALL</text>
-                  <rect x="140" y="158" width="52" height="22" rx="7" class="sv-red" />
-                  <text x="150" y="173" class="sv-t" style="font-size: 10.5px">Copiar</text>
-                  <rect x="18" y="196" width="184" height="42" rx="11" class="sv-row" />
-                  <text x="30" y="221" class="sv-t" style="font-size: 12px">ARSENAL</text>
-                  <rect x="140" y="206" width="52" height="22" rx="7" fill="none" stroke="rgba(255,255,255,.22)" />
-                  <text x="150" y="221" class="sv-t" style="font-size: 10.5px">Copiar</text>
-                  <rect x="18" y="244" width="184" height="42" rx="11" class="sv-row" />
-                  <text x="30" y="269" class="sv-t" style="font-size: 12px">BEE SWARM SIM</text>
-                  <rect x="140" y="254" width="52" height="22" rx="7" fill="none" stroke="rgba(255,255,255,.22)" />
-                  <text x="150" y="269" class="sv-t" style="font-size: 10.5px">Copiar</text>
-                </g>
+  <script>
+    (function () {
+      const urls = [
+        'https://ahsteam.pages.dev/scripts',
+        'https://ahsteam.pages.dev/executores',
+        'https://ahsteam.pages.dev/buscar-scripts',
+        'https://ahsteam.pages.dev/scripthub',
+        'https://ahsteam.pages.dev/bypass',
+        'https://ahsteam.pages.dev/calificar',
+        'https://ahsteam.pages.dev/sobre-nosotros',
+        'https://ahsteam.pages.dev/obtenerapp',
+        'https://ahsteam.pages.dev/rip-campione'
+      ];
 
-                <g class="ph-screen ph-screen-3 sv-anim">
-                  <text x="18" y="92" class="sv-t" style="font-size: 20px">Executores</text>
-                  <rect x="18" y="106" width="184" height="62" rx="13" class="sv-row" />
-                  <text x="32" y="130" class="sv-t" style="font-size: 13px">ArceusX</text>
-                  <text x="32" y="150" class="sv-s">v2.3.8 · ARM64</text>
-                  <rect x="122" y="120" width="68" height="20" rx="10" fill="rgba(134,239,172,.12)" stroke="rgba(134,239,172,.4)" />
-                  <text x="129" y="134" style="font-size: 9.5px; fill: #86efac; font-weight: 500">Indetectable</text>
-                  <rect x="18" y="176" width="184" height="62" rx="13" class="sv-row" />
-                  <text x="32" y="200" class="sv-t" style="font-size: 13px">Delta</text>
-                  <text x="32" y="220" class="sv-s">v2.743 · ARM64 · ARM32</text>
-                  <rect x="132" y="190" width="58" height="20" rx="10" fill="rgba(252,165,165,.14)" stroke="rgba(252,165,165,.45)" />
-                  <text x="140" y="204" style="font-size: 9.5px; fill: #fca5a5; font-weight: 500">Peligroso</text>
-                </g>
+      const list = document.getElementById('siteList');
+      const copyAllBtn = document.getElementById('copyAllBtn');
+      const liveStatus = document.getElementById('liveStatus');
 
-                <g class="ph-screen ph-screen-4 sv-anim">
-                  <text x="18" y="92" class="sv-t" style="font-size: 20px">Bypass</text>
-                  <rect x="18" y="106" width="184" height="36" rx="11" class="sv-field" />
-                  <text x="32" y="128" class="sv-m" style="font-family: var(--mono); font-size: 10.5px">linkvertise.com/…</text>
-                  <rect x="18" y="152" width="184" height="36" rx="11" fill="#f4f4f5" />
-                  <text x="68" y="175" style="font-size: 12.5px; fill: #000; font-weight: 600">Resolver enlace</text>
-                  <text x="20" y="212" class="sv-m">Automático · trw.lat + izen.lol</text>
-                </g>
-
-                <rect x="14" y="308" width="192" height="52" rx="26" fill="url(#phGlass)" stroke="rgba(255,255,255,.16)" />
-                <rect class="ph-ind" x="21" y="314" width="46" height="40" rx="20" fill="url(#phRedTint)" stroke="rgba(242,56,75,.58)" />
-                <g class="sv-stroke" style="stroke-width: 1.65">
-                  <use href="#i-home" x="34" y="324" width="20" height="20" />
-                  <use href="#i-code" x="78" y="324" width="20" height="20" />
-                  <use href="#i-bolt" x="122" y="324" width="20" height="20" />
-                  <use href="#i-key" x="166" y="324" width="20" height="20" />
-                </g>
-              </g>
-            </svg>
-          </article>
-
-          <article class="card liquid-glass rv" style="--d: 0.08s">
-            <div class="card-copy">
-              <span class="plat-tag"><svg class="icon fill" aria-hidden="true"><use href="#i-windows" /></svg>Windows · 1.0.0</span>
-              <h3>Más rápido con teclado y pantalla grande</h3>
-              <p>Barra lateral Liquid Glass, buscador global con Ctrl K y una lista de executores para Windows que se actualiza sola.</p>
-              <p class="plat-specs">Windows 10 y 11 · x64 y ARM64 · Buscador Ctrl K</p>
-            </div>
-            <svg class="scene" viewBox="0 0 480 340" aria-hidden="true">
-              <defs>
-                <linearGradient id="winSideGlass" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="rgba(255,255,255,0.08)" />
-                  <stop offset="1" stop-color="rgba(255,255,255,0.02)" />
-                </linearGradient>
-                <linearGradient id="winSpotGlass" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="rgba(28,28,32,0.96)" />
-                  <stop offset="1" stop-color="rgba(12,12,14,0.98)" />
-                </linearGradient>
-              </defs>
-              <g transform="translate(24 20)">
-                <rect x="0" y="0" width="432" height="272" rx="16" fill="#050506" stroke="rgba(255,255,255,.16)" />
-                <rect x="1" y="1" width="96" height="270" rx="15" fill="url(#winSideGlass)" />
-                <path d="M97 0v272" stroke="rgba(255,255,255,.08)" />
-                <text x="14" y="24" class="sv-t" style="font-size: 11px">Anti-Hambreado</text>
-                <rect x="10" y="34" width="76" height="22" rx="6" fill="#050506" stroke="rgba(255,255,255,.1)" />
-                <text x="18" y="49" class="sv-s">Buscar Ctrl K</text>
-                <rect x="10" y="68" width="76" height="26" rx="7" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.12)" />
-                <g class="sv-stroke" style="stroke-width: 1.6">
-                  <use href="#i-home" x="16" y="74" width="14" height="14" style="stroke: #f2384b" />
-                  <use href="#i-code" x="16" y="106" width="14" height="14" />
-                  <use href="#i-bolt" x="16" y="138" width="14" height="14" />
-                  <use href="#i-key" x="16" y="170" width="14" height="14" />
-                </g>
-                <text x="36" y="85" class="sv-t" style="font-size: 10.5px">Inicio</text>
-                <text x="36" y="117" class="sv-s">Scripts</text>
-                <text x="36" y="149" class="sv-s">Executores</text>
-                <text x="36" y="181" class="sv-s">Bypass</text>
-
-                <text x="116" y="42" class="sv-t" style="font-size: 19px">Hola, Usuario</text>
-                <text x="116" y="62" class="sv-m">Busca el juego, copia el script y sigue.</text>
-                <rect x="116" y="82" width="94" height="68" rx="12" class="sv-row" />
-                <text x="128" y="122" class="sv-t" style="font-size: 11.5px">Copiado rápido</text>
-                <rect x="218" y="82" width="94" height="68" rx="12" class="sv-row" />
-                <text x="230" y="122" class="sv-t" style="font-size: 11.5px">Bypass dual</text>
-                <rect x="320" y="82" width="96" height="68" rx="12" class="sv-row" />
-                <text x="332" y="122" class="sv-t" style="font-size: 11.5px">Executores</text>
-                <text x="116" y="182" class="sv-t" style="font-size: 12.5px">Juegos con scripts</text>
-                <text x="116" y="206" class="sv-m">ABYSS · ARSENAL · BLADE BALL · BLOCK SPIN</text>
-
-                <rect class="dk-dim" x="1" y="1" width="430" height="270" rx="15" fill="rgba(0,0,0,.64)" />
-                <g class="dk-pal sv-anim">
-                  <rect x="96" y="44" width="268" height="174" rx="16" fill="url(#winSpotGlass)" stroke="rgba(255,255,255,.22)" />
-                  <use href="#i-search" x="114" y="62" width="16" height="16" class="sv-stroke" />
-                  <text x="138" y="75" class="sv-t dk-typed" style="font-size: 14px">arsenal</text>
-                  <path d="M96 92h268" stroke="rgba(255,255,255,.09)" />
-                  <rect class="dk-sel" x="106" y="104" width="248" height="38" rx="10" fill="rgba(229,0,54,.16)" stroke="rgba(242,56,75,.52)" />
-                  <g class="dk-res sv-anim">
-                    <text x="120" y="128" class="sv-t" style="font-size: 12.5px">ARSENAL</text>
-                    <text x="294" y="128" class="sv-s">4 scripts</text>
-                  </g>
-                  <g class="dk-res dk-res-2 sv-anim">
-                    <text x="120" y="168" class="sv-t" style="font-size: 12.5px; opacity: 0.6">ARISE CROSSOVER</text>
-                    <text x="294" y="168" class="sv-s">Script</text>
-                  </g>
-                  <g class="dk-enter sv-anim">
-                    <rect x="298" y="188" width="52" height="20" rx="6" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.28)" />
-                    <text x="308" y="202" class="sv-s" style="fill: #fff">Enter</text>
-                  </g>
-                </g>
-              </g>
-              <g transform="translate(176 300)">
-                <g class="dk-key sv-anim">
-                  <rect x="0" y="0" width="58" height="28" rx="8" fill="#121215" stroke="rgba(255,255,255,.22)" />
-                  <text x="16" y="19" class="sv-t" style="font-size: 12px; font-family: var(--mono)">Ctrl</text>
-                </g>
-                <g class="dk-key dk-key-2 sv-anim">
-                  <rect x="70" y="0" width="58" height="28" rx="8" fill="#121215" stroke="rgba(255,255,255,.22)" />
-                  <text x="95" y="19" class="sv-t" style="font-size: 12px; font-family: var(--mono)">K</text>
-                </g>
-              </g>
-            </svg>
-          </article>
-        </div>
-      </section>
-
-      <section class="section wrap" id="funciones">
-        <div class="section-head">
-          <h2 class="rv">Todo lo que buscas, sin rodeos</h2>
-          <p class="rv" style="--d: 0.08s">
-            Si el enlace trae acortador, pásalo por Bypass. Si necesitas un executor, revisa primero su estado. Y si te
-            pierdes, Zani Queen te explica cada sección.
-          </p>
-        </div>
-
-        <div class="features-list">
-          <article class="feature-row rv">
-            <div class="feature-copy">
-              <h3>Copia el script en segundos</h3>
-              <p>274 scripts para 104 juegos. Escribe el nombre, toca Copiar y pégalo en tu executor. Si la entrada es un archivo, usa Abrir.</p>
-            </div>
-            <div class="feature-visual liquid-glass">
-              <svg class="scene" viewBox="0 0 480 310" aria-hidden="true">
-                <rect x="20" y="20" width="440" height="48" rx="14" class="sv-field" />
-                <use href="#i-search" x="38" y="34" width="20" height="20" class="sv-stroke" />
-                <text x="72" y="50" class="sv-t ca-typed" style="letter-spacing: 0.02em">BLADE</text>
-                <rect class="ca-caret" x="73" y="33" width="2" height="22" fill="#f2384b" />
-
-                <g class="ca-fade">
-                  <rect x="20" y="84" width="440" height="48" rx="12" class="sv-row" />
-                  <text x="40" y="113" class="sv-t" style="font-size: 13.5px">BEE SWARM SIMULATOR</text>
-                  <text x="386" y="113" class="sv-s">2 scripts</text>
-                </g>
-                <g class="ca-fade">
-                  <rect x="20" y="140" width="440" height="48" rx="12" class="sv-row" />
-                  <text x="40" y="169" class="sv-t" style="font-size: 13.5px">BITE BY NIGHT</text>
-                  <text x="392" y="169" class="sv-s">1 script</text>
-                </g>
-                <g class="ca-hit">
-                  <rect x="20" y="196" width="440" height="48" rx="12" class="sv-row ca-hit-bg" />
-                  <text x="40" y="225" class="sv-t" style="font-size: 13.5px">BLADE BALL</text>
-                  <text x="292" y="225" class="sv-s">3 scripts</text>
-                  <rect x="370" y="205" width="78" height="30" rx="9" class="ca-btn" />
-                  <text x="387" y="225" class="sv-t ca-l1" style="font-size: 12.5px">Copiar</text>
-                  <text x="382" y="225" class="sv-t ca-l2" style="font-size: 12.5px">Copiado</text>
-                </g>
-                <g class="ca-fade">
-                  <rect x="20" y="252" width="440" height="48" rx="12" class="sv-row" />
-                  <text x="40" y="281" class="sv-t" style="font-size: 13.5px">BLOCK SPIN</text>
-                  <text x="386" y="281" class="sv-s">2 scripts</text>
-                </g>
-
-                <g class="ca-toast">
-                  <rect x="148" y="242" width="184" height="40" rx="20" fill="#141418" stroke="rgba(255,255,255,.2)" />
-                  <use href="#i-check" x="166" y="252" width="20" height="20" style="fill: none; stroke: #86efac; stroke-width: 2.4; stroke-linecap: round" />
-                  <text x="194" y="267" style="font-size: 13px; font-weight: 500; fill: #f4f4f5">Script copiado</text>
-                </g>
-
-                <g class="ca-cursor">
-                  <path d="M0 0v17l4.6-4.4 3 6.6 3-1.3-3-6.5H14L0 0Z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round" />
-                </g>
-              </svg>
-            </div>
-          </article>
-
-          <article class="feature-row is-rev rv">
-            <div class="feature-copy">
-              <h3>Bypass con respaldo automático</h3>
-              <p>57 rutas compatibles y dos motores. Si trw.lat no responde, el modo Automático abre izen.lol en una sandbox aislada.</p>
-            </div>
-            <div class="feature-visual liquid-glass">
-              <svg class="scene" viewBox="0 0 480 310" aria-hidden="true">
-                <g class="bp-all">
-                  <text x="24" y="34" class="sv-m">Modo Automático · trw.lat + izen.lol</text>
-
-                  <path class="bp-base" d="M130 165 C164 165 160 92 196 92" />
-                  <path class="bp-base" d="M300 92 C336 92 330 165 362 165" />
-                  <path class="bp-base" d="M130 165 C164 165 160 238 196 238" />
-                  <path class="bp-base" d="M300 238 C336 238 330 165 362 165" />
-
-                  <path class="bp-path bp-p1" pathLength="1" d="M130 165 C164 165 160 92 196 92" />
-                  <path class="bp-path bp-p2" pathLength="1" d="M300 92 C336 92 330 165 362 165" />
-                  <path class="bp-path bp-p3" pathLength="1" d="M130 165 C164 165 160 238 196 238" />
-                  <path class="bp-path bp-p4" pathLength="1" d="M300 238 C336 238 330 165 362 165" />
-
-                  <rect x="20" y="143" width="110" height="44" rx="22" fill="#f4f4f5" />
-                  <use href="#i-link" x="36" y="155" width="20" height="20" style="fill: none; stroke: #000; stroke-width: 2; stroke-linecap: round" />
-                  <text x="62" y="170" style="font-size: 14px; font-weight: 500; fill: #000">Enlace</text>
-
-                  <rect x="196" y="70" width="104" height="44" rx="14" fill="#0d0d10" class="bp-trw" stroke-width="1.5" />
-                  <text x="224" y="97" class="sv-t" style="font-size: 14px">trw.lat</text>
-                  <g transform="translate(286 78)">
-                    <circle class="bp-spin sv-anim" cx="0" cy="0" r="6" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="22 40" />
-                  </g>
-
-                  <g transform="translate(331 124)">
-                    <g class="bp-x sv-anim">
-                      <circle r="11" fill="#18181b" stroke="rgba(255,255,255,.32)" />
-                      <path d="M-4 -4 4 4M4 -4 -4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" />
-                    </g>
-                  </g>
-
-                  <rect x="196" y="216" width="104" height="44" rx="14" class="bp-izen" stroke-width="1.5" />
-                  <text x="220" y="243" class="sv-t" style="font-size: 14px">izen.lol</text>
-                  <g class="bp-sand">
-                    <text x="202" y="284" class="sv-s">Sandbox aislada</text>
-                  </g>
-
-                  <rect x="362" y="143" width="98" height="44" rx="22" class="bp-res" stroke-width="1.5" />
-                  <text x="384" y="170" class="sv-t" style="font-size: 14px">Listo</text>
-                  <g class="bp-check sv-anim">
-                    <circle cx="440" cy="165" r="9" fill="#fff" />
-                    <path d="m435.5 165.5 3 3 6-6" fill="none" stroke="#e50036" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                  </g>
-                </g>
-              </svg>
-            </div>
-          </article>
-
-          <article class="feature-row rv">
-            <div class="feature-copy">
-              <h3>Executores con estado real</h3>
-              <p>Versión, fecha y estado de cada executor. Si uno es peligroso o está descontinuado, lo ves antes de salir de la app.</p>
-            </div>
-            <div class="feature-visual liquid-glass">
-              <svg class="scene" viewBox="0 0 480 310" aria-hidden="true">
-                <text x="32" y="38" class="sv-t" style="font-size: 12.5px">Todos · 5</text>
-                <path d="M32 46h54" stroke="#f2384b" stroke-width="2" stroke-linecap="round" />
-                <text x="122" y="38" class="sv-m">Actualizados · 1</text>
-                <text x="246" y="38" class="sv-m">Peligrosos · 2</text>
-                <text x="358" y="38" class="sv-m">Favoritos</text>
-
-                <rect class="ex-scan" x="20" y="64" width="440" height="54" rx="14" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.2)" />
-
-                <text x="38" y="87" class="sv-t">ArceusX</text>
-                <text x="38" y="106" class="sv-s">v2.3.8 · 29-10-2026 · ARM64</text>
-                <rect x="356" y="78" width="88" height="24" rx="12" fill="rgba(134,239,172,.12)" stroke="rgba(134,239,172,.4)" />
-                <text x="369" y="94" style="font-size: 11px; fill: #86efac; font-weight: 500">Indetectable</text>
-
-                <text x="38" y="145" class="sv-t">Delta</text>
-                <text x="38" y="164" class="sv-s">v2.743 · 20-10-2026 · ARM64 · ARM32</text>
-                <rect x="366" y="136" width="78" height="24" rx="12" fill="rgba(252,165,165,.14)" stroke="rgba(252,165,165,.45)" />
-                <text x="380" y="152" style="font-size: 11px; fill: #fca5a5; font-weight: 500">Peligroso</text>
-
-                <text x="38" y="203" class="sv-t">Trigon</text>
-                <text x="38" y="222" class="sv-s">v2.730 · 27-07-2026 · ARM64</text>
-                <rect x="338" y="194" width="106" height="24" rx="12" fill="rgba(252,211,77,.1)" stroke="rgba(252,211,77,.35)" />
-                <text x="350" y="210" style="font-size: 11px; fill: #fcd34d; font-weight: 500">Desactualizado</text>
-
-                <text x="38" y="261" class="sv-t">VegaX</text>
-                <text x="38" y="280" class="sv-s">v2.734 · 22-08-2026 · ARM64</text>
-                <rect x="338" y="252" width="106" height="24" rx="12" fill="rgba(252,211,77,.1)" stroke="rgba(252,211,77,.35)" />
-                <text x="350" y="268" style="font-size: 11px; fill: #fcd34d; font-weight: 500">Desactualizado</text>
-
-                <rect class="ex-dim" x="0" y="0" width="480" height="310" rx="16" fill="rgba(0,0,0,.64)" />
-                <g class="ex-sheet">
-                  <rect x="36" y="138" width="408" height="168" rx="20" fill="#121216" stroke="rgba(255,255,255,.18)" />
-                  <rect x="216" y="148" width="48" height="4" rx="2" fill="rgba(255,255,255,.24)" />
-                  <circle cx="78" cy="188" r="18" fill="rgba(229,0,54,.18)" />
-                  <use href="#i-shield" x="67" y="177" width="22" height="22" style="fill: none; stroke: #f2384b; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round" />
-                  <text x="108" y="184" class="sv-t" style="font-size: 15.5px">Alerta de seguridad</text>
-                  <text x="108" y="204" class="sv-m">Delta está marcado como peligroso.</text>
-                  <text x="108" y="222" class="sv-m">Revisa el riesgo antes de continuar.</text>
-                  <rect x="62" y="244" width="172" height="40" rx="12" fill="#f4f4f5" />
-                  <text x="120" y="269" style="font-size: 13.5px; font-weight: 600; fill: #000">Cancelar</text>
-                  <rect x="246" y="244" width="172" height="40" rx="12" class="ex-pill" stroke="rgba(255,255,255,.22)" />
-                  <text x="299" y="269" class="sv-t" style="font-size: 13.5px">Continuar</text>
-                </g>
-              </svg>
-            </div>
-          </article>
-
-          <article class="feature-row is-rev rv">
-            <div class="feature-copy">
-              <h3>Zani Queen te acompaña</h3>
-              <p>La guía interactiva recorre cada sección con ejemplos reales. Te saluda por tu nombre y suelta consejos mientras usas la app.</p>
-              <p class="feature-note">
-                ¿Quieres platicar con <strong>Zani AI</strong>? Por ahora solo está en
-                <a href="https://antihambreadoscriptteam.github.io/" target="_blank" rel="noreferrer">nuestra web</a>
-                o usando el bot <strong>@Zani Queen</strong> en Discord; aún no está en la app de Android ni de Windows.
-              </p>
-            </div>
-            <div class="feature-visual liquid-glass">
-              <div class="chat scene" aria-hidden="true">
-                <div class="chat-row chat-c1">
-                  <span class="zani-avatar">
-                    <span class="qc-mount" data-qc="chat1">
-                      <svg viewBox="0 0 100 100">
-                        <path fill="#e50036" d="M14 86C10 86 10 82 10 78L10 64C10 59 12.5 56 16 53.5C17.5 52 19 47.5 20 44C21 46 24 50 28 56C31 51 33 42 35 36C37 43 39 48 42 52C45 46 48 34 50 28C52 34 55 46 58 52C60 48 62 43 65 36C67 42 69 51 72 56C74 50 77 46 80 44C83 47 88 54 90 62L90 78C90 82 88 86 84 86C70 89 30 89 14 86ZM20 35.5L21.47 38.98L25.23 39.3L22.38 41.77L23.23 45.45L20 43.5L16.77 45.45L17.62 41.77L14.77 39.3L18.53 38.98ZM35 27L36.59 30.82L40.71 31.15L37.57 33.83L38.53 37.85L35 35.7L31.47 37.85L32.43 33.83L29.29 31.15L33.41 30.82ZM50 17L51.85 21.45L56.66 21.84L53 24.97L54.11 29.66L50 27.15L45.89 29.66L47.01 24.97L43.34 21.84L48.15 21.45ZM65 27L66.59 30.82L70.71 31.15L67.57 33.83L68.53 37.85L65 35.7L61.47 37.85L62.43 33.83L59.29 31.15L63.41 30.82ZM80 35.5L81.47 38.98L85.23 39.3L82.38 41.77L83.23 45.45L80 43.5L76.77 45.45L77.62 41.77L74.77 39.3L78.53 38.98Z" />
-                        <rect x="39" y="62" width="6" height="11" rx="3" fill="#141416" />
-                        <rect x="55" y="62" width="6" height="11" rx="3" fill="#141416" />
-                      </svg>
-                    </span>
-                  </span>
-                  <p class="chat-b"><b>Zani Queen</b>Hola, voy a acompañarte por la app. ¿Cómo quieres que te llame?</p>
-                </div>
-                <div class="chat-row me chat-c2"><p class="chat-b">BanHammer</p></div>
-                <div class="chat-row chat-c3">
-                  <span class="zani-avatar">
-                    <svg viewBox="0 0 100 100">
-                      <path fill="#e50036" d="M14 86C10 86 10 82 10 78L10 64C10 59 12.5 56 16 53.5C17.5 52 19 47.5 20 44C21 46 24 50 28 56C31 51 33 42 35 36C37 43 39 48 42 52C45 46 48 34 50 28C52 34 55 46 58 52C60 48 62 43 65 36C67 42 69 51 72 56C74 50 77 46 80 44C83 47 88 54 90 62L90 78C90 82 88 86 84 86C70 89 30 89 14 86ZM20 35.5L21.47 38.98L25.23 39.3L22.38 41.77L23.23 45.45L20 43.5L16.77 45.45L17.62 41.77L14.77 39.3L18.53 38.98ZM35 27L36.59 30.82L40.71 31.15L37.57 33.83L38.53 37.85L35 35.7L31.47 37.85L32.43 33.83L29.29 31.15L33.41 30.82ZM50 17L51.85 21.45L56.66 21.84L53 24.97L54.11 29.66L50 27.15L45.89 29.66L47.01 24.97L43.34 21.84L48.15 21.45ZM65 27L66.59 30.82L70.71 31.15L67.57 33.83L68.53 37.85L65 35.7L61.47 37.85L62.43 33.83L59.29 31.15L63.41 30.82ZM80 35.5L81.47 38.98L85.23 39.3L82.38 41.77L83.23 45.45L80 43.5L76.77 45.45L77.62 41.77L74.77 39.3L78.53 38.98Z" />
-                      <rect x="39" y="62" width="6" height="11" rx="3" fill="#141416" />
-                      <rect x="55" y="62" width="6" height="11" rx="3" fill="#141416" />
-                    </svg>
-                  </span>
-                  <p class="chat-b chat-typing"><i></i><i></i><i></i></p>
-                </div>
-                <div class="chat-row chat-c4">
-                  <span class="zani-avatar">
-                    <span class="qc-mount" data-qc="chat2">
-                      <svg viewBox="0 0 100 100">
-                        <path fill="#e50036" d="M14 86C10 86 10 82 10 78L10 64C10 59 12.5 56 16 53.5C17.5 52 19 47.5 20 44C21 46 24 50 28 56C31 51 33 42 35 36C37 43 39 48 42 52C45 46 48 34 50 28C52 34 55 46 58 52C60 48 62 43 65 36C67 42 69 51 72 56C74 50 77 46 80 44C83 47 88 54 90 62L90 78C90 82 88 86 84 86C70 89 30 89 14 86ZM20 35.5L21.47 38.98L25.23 39.3L22.38 41.77L23.23 45.45L20 43.5L16.77 45.45L17.62 41.77L14.77 39.3L18.53 38.98ZM35 27L36.59 30.82L40.71 31.15L37.57 33.83L38.53 37.85L35 35.7L31.47 37.85L32.43 33.83L29.29 31.15L33.41 30.82ZM50 17L51.85 21.45L56.66 21.84L53 24.97L54.11 29.66L50 27.15L45.89 29.66L47.01 24.97L43.34 21.84L48.15 21.45ZM65 27L66.59 30.82L70.71 31.15L67.57 33.83L68.53 37.85L65 35.7L61.47 37.85L62.43 33.83L59.29 31.15L63.41 30.82ZM80 35.5L81.47 38.98L85.23 39.3L82.38 41.77L83.23 45.45L80 43.5L76.77 45.45L77.62 41.77L74.77 39.3L78.53 38.98Z" />
-                        <rect x="39" y="62" width="6" height="11" rx="3" fill="#141416" />
-                        <rect x="55" y="62" width="6" height="11" rx="3" fill="#141416" />
-                      </svg>
-                    </span>
-                  </span>
-                  <p class="chat-b"><b>Zani Queen</b>Listo, BanHammer. Aquí no vendemos humo: busca el juego, copia el script y sigue.</p>
-                </div>
-                <div class="chat-row chat-c5">
-                  <span class="zani-avatar">
-                    <span class="qc-mount" data-qc="chat3">
-                      <svg viewBox="0 0 100 100">
-                        <path fill="#e50036" d="M14 86C10 86 10 82 10 78L10 64C10 59 12.5 56 16 53.5C17.5 52 19 47.5 20 44C21 46 24 50 28 56C31 51 33 42 35 36C37 43 39 48 42 52C45 46 48 34 50 28C52 34 55 46 58 52C60 48 62 43 65 36C67 42 69 51 72 56C74 50 77 46 80 44C83 47 88 54 90 62L90 78C90 82 88 86 84 86C70 89 30 89 14 86ZM20 35.5L21.47 38.98L25.23 39.3L22.38 41.77L23.23 45.45L20 43.5L16.77 45.45L17.62 41.77L14.77 39.3L18.53 38.98ZM35 27L36.59 30.82L40.71 31.15L37.57 33.83L38.53 37.85L35 35.7L31.47 37.85L32.43 33.83L29.29 31.15L33.41 30.82ZM50 17L51.85 21.45L56.66 21.84L53 24.97L54.11 29.66L50 27.15L45.89 29.66L47.01 24.97L43.34 21.84L48.15 21.45ZM65 27L66.59 30.82L70.71 31.15L67.57 33.83L68.53 37.85L65 35.7L61.47 37.85L62.43 33.83L59.29 31.15L63.41 30.82ZM80 35.5L81.47 38.98L85.23 39.3L82.38 41.77L83.23 45.45L80 43.5L76.77 45.45L77.62 41.77L74.77 39.3L78.53 38.98Z" />
-                        <rect x="39" y="62" width="6" height="11" rx="3" fill="#141416" />
-                        <rect x="55" y="62" width="6" height="11" rx="3" fill="#141416" />
-                      </svg>
-                    </span>
-                  </span>
-                  <p class="chat-b"><b>Consejo</b>¿El enlace trae acortador? Pégalo en Bypass y yo elijo la ruta.</p>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="feature-row rv">
-            <div class="feature-copy">
-              <h3>Te avisa cuando algo cambia</h3>
-              <p>La campana marca con un punto rojo cada executor actualizado y cada versión nueva de la app, y lo quita cuando ya lo leíste.</p>
-            </div>
-            <div class="feature-visual liquid-glass">
-              <svg class="scene" viewBox="0 0 560 256" aria-hidden="true">
-                <g transform="translate(36 90)">
-                  <circle cx="38" cy="38" r="38" fill="#0d0d10" stroke="rgba(255,255,255,.14)" />
-                  <g class="nt-bell">
-                    <use href="#i-bell" x="16" y="16" width="44" height="44" style="fill: none; stroke: #f4f4f5; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round" />
-                  </g>
-                  <circle class="nt-dot sv-anim" cx="58" cy="18" r="7" fill="#e50036" stroke="#050506" stroke-width="3" />
-                </g>
-                <g class="nt-n sv-anim">
-                  <rect x="152" y="24" width="382" height="58" rx="16" fill="#0d0d10" stroke="rgba(255,255,255,.12)" />
-                  <use href="#i-bolt" x="172" y="42" width="22" height="22" style="fill: none; stroke: #f2384b; stroke-width: 1.8; stroke-linejoin: round" />
-                  <text x="208" y="50" class="sv-t" style="font-size: 14px">ArceusX se actualizó</text>
-                  <text x="208" y="69" class="sv-s">v2.3.8 · Indetectable · ARM64</text>
-                  <text x="486" y="50" class="sv-s">ahora</text>
-                </g>
-                <g class="nt-n nt-n2 sv-anim">
-                  <rect x="152" y="96" width="382" height="58" rx="16" fill="#0d0d10" stroke="rgba(255,255,255,.12)" />
-                  <use href="#i-down" x="172" y="114" width="22" height="22" style="fill: none; stroke: #f2384b; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round" />
-                  <text x="208" y="122" class="sv-t" style="font-size: 14px">Nueva versión de la app</text>
-                  <text x="208" y="141" class="sv-s">Descárgala desde el enlace oficial</text>
-                  <text x="474" y="122" class="sv-s">hace 2 h</text>
-                </g>
-                <g class="nt-n nt-n3 sv-anim">
-                  <rect x="152" y="168" width="382" height="58" rx="16" fill="#0d0d10" stroke="rgba(255,255,255,.12)" />
-                  <use href="#i-code" x="172" y="186" width="22" height="22" style="fill: none; stroke: #f2384b; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round" />
-                  <text x="208" y="194" class="sv-t" style="font-size: 14px">16 scripts nuevos en la biblioteca</text>
-                  <text x="208" y="213" class="sv-s">Tus favoritos se quedan como estaban</text>
-                  <text x="486" y="194" class="sv-s">ayer</text>
-                </g>
-              </svg>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section wrap" id="casos">
-        <div class="section-head">
-          <h2 class="rv">Un caso para cada momento</h2>
-          <p class="rv" style="--d: 0.08s">
-            Lo que la comunidad resuelve todos los días con Anti-Hambreado, paso a paso, en Android y en Windows.
-          </p>
-        </div>
-
-        <div class="cases rv" style="--d: 0.1s">
-          <ul class="case-tabs" role="tablist" aria-label="Casos de uso" id="caseTabs"></ul>
-          <div class="case-panel liquid-glass" role="tabpanel" id="casePanel" aria-live="polite"></div>
-        </div>
-      </section>
-
-      <section class="section wrap">
-        <div class="manifesto">
-          <p class="manifesto-text" id="manifesto">
-            Nada de laberintos de acortadores, ventanas emergentes ni descargas sospechosas. Buscas el juego, copias el
-            script y sigues. Un proyecto *sin *fines *de *lucro, *sin *anuncios y con *enlaces *directos.
-          </p>
-          <div class="manifesto-sign rv">
-            <span class="zani-avatar">
-              <span class="qc-mount" data-qc="manifesto">
-                <svg viewBox="0 0 100 100">
-                  <path fill="#e50036" d="M14 86C10 86 10 82 10 78L10 64C10 59 12.5 56 16 53.5C17.5 52 19 47.5 20 44C21 46 24 50 28 56C31 51 33 42 35 36C37 43 39 48 42 52C45 46 48 34 50 28C52 34 55 46 58 52C60 48 62 43 65 36C67 42 69 51 72 56C74 50 77 46 80 44C83 47 88 54 90 62L90 78C90 82 88 86 84 86C70 89 30 89 14 86ZM20 35.5L21.47 38.98L25.23 39.3L22.38 41.77L23.23 45.45L20 43.5L16.77 45.45L17.62 41.77L14.77 39.3L18.53 38.98ZM35 27L36.59 30.82L40.71 31.15L37.57 33.83L38.53 37.85L35 35.7L31.47 37.85L32.43 33.83L29.29 31.15L33.41 30.82ZM50 17L51.85 21.45L56.66 21.84L53 24.97L54.11 29.66L50 27.15L45.89 29.66L47.01 24.97L43.34 21.84L48.15 21.45ZM65 27L66.59 30.82L70.71 31.15L67.57 33.83L68.53 37.85L65 35.7L61.47 37.85L62.43 33.83L59.29 31.15L63.41 30.82ZM80 35.5L81.47 38.98L85.23 39.3L82.38 41.77L83.23 45.45L80 43.5L76.77 45.45L77.62 41.77L74.77 39.3L78.53 38.98Z" />
-                  <rect x="39" y="62" width="6" height="11" rx="3" fill="#141416" />
-                  <rect x="55" y="62" width="6" height="11" rx="3" fill="#141416" />
-                </svg>
-              </span>
-            </span>
-            <div>
-              <strong>Anti-Hambreado Script Team</strong>
-              Defendiendo a la comunidad desde el 16 de marzo de 2025
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section wrap" id="descargar">
-        <div class="section-head">
-          <h2 class="rv">Descarga Anti-Hambreado</h2>
-          <p class="rv" style="--d: 0.08s">En tu escritorio y en tu bolsillo. Elige la versión de tu equipo.</p>
-        </div>
-
-        <div class="downloads">
-          <a
-            class="dl liquid-glass rv"
-            data-key="winx64"
-            href="https://www.mediafire.com/file/jwhnnufkns61iuu/AHST-Setup-1.0.0-x64.exe/file"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <div class="dl-head">
-              <span class="dl-icon"><svg class="icon fill" aria-hidden="true"><use href="#i-windows" /></svg></span>
-              <span class="dl-rec">Recomendado para ti</span>
-            </div>
-            <h3>Windows x64</h3>
-            <p>Para la mayoría de las PC con Intel o AMD. Windows 10 y 11.</p>
-            <span class="dl-meta">AHST-Setup-1.0.0-x64.exe</span>
-            <span class="dl-go">Descargar <svg class="icon" aria-hidden="true"><use href="#i-down" /></svg></span>
-          </a>
-          <a
-            class="dl liquid-glass rv"
-            style="--d: 0.06s"
-            data-key="winarm"
-            href="https://www.mediafire.com/file/ag5q1plpnzve659/AHST-Setup-1.0.0-arm64.exe/file"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <div class="dl-head">
-              <span class="dl-icon"><svg class="icon" aria-hidden="true"><use href="#i-cpu" /></svg></span>
-              <span class="dl-rec">Recomendado para ti</span>
-            </div>
-            <h3>Windows ARM64</h3>
-            <p>Para laptops con Snapdragon u otro procesador ARM. Windows 11.</p>
-            <span class="dl-meta">AHST-Setup-1.0.0-arm64.exe</span>
-            <span class="dl-go">Descargar <svg class="icon" aria-hidden="true"><use href="#i-down" /></svg></span>
-          </a>
-          <a
-            class="dl liquid-glass rv"
-            style="--d: 0.12s"
-            data-key="android"
-            href="https://www.mediafire.com/file/i4tsxv3jitjocmu/AHST-App-v4.0.apk/file"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <div class="dl-head">
-              <span class="dl-icon"><svg class="icon fill" aria-hidden="true"><use href="#i-android" /></svg></span>
-              <span class="dl-rec">Recomendado para ti</span>
-            </div>
-            <h3>Android</h3>
-            <p>APK oficial para teléfonos y tablets Android.</p>
-            <span class="dl-meta">AHST-App-v4.0.apk</span>
-            <span class="dl-go">Descargar APK <svg class="icon" aria-hidden="true"><use href="#i-down" /></svg></span>
-          </a>
-        </div>
-        <p class="dl-help rv">
-          ¿No sabes si tu PC es x64 o ARM64? Ve a Configuración › Sistema › Información y revisa «Tipo de sistema».
-        </p>
-      </section>
-
-      <section class="section wrap" id="faq">
-        <div class="faq">
-          <div class="section-head">
-            <h2 class="rv">Preguntas frecuentes</h2>
-            <p class="rv" style="--d: 0.08s">Respuestas directas sobre la instalación, las advertencias de seguridad y tus datos.</p>
-          </div>
-          <div class="faq-list rv" style="--d: 0.1s">
-            <details class="faq-item" name="faq" open>
-              <summary>¿Qué versión de Windows descargo?<span class="pm" aria-hidden="true"></span></summary>
-              <div class="faq-answer">
-                <p>
-                  <strong>x64</strong> es la correcta para casi todas las PC con procesador Intel o AMD.
-                  <strong>ARM64</strong> es para equipos con Snapdragon u otro procesador ARM. Esta página intenta
-                  detectarlo y te marca la recomendada, pero puedes confirmarlo en Configuración › Sistema ›
-                  Información.
-                </p>
-              </div>
-            </details>
-            <details class="faq-item" name="faq">
-              <summary>¿Por qué Windows muestra «Windows protegió tu PC»?<span class="pm" aria-hidden="true"></span></summary>
-              <div class="faq-answer">
-                <p>
-                  SmartScreen suele avisar con instaladores nuevos que todavía no tienen reputación. El aviso por sí
-                  solo no demuestra que haya un virus, pero tampoco que el archivo sea seguro.
-                </p>
-                <p>
-                  <strong>Descarga el instalador solo desde los botones de esta página</strong> y verifica que el
-                  archivo se llame AHST-Setup-1.0.0. Si viene de otro sitio o tiene otro nombre, no lo ejecutes.
-                </p>
-              </div>
-            </details>
-            <details class="faq-item" name="faq">
-              <summary>¿Por qué Play Protect muestra una advertencia en Android?<span class="pm" aria-hidden="true"></span></summary>
-              <div class="faq-answer">
-                <p>
-                  Anti-Hambreado se instala como APK fuera de Google Play, y Play Protect también revisa apps de otras
-                  fuentes. Puede pedirte analizar una versión nueva que aún no reconoce.
-                </p>
-                <p>
-                  <strong>No necesitas desactivar Play Protect.</strong> Deja que termine el análisis. Si lo bloquea,
-                  no fuerces la instalación: consulta la
-                  <a href="https://support.google.com/googleplay/answer/2812853?hl=es-419" target="_blank" rel="noreferrer">guía oficial de Google Play Protect</a>
-                  o los canales oficiales del Team.
-                </p>
-              </div>
-            </details>
-            <details class="faq-item" name="faq">
-              <summary>¿Mis favoritos pasan del teléfono a la PC?<span class="pm" aria-hidden="true"></span></summary>
-              <div class="faq-answer">
-                <p>
-                  No. Tu nombre, favoritos e historial se guardan solo en el dispositivo donde los creaste. Si limpias
-                  los datos de la app, esa información puede borrarse.
-                </p>
-              </div>
-            </details>
-            <details class="faq-item" name="faq">
-              <summary>¿Cómo sabré que hay una actualización?<span class="pm" aria-hidden="true"></span></summary>
-              <div class="faq-answer">
-                <p>
-                  La campana muestra un punto rojo cuando se actualiza un executor o sale una versión nueva de la app.
-                  Descarga siempre desde esta página para no mezclar versiones.
-                </p>
-              </div>
-            </details>
-            <details class="faq-item" name="faq">
-              <summary>¿Puedo platicar con Zani AI desde la app?<span class="pm" aria-hidden="true"></span></summary>
-              <div class="faq-answer">
-                <p>
-                  Todavía no. En la app de Android y de Windows, Zani Queen es una guía con diálogos y consejos.
-                  <strong>Zani AI</strong>, la versión con la que puedes platicar, por ahora solo está disponible en
-                  <a href="https://antihambreadoscriptteam.github.io/" target="_blank" rel="noreferrer">nuestra web</a>
-                  o usando el bot <strong>@Zani Queen</strong> en Discord.
-                </p>
-              </div>
-            </details>
-            <details class="faq-item" name="faq">
-              <summary>¿Funciona en iPhone o Mac?<span class="pm" aria-hidden="true"></span></summary>
-              <div class="faq-answer">
-                <p>
-                  Por ahora solo hay versiones para Android y Windows. Delta iOS aparece como una entrada dentro de la
-                  biblioteca de executores, pero no convierte la app en algo instalable en iPhone, iPad o Mac.
-                </p>
-              </div>
-            </details>
-            <details class="faq-item" name="faq">
-              <summary>¿Tiene anuncios o cuesta algo?<span class="pm" aria-hidden="true"></span></summary>
-              <div class="faq-answer">
-                <p>
-                  No. Es un proyecto sin fines de lucro y sin monetización: no vas a ver anuncios ni acortadores
-                  obligatorios dentro de la app.
-                </p>
-              </div>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <section class="closing wrap">
-        <div class="qc-mount rv" data-qc="closing" aria-hidden="true">
-          <svg viewBox="0 0 100 100">
-            <path fill="#e50036" d="M14 86C10 86 10 82 10 78L10 64C10 59 12.5 56 16 53.5C17.5 52 19 47.5 20 44C21 46 24 50 28 56C31 51 33 42 35 36C37 43 39 48 42 52C45 46 48 34 50 28C52 34 55 46 58 52C60 48 62 43 65 36C67 42 69 51 72 56C74 50 77 46 80 44C83 47 88 54 90 62L90 78C90 82 88 86 84 86C70 89 30 89 14 86ZM20 35.5L21.47 38.98L25.23 39.3L22.38 41.77L23.23 45.45L20 43.5L16.77 45.45L17.62 41.77L14.77 39.3L18.53 38.98ZM35 27L36.59 30.82L40.71 31.15L37.57 33.83L38.53 37.85L35 35.7L31.47 37.85L32.43 33.83L29.29 31.15L33.41 30.82ZM50 17L51.85 21.45L56.66 21.84L53 24.97L54.11 29.66L50 27.15L45.89 29.66L47.01 24.97L43.34 21.84L48.15 21.45ZM65 27L66.59 30.82L70.71 31.15L67.57 33.83L68.53 37.85L65 35.7L61.47 37.85L62.43 33.83L59.29 31.15L63.41 30.82ZM80 35.5L81.47 38.98L85.23 39.3L82.38 41.77L83.23 45.45L80 43.5L76.77 45.45L77.62 41.77L74.77 39.3L78.53 38.98Z" />
-            <rect x="39" y="62" width="6" height="11" rx="3" fill="#141416" />
-            <rect x="55" y="62" width="6" height="11" rx="3" fill="#141416" />
-          </svg>
-        </div>
-        <h2 class="rv" style="--d: 0.06s">Links directos hoy, mañana y siempre.</h2>
-        <p class="rv" style="--d: 0.1s">Descarga la versión oficial y olvídate de los acortadores.</p>
-        <div class="hero-actions rv" style="--d: 0.14s">
-          <a class="btn btn-primary" href="#descargar" data-dl>
-            <svg class="icon fill" aria-hidden="true" data-dl-icon><use href="#i-down" /></svg>
-            <span data-dl-label>Descargar</span>
-          </a>
-          <a class="btn btn-ghost" href="#descargar">Todas las descargas</a>
-        </div>
-      </section>
-    </main>
-
-    <footer class="wrap footer">
-      <span>© 2026 Anti-Hambreado Script Team</span>
-      <nav aria-label="Pie de página">
-        <a href="#casos">Casos de uso</a>
-        <a href="#descargar">Descargar</a>
-        <a href="#faq">Preguntas</a>
-        <a href="https://antihambreadoscriptteam.github.io/" target="_blank" rel="noreferrer">Web principal ↗</a>
-      </nav>
-    </footer>
-
-    <script>
-      (() => {
-        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const $ = (s, r = document) => r.querySelector(s);
-        const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-
-        const CROWN_DEF = {
-          version: 1,
-          id: "queens-crown",
-          name: "Queen's Crown",
-          body: {
-            path: "M14 86C10 86 10 82 10 78L10 64C10 59 12.5 56 16 53.5C17.5 52 19 47.5 20 44C21 46 24 50 28 56C31 51 33 42 35 36C37 43 39 48 42 52C45 46 48 34 50 28C52 34 55 46 58 52C60 48 62 43 65 36C67 42 69 51 72 56C74 50 77 46 80 44C83 47 88 54 90 62L90 78C90 82 88 86 84 86C70 89 30 89 14 86ZM20 35.5L21.47 38.98L25.23 39.3L22.38 41.77L23.23 45.45L20 43.5L16.77 45.45L17.62 41.77L14.77 39.3L18.53 38.98ZM35 27L36.59 30.82L40.71 31.15L37.57 33.83L38.53 37.85L35 35.7L31.47 37.85L32.43 33.83L29.29 31.15L33.41 30.82ZM50 17L51.85 21.45L56.66 21.84L53 24.97L54.11 29.66L50 27.15L45.89 29.66L47.01 24.97L43.34 21.84L48.15 21.45ZM65 27L66.59 30.82L70.71 31.15L67.57 33.83L68.53 37.85L65 35.7L61.47 37.85L62.43 33.83L59.29 31.15L63.41 30.82ZM80 35.5L81.47 38.98L85.23 39.3L82.38 41.77L83.23 45.45L80 43.5L76.77 45.45L77.62 41.77L74.77 39.3L78.53 38.98Z",
-          },
-          eyes: { x: 50, y: 68, spacing: 16, scale: 1.1 },
-        };
-
-        let avatarLibPromise = null;
-        const loadAvatarLib = () => {
-          if (!avatarLibPromise) {
-            avatarLibPromise = import("https://cdn.jsdelivr.net/npm/open-bot-avatar@0.3.0/dist/dom/index.js");
-          }
-          return avatarLibPromise;
-        };
-
-        function createCrownKit(host, opt = {}) {
-          const k = { st: opt.initialState || "working", md: "neutral", avatar: null };
-          let stT = 0;
-          let mdT = 0;
-          let lookT = 0;
-          const ALL_STATES = ["working", "thinking", "happy", "glance", "done", "waiting", "blocked"];
-          let bag = [];
-          const DUR = {
-            thinking: [1400, 400],
-            working: [1900, 500],
-            waiting: [1400, 400],
-            blocked: [1300, 400],
-            done: [1700, 300],
-          };
-
-          const isVisible = () => {
-            if (document.hidden) return false;
-            const r = host.getBoundingClientRect();
-            return r.bottom > -80 && r.top < innerHeight + 80;
-          };
-
-          const push = (o) => {
-            if (k.avatar) k.avatar.update(o || { state: k.st, mood: k.md });
-          };
-
-          k.state = (s, ms, next) => {
-            clearTimeout(stT);
-            k.st = s;
-            push();
-            if (ms) {
-              stT = setTimeout(() => {
-                k.st = next || "idle";
-                push();
-              }, ms);
-            }
-            return k;
-          };
-
-          k.mood = (m, ms) => {
-            clearTimeout(mdT);
-            k.md = m;
-            push();
-            if (ms) {
-              mdT = setTimeout(() => {
-                k.md = "neutral";
-                push();
-              }, ms);
-            }
-            return k;
-          };
-
-          k.glance = (dir) => {
-            clearTimeout(lookT);
-            const seq = [];
-            const steps = dir ? 1 : 2 + Math.floor(Math.random() * 2);
-            for (let i = 0; i < steps; i++) {
-              seq.push(dir ? { x: dir[0], y: dir[1] } : { x: Math.random() * 2 - 1, y: Math.random() * 1.1 - 0.55 });
-            }
-            let n = 0;
-            const step = () => {
-              if (n >= seq.length) {
-                push({ lookAt: null });
-                return;
-              }
-              push({ lookAt: seq[n++] });
-              lookT = setTimeout(step, dir ? 800 : 600);
-            };
-            step();
-            return k;
-          };
-
-          k.react = (name, ms) => {
-            if (name === "glance") return k.glance();
-            if (name === "happy") return k.mood("happy", ms || 1300 + Math.random() * 400);
-            const d = DUR[name] || [1400, 400];
-            return k.state(name, ms || d[0] + Math.random() * d[1]);
-          };
-
-          k.busy = () => k.st !== "idle" || k.md !== "neutral";
-
-          const pick = () => {
-            if (!bag.length) {
-              bag = ALL_STATES.slice();
-              for (let i = bag.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [bag[i], bag[j]] = [bag[j], bag[i]];
-              }
-            }
-            return bag.pop();
-          };
-
-          const spont = () => {
-            if (!reduce && isVisible() && !k.busy()) {
-              k.react(pick());
-            }
-            setTimeout(spont, 450 + Math.random() * 550);
-          };
-
-          loadAvatarLib()
-            .then((m) => {
-              k.avatar = m.mountAvatar(host, {
-                definition: CROWN_DEF,
-                color: "#e50036",
-                material: "flat",
-                followPointer: !reduce && opt.follow !== false,
-                state: reduce ? "idle" : k.st,
-                mood: k.md,
-                label: opt.label || "Queen's Crown",
-              });
-            })
-            .catch(() => {});
-
-          if (!reduce) {
-            if (k.st !== "idle") {
-              stT = setTimeout(() => {
-                k.st = "idle";
-                push();
-              }, 1600);
-            }
-            setTimeout(spont, opt.firstSpont || 600);
-          }
-
-          return k;
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
         }
+        return new Promise(function (resolve, reject) {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.setAttribute('readonly', '');
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          try {
+            const ok = document.execCommand('copy');
+            document.body.removeChild(area);
+            ok ? resolve() : reject(new Error('copy failed'));
+          } catch (err) {
+            document.body.removeChild(area);
+            reject(err);
+          }
+        });
+      }
 
-        const crowns = {};
-        $$(".qc-mount").forEach((el, idx) => {
-          const key = el.dataset.qc || `c${idx}`;
-          crowns[key] = createCrownKit(el, {
-            follow: key === "hero" || key === "closing" || key === "manifesto",
-            initialState: "working",
-            firstSpont: 500 + idx * 140,
+      urls.forEach(function (url) {
+        const li = document.createElement('li');
+        li.className = 'site-item';
+
+        const link = document.createElement('a');
+        link.className = 'site-link';
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+
+        const span = document.createElement('span');
+        span.className = 'site-url';
+        const origin = 'https://ahsteam.pages.dev';
+        const path = url.slice(origin.length) || '/';
+        const originSpan = document.createElement('span');
+        originSpan.className = 'site-origin';
+        originSpan.textContent = origin;
+        const pathSpan = document.createElement('span');
+        pathSpan.className = 'site-path';
+        pathSpan.textContent = path;
+        span.appendChild(originSpan);
+        span.appendChild(pathSpan);
+        link.appendChild(span);
+
+        const btn = document.createElement('button');
+        btn.className = 'copy-row';
+        btn.type = 'button';
+        btn.textContent = 'Copiar';
+        btn.setAttribute('aria-label', 'Copiar ' + url);
+
+        let resetTimer = null;
+        btn.addEventListener('click', function () {
+          copyText(url).then(function () {
+            btn.textContent = 'Copiado';
+            btn.classList.add('copied');
+            liveStatus.textContent = 'Enlace copiado: ' + url;
+            clearTimeout(resetTimer);
+            resetTimer = setTimeout(function () {
+              btn.textContent = 'Copiar';
+              btn.classList.remove('copied');
+            }, 1600);
+          }).catch(function () {
+            liveStatus.textContent = 'No se pudo copiar el enlace.';
           });
         });
 
-        const DL = {
-          android: {
-            href: "https://www.mediafire.com/file/i4tsxv3jitjocmu/AHST-App-v4.0.apk/file",
-            label: "Descargar para Android",
-            short: "Descargar APK",
-            icon: "#i-android",
-            meta: "APK oficial · versión 4.0",
-          },
-          winx64: {
-            href: "https://www.mediafire.com/file/jwhnnufkns61iuu/AHST-Setup-1.0.0-x64.exe/file",
-            label: "Descargar para Windows",
-            short: "Descargar",
-            icon: "#i-windows",
-            meta: "Windows 10 y 11 · x64 · versión 1.0.0",
-          },
-          winarm: {
-            href: "https://www.mediafire.com/file/ag5q1plpnzve659/AHST-Setup-1.0.0-arm64.exe/file",
-            label: "Descargar para Windows",
-            short: "Descargar",
-            icon: "#i-windows",
-            meta: "Windows 11 · ARM64 · versión 1.0.0",
-          },
-        };
+        li.appendChild(link);
+        li.appendChild(btn);
+        list.appendChild(li);
+      });
 
-        const detect = async () => {
-          const ua = navigator.userAgent;
-          const uad = navigator.userAgentData;
-          const platform = (uad && uad.platform) || navigator.platform || "";
-          if (/Android/i.test(ua) || /Android/i.test(platform)) return "android";
-          if (/Windows/i.test(ua) || /^Win/i.test(platform)) {
-            try {
-              if (uad && uad.getHighEntropyValues) {
-                const v = await uad.getHighEntropyValues(["architecture"]);
-                if (v.architecture === "arm") return "winarm";
-              }
-            } catch (e) {}
-            if (/ARM64|aarch64/i.test(ua)) return "winarm";
-            return "winx64";
-          }
-          return null;
-        };
-
-        detect().then((key) => {
-          const d = key && DL[key];
-          if (!d) {
-            $$("[data-dl-label]").forEach((el) => (el.textContent = "Ver descargas"));
-            return;
-          }
-          $$("[data-dl]").forEach((a) => {
-            a.href = d.href;
-            a.target = "_blank";
-            a.rel = "noreferrer";
-            const label = $("[data-dl-label]", a);
-            if (label) label.textContent = a.hasAttribute("data-dl-short") ? d.short : d.label;
-            const icon = $("[data-dl-icon]", a);
-            if (icon) {
-              icon.innerHTML = `<use href="${d.icon}" />`;
-              icon.classList.add("fill");
-            }
-          });
-          $$("[data-dl-meta]").forEach((el) => (el.textContent = d.meta));
-          const rec = $(`.dl[data-key="${key}"]`);
-          if (rec) {
-            rec.classList.add("is-rec");
-            rec.parentElement.prepend(rec);
-          }
+      let allResetTimer = null;
+      copyAllBtn.addEventListener('click', function () {
+        copyText(urls.join('\n')).then(function () {
+          copyAllBtn.textContent = 'Enlaces copiados';
+          liveStatus.textContent = 'Se copiaron los ' + urls.length + ' enlaces.';
+          clearTimeout(allResetTimer);
+          allResetTimer = setTimeout(function () {
+            copyAllBtn.textContent = 'Copiar todos los enlaces';
+          }, 1800);
+        }).catch(function () {
+          liveStatus.textContent = 'No se pudieron copiar los enlaces.';
         });
-
-        const header = $("#header");
-        const onScroll = () => header.classList.toggle("is-scrolled", scrollY > 40);
-        addEventListener("scroll", onScroll, { passive: true });
-        onScroll();
-
-        const revealIO = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((e) => {
-              if (e.isIntersecting) {
-                e.target.classList.add("in");
-                revealIO.unobserve(e.target);
-              }
-            });
-          },
-          { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
-        );
-        $$(".rv").forEach((el) => revealIO.observe(el));
-
-        const sceneIO = new IntersectionObserver(
-          (entries) => entries.forEach((e) => e.target.classList.toggle("playing", e.isIntersecting)),
-          { threshold: 0.15 }
-        );
-        $$(".scene").forEach((el) => sceneIO.observe(el));
-
-        const mock = $("#heroMock");
-        const stage = $(".mock-stage", mock);
-        const mockInd = $("#mockTabInd");
-        let scale = 1;
-        const fit = () => {
-          const w = mock.clientWidth;
-          const compact = w < 760;
-          stage.classList.toggle("is-compact", compact);
-          const bw = compact ? 680 : 1120;
-          const bh = compact ? 600 : 660;
-          scale = w / bw;
-          stage.style.width = bw + "px";
-          stage.style.height = bh + "px";
-          stage.style.transform = `scale(${scale})`;
-          mock.style.height = bh * scale + "px";
-          const activeBtn = $(".m-side-btn.is-active", stage);
-          if (activeBtn && mockInd) {
-            mockInd.style.transform = `translateY(${Number(activeBtn.dataset.idx) * 42}px)`;
-          }
-        };
-        new ResizeObserver(fit).observe(mock);
-        fit();
-
-        const typed = $(".m-typed", stage);
-        const ph = $(".m-ph", stage);
-        const search = $(".m-search", stage);
-        const rows = $$(".m-row", stage);
-        const toastEl = $(".m-toast", stage);
-        const cursor = $(".m-cursor", stage);
-        const url = $(".m-url", stage);
-        const result = $(".m-result", stage);
-
-        let visible = false;
-        let waiters = [];
-        new IntersectionObserver(([e]) => {
-          visible = e.isIntersecting;
-          if (visible) {
-            waiters.forEach((r) => r());
-            waiters = [];
-          }
-        }).observe(mock);
-        const sleep = (ms) =>
-          new Promise((r) => setTimeout(r, ms)).then(() =>
-            visible ? null : new Promise((r) => waiters.push(r))
-          );
-
-        const showView = (name) =>
-          $$(".m-view", stage).forEach((v) => v.classList.toggle("is-active", v.dataset.view === name));
-
-        const setSide = (name) => {
-          $$(".m-side-btn", stage).forEach((b) => {
-            const on = b.dataset.side === name;
-            b.classList.toggle("is-active", on);
-            if (on && mockInd) {
-              mockInd.classList.remove("is-stretch");
-              void mockInd.offsetWidth;
-              mockInd.classList.add("is-stretch");
-              mockInd.style.transform = `translateY(${Number(b.dataset.idx) * 42}px)`;
-            }
-          });
-        };
-
-        const filter = (q) => {
-          const Q = q.toUpperCase();
-          rows.forEach((r) => r.classList.toggle("is-out", Q && !r.dataset.name.startsWith(Q)));
-          ph.style.display = q ? "none" : "";
-        };
-
-        const moveCursor = async (el, dx = 0.6, dy = 0.6) => {
-          const s = stage.getBoundingClientRect();
-          const r = el.getBoundingClientRect();
-          const x = (r.left - s.left + r.width * dx) / scale;
-          const y = (r.top - s.top + r.height * dy) / scale;
-          cursor.style.transform = `translate(${x}px, ${y}px)`;
-          await sleep(900);
-        };
-
-        const click = async (el) => {
-          cursor.classList.remove("is-click");
-          void cursor.offsetWidth;
-          cursor.classList.add("is-click");
-          if (el) {
-            el.classList.add("is-press");
-            await sleep(160);
-            el.classList.remove("is-press");
-          }
-        };
-
-        const toast = (text) => {
-          $("span", toastEl).textContent = text;
-          toastEl.classList.add("is-on");
-        };
-
-        const sideBtn = (n) => $(`.m-side-btn[data-side="${n}"]`, stage);
-
-        const resetScripts = () => {
-          typed.textContent = "";
-          filter("");
-          rows.forEach((r) => r.classList.remove("is-hot"));
-          $$(".m-view[data-view=scripts] .m-copy", stage).forEach((b) => {
-            b.classList.remove("is-done");
-            b.lastChild.textContent = "Copiar";
-          });
-        };
-
-        const sceneScripts = async () => {
-          resetScripts();
-          showView("scripts");
-          setSide("scripts");
-          await sleep(450);
-          await moveCursor(search, 0.3, 0.5);
-          await click();
-          search.classList.add("is-focus");
-          await sleep(280);
-          for (const ch of "blade") {
-            typed.textContent += ch;
-            filter(typed.textContent);
-            await sleep(160);
-          }
-          await sleep(450);
-          const row = rows.find((r) => r.dataset.name === "BLADE BALL");
-          row.classList.add("is-hot");
-          const btn = $(".m-copy", row);
-          await moveCursor(btn, 0.5, 0.55);
-          await click(btn);
-          btn.classList.add("is-done");
-          btn.lastChild.textContent = "Copiado";
-          toast("Script de BLADE BALL copiado");
-          await sleep(2400);
-          toastEl.classList.remove("is-on");
-          search.classList.remove("is-focus");
-        };
-
-        const sceneBypass = async () => {
-          const nodes = $$(".m-node", stage);
-          const links = $$(".m-link", stage);
-          nodes.forEach((n) => n.classList.remove("is-run", "is-fail", "is-ok"));
-          links.forEach((l) => l.classList.remove("is-on"));
-          result.classList.remove("is-on");
-          url.textContent = "";
-          await moveCursor(sideBtn("bypass"), 0.5, 0.5);
-          await click(sideBtn("bypass"));
-          setSide("bypass");
-          showView("bypass");
-          await sleep(450);
-          const link = "https://linkvertise.com/58213/blade-ball-script";
-          for (let i = 0; i < link.length; i += 3) {
-            url.textContent = link.slice(0, i + 3);
-            await sleep(36);
-          }
-          await sleep(280);
-          const go = $(".m-btn", stage);
-          await moveCursor(go, 0.5, 0.55);
-          await click(go);
-          const [trw, izen, done] = nodes;
-          trw.classList.add("is-run");
-          await sleep(1400);
-          trw.classList.replace("is-run", "is-fail");
-          links[0].classList.add("is-on");
-          await sleep(300);
-          izen.classList.add("is-run");
-          await sleep(1400);
-          izen.classList.replace("is-run", "is-ok");
-          links[1].classList.add("is-on");
-          done.classList.add("is-ok");
-          result.classList.add("is-on");
-          await sleep(2600);
-          await moveCursor(sideBtn("scripts"), 0.5, 0.5);
-          await click(sideBtn("scripts"));
-        };
-
-        if (reduce) {
-          typed.textContent = "blade";
-          filter("blade");
-          rows.find((r) => r.dataset.name === "BLADE BALL").classList.add("is-hot");
-          cursor.style.display = "none";
-        } else {
-          (async () => {
-            await sleep(1000);
-            for (;;) {
-              await sceneScripts();
-              await sceneBypass();
-            }
-          })();
-        }
-
-        const CASES = [
-          {
-            tab: "Conseguir un script",
-            icon: "#i-code",
-            plats: ["android", "windows"],
-            title: "Del juego al script en segundos",
-            desc: "Busca el juego, toca Copiar y pégalo en tu executor. Si la entrada es un archivo, usa Abrir. Funciona igual en el teléfono y en la PC.",
-            example: "BLADE BALL · 3 scripts · Copiar",
-            steps: ["Escribe el nombre del juego", "Filtra por letra o categoría", "Toca Copiar o Abrir", "Pégalo en tu executor"],
-          },
-          {
-            tab: "Saltar un acortador",
-            icon: "#i-key",
-            plats: ["android", "windows"],
-            title: "Un enlace con acortador, resuelto",
-            desc: "Pega la URL completa en Bypass. El modo Automático prueba trw.lat y, si hace falta, abre izen.lol en una sandbox aislada. Nunca pegues contraseñas ni tokens.",
-            example: "https://linkvertise.com/…",
-            steps: ["Pega la URL completa", "Automático intenta con trw.lat", "Si falla, abre el respaldo izen.lol", "El resultado queda en tu historial"],
-          },
-          {
-            tab: "Executor para Android",
-            icon: "#i-android",
-            iconFill: true,
-            plats: ["android"],
-            title: "El executor correcto para tu teléfono",
-            desc: "Revisa versión, estado y arquitectura ARM64 o ARM32 antes de descargar. Si un executor es peligroso o está descontinuado, verás la advertencia antes de salir de la app.",
-            example: "ArceusX · v2.3.8 · ARM64 · Indetectable",
-            steps: ["Abre Executores", "Filtra por Actualizados o Favoritos", "Confirma ARM64 o ARM32", "Lee la alerta si es peligroso"],
-          },
-          {
-            tab: "Executor para Windows",
-            icon: "#i-windows",
-            iconFill: true,
-            plats: ["windows"],
-            title: "Executores para tu PC, siempre al día",
-            desc: "La lista de executores para Windows se actualiza sola, sin que tengas que buscar nada. Revisa su estado y si es gratis o premium antes de descargar.",
-            example: "Lista de Windows · actualizada automáticamente",
-            steps: ["Abre Executores en la barra lateral", "La lista se actualiza sola", "Revisa estado y si es gratis o premium", "Descarga con la advertencia a la vista"],
-          },
-          {
-            tab: "Buscar con Ctrl K",
-            icon: "#i-keyboard",
-            plats: ["windows"],
-            title: "Encuentra todo sin soltar el teclado",
-            desc: "En Windows, el buscador global se abre con Ctrl K desde cualquier sección. Escribe, muévete con las flechas y entra con Enter.",
-            example: "Ctrl K → arsenal → Enter",
-            steps: ["Presiona Ctrl K", "Escribe el juego o script", "Muévete con las flechas", "Enter para abrirlo"],
-          },
-          {
-            tab: "Guardar favoritos",
-            icon: "#i-star",
-            plats: ["android", "windows"],
-            title: "Tus juegos de siempre, a un toque",
-            desc: "Marca scripts y executores con estrella y revisa tu historial de bypass. Todo se guarda solo en tu dispositivo, sin cuentas.",
-            example: "Scripts fav · Exec fav · Bypass",
-            steps: ["Toca la estrella", "Filtra por Favoritos", "Revisa tu historial de bypass", "Todo queda en tu dispositivo"],
-          },
-          {
-            tab: "Estar al día",
-            icon: "#i-bell",
-            plats: ["android", "windows"],
-            title: "Entérate antes que nadie",
-            desc: "Activa las notificaciones y la app te avisa cuando un executor se actualiza o sale una versión nueva. El punto rojo desaparece cuando ya lo leíste.",
-            example: "ArceusX · v2.3.8 · Actualizado",
-            steps: ["Activa las notificaciones", "Recibe el aviso del cambio", "Abre Novedades", "El punto rojo se va al leerlo"],
-          },
-        ];
-
-        const tabsEl = $("#caseTabs");
-        const panel = $("#casePanel");
-        const PLAT = {
-          android: '<span class="case-plat"><svg class="icon fill"><use href="#i-android" /></svg>Android</span>',
-          windows: '<span class="case-plat"><svg class="icon fill"><use href="#i-windows" /></svg>Windows</span>',
-        };
-        tabsEl.innerHTML = CASES.map(
-          (c, i) => `<li role="presentation"><button class="case-tab" role="tab" id="case-tab-${i}" aria-controls="casePanel" aria-selected="false" data-i="${i}">
-            <svg class="icon${c.iconFill ? " fill" : ""}" aria-hidden="true"><use href="${c.icon}" /></svg>${c.tab}<span class="bar"></span></button></li>`
-        ).join("");
-        const tabs = $$(".case-tab", tabsEl);
-
-        let current = -1;
-        let timers = [];
-        let barAnim = null;
-        let paused = false;
-        let inView = false;
-        const clearTimers = () => {
-          timers.forEach(clearTimeout);
-          timers = [];
-        };
-        const STEP = 1300;
-
-        const select = (i, user = false) => {
-          clearTimers();
-          current = i;
-          const c = CASES[i];
-          tabs.forEach((t, k) => {
-            t.setAttribute("aria-selected", k === i ? "true" : "false");
-            t.tabIndex = k === i ? 0 : -1;
-          });
-          panel.setAttribute("aria-labelledby", `case-tab-${i}`);
-          panel.innerHTML = `
-            <div class="case-copy case-anim">
-              <div class="case-plats">${c.plats.map((p) => PLAT[p]).join("")}</div>
-              <h3>${c.title}</h3>
-              <p>${c.desc}</p>
-              <div class="case-example"><svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>${c.example}</div>
-            </div>
-            <ol class="case-steps case-anim">
-              ${c.steps
-                .map(
-                  (s, k) => `<li class="case-step"><span class="st">${k + 1}<svg class="icon"><use href="#i-check" /></svg></span>${s}</li>`
-                )
-                .join("")}
-            </ol>`;
-          if (user && matchMedia("(max-width: 960px)").matches) {
-            tabs[i].scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
-          }
-          const steps = $$(".case-step", panel);
-          const total = steps.length * STEP + 1800;
-
-          if (reduce) {
-            steps.forEach((s) => s.classList.add("is-done"));
-            return;
-          }
-          steps.forEach((s, k) => {
-            timers.push(setTimeout(() => s.classList.add("is-run"), 500 + k * STEP));
-            timers.push(
-              setTimeout(() => {
-                s.classList.remove("is-run");
-                s.classList.add("is-done");
-              }, 500 + k * STEP + STEP * 0.8)
-            );
-          });
-
-          tabs.forEach((t) => {
-            const b = $(".bar", t);
-            b.getAnimations().forEach((a) => a.cancel());
-          });
-          barAnim = $(".bar", tabs[i]).animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], {
-            duration: total,
-            easing: "linear",
-            fill: "forwards",
-          });
-          barAnim.onfinish = () => {
-            if (!paused) select((current + 1) % CASES.length);
-          };
-          if (paused || !inView) barAnim.pause();
-        };
-
-        tabs.forEach((t) => t.addEventListener("click", () => select(+t.dataset.i, true)));
-        tabsEl.addEventListener("keydown", (e) => {
-          if (!["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
-          e.preventDefault();
-          const dir = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1;
-          const n = (current + dir + CASES.length) % CASES.length;
-          select(n, true);
-          tabs[n].focus();
-        });
-
-        const casesBox = $(".cases");
-        const setPaused = (p) => {
-          paused = p;
-          if (!barAnim) return;
-          p || !inView ? barAnim.pause() : barAnim.play();
-        };
-        casesBox.addEventListener("pointerenter", () => setPaused(true));
-        casesBox.addEventListener("pointerleave", () => setPaused(false));
-        casesBox.addEventListener("focusin", () => setPaused(true));
-        casesBox.addEventListener("focusout", () => setPaused(false));
-        new IntersectionObserver(
-          ([e]) => {
-            inView = e.isIntersecting;
-            if (inView && current === -1) select(0);
-            else if (barAnim) inView && !paused ? barAnim.play() : barAnim.pause();
-          },
-          { threshold: 0.3 }
-        ).observe(casesBox);
-
-        const man = $("#manifesto");
-        const raw = man.textContent.trim().split(/\s+/);
-        man.innerHTML = raw
-          .map((w) => {
-            const hl = w.startsWith("*");
-            return `<span class="w${hl ? " hl" : ""}">${hl ? w.slice(1) : w}</span>`;
-          })
-          .join(" ");
-        const words = $$(".w", man);
-        const light = () => {
-          const r = man.getBoundingClientRect();
-          const vh = innerHeight;
-          const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
-          const n = Math.round(p * words.length);
-          words.forEach((w, i) => w.classList.toggle("lit", i < n));
-        };
-        if (reduce) words.forEach((w) => w.classList.add("lit"));
-        else {
-          addEventListener("scroll", light, { passive: true });
-          light();
-        }
-      })();
-    </script>
-  </body>
+      });
+    })();
+  </script>
+</body>
 </html>
